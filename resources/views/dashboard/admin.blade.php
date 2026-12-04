@@ -4,7 +4,24 @@
 @section('title', 'System overview')
 
 @section('content')
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>System overview</h1>
+        <p class="page-head__lede">
+            Accounts, the active term and the operational signals that keep the platform healthy.
+            Academic decisions stay with the chair.
+        </p>
+    </div>
+    <div class="page-head__actions">
+        <a class="btn btn--ghost" href="{{ route('admin.system') }}">System health</a>
+        <a class="btn" href="{{ route('admin.users.index') }}">
+            Manage users
+            <x-icon name="arrow-right" :size="15" />
+        </a>
+    </div>
+</div>
+
+<div class="grid grid--4 mb-2">
     <article class="card stat">
         <div class="stat__icon" aria-hidden="true"><x-icon name="users" /></div>
         <div>
@@ -48,7 +65,7 @@
     </article>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="grid grid--2">
     <section class="card">
         <header class="card__header">
             <h2 class="card__title">Active term</h2>
@@ -108,7 +125,7 @@
     </section>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+<div class="grid grid--2 mt-3">
     <section class="card">
         <header class="card__header">
             <h2 class="card__title">Users by role</h2>

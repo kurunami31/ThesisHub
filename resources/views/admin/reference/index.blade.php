@@ -4,7 +4,7 @@
 @section('title', 'Reference data')
 
 @section('content')
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="grid grid--2">
     <!-- Departments -->
     <section class="card">
         <header class="card__header">
@@ -50,7 +50,7 @@
     </section>
 
     <!-- Programs -->
-    <section class="card lg:col-span-2">
+    <section class="card">
         <header class="card__header">
             <h2 class="card__title">Programs</h2>
             <button type="button" class="btn btn--primary btn--sm" data-modal="#prog-modal">Add</button>

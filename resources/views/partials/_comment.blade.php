@@ -1,9 +1,16 @@
 @php
-    $canEdit = auth()->user()->can('updateComment', $comment);
-    $canDelete = auth()->user()->can('deleteComment', $comment);
+    $commentUser = auth()->user();
+    $canEdit = $commentUser->can('updateComment', $comment);
+    $canDelete = $commentUser->can('deleteComment', $comment);
     $isAuthor = $comment->user_id === auth()->id();
     $isPrivate = $comment->is_private;
-    $isStaffView = auth()->user()->canReviewProposals() || auth()->user()->isAdmin();
+    $isStaffView = $commentUser->canReviewProposals() || $commentUser->isAdmin();
+
+    // Each role has its own comment routes behind its own middleware. The
+    // shared partial must post back through the area the viewer signed in to.
+    $commentArea = $commentUser->isStudent() ? 'student' : ($commentUser->isChair() ? 'chair' : 'adviser');
+    $commentUpdateTemplate = route($commentArea.'.proposal.comments.update', ['comment' => '__ID__']);
+    $commentDestroyRoute = $commentArea.'.proposal.comments.destroy';
 @endphp
 
 <div class="comment {{ $isPrivate ? 'comment--private' : '' }}" data-comment-id="{{ $comment->id }}" style="margin-left: {{ $depth * 24 }}px;">
@@ -34,7 +41,7 @@
                 <button type="button" class="btn btn--ghost btn--sm edit-comment-btn" data-comment-id="{{ $comment->id }}">Edit</button>
             @endif
             @if ($canDelete)
-                <form method="POST" action="{{ route('student.proposal.comments.destroy', $comment) }}" class="inline">
+                <form method="POST" action="{{ route($commentDestroyRoute, $comment) }}" class="inline">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn--ghost btn--sm btn--danger"
@@ -68,6 +75,7 @@
 </div>
 
 @push('scripts')
+@once
 <script nonce="{{ $cspNonce }}">
 // Edit comment
 document.querySelectorAll('.edit-comment-btn').forEach(btn => {
@@ -89,7 +97,7 @@ document.querySelectorAll('.edit-comment-btn').forEach(btn => {
             const newBody = bodyEl.querySelector('textarea').value;
             if (!newBody.trim()) return;
 
-            fetch(`{{ route('student.proposal.comments.update', ':id') }}`.replace(':id', commentId), {
+            fetch(@json($commentUpdateTemplate).replace('__ID__', commentId), {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -131,4 +139,5 @@ function nl2br(str) {
     return str.replace(/\n/g, '<br>');
 }
 </script>
+@endonce
 @endpush

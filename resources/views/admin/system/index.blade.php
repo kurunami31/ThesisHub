@@ -4,7 +4,7 @@
 @section('title', 'System health')
 
 @section('content')
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<div class="grid grid--4 mb-2">
     <article class="card stat">
         <div class="stat__icon warn" aria-hidden="true"><x-icon name="alert-triangle" /></div>
         <div>
@@ -38,7 +38,7 @@
     </article>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+<div class="grid grid--2 mb-6">
     <section class="card">
         <header class="card__header">
             <h2 class="card__title">Table row counts</h2>
@@ -99,9 +99,6 @@
                     <article class="migration-entry">
                         <div class="migration-entry__meta">
                             <span class="migration-entry__batch">Batch {{ $m->batch }}</span>
-                            <time class="migration-entry__time" datetime="{{ \Carbon\Carbon::parse($m->created_at)->toIso8601String() }}">
-                                {{ \Carbon\Carbon::parse($m->created_at)->format('M j, Y H:i') }}
-                            </time>
                         </div>
                         <div class="migration-entry__name">
                             <code>{{ $m->migration }}</code>

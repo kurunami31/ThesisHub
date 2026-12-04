@@ -39,7 +39,9 @@ class SystemController extends Controller
             FROM information_schema.tables
             WHERE table_schema = DATABASE()')?->size_mb ?? 0;
 
-        $migrations = DB::table('migrations')->latest('batch')->get(['migration', 'batch', 'created_at']);
+        // Laravel's migration table records the migration name and batch only;
+        // there is no created_at column to read.
+        $migrations = DB::table('migrations')->orderByDesc('batch')->orderByDesc('id')->get(['migration', 'batch']);
 
         return view('admin.system.index', [
             'failedJobs' => $failedJobs,

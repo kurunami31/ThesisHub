@@ -1,15 +1,17 @@
 @php
 // Default attributes
 $label = $label ?? '';
-$id = $id ?? $name;
+$fieldKey = str_ends_with($name, '[]') ? substr($name, 0, -2) : $name;
+$id = $id ?? $fieldKey;
 $type = $type ?? 'text';
 $required = $required ?? false;
 $disabled = $disabled ?? false;
 $readonly = $readonly ?? false;
-$value = $value ?? old($name);
+$value = $value ?? old($fieldKey);
 $placeholder = $placeholder ?? '';
 $help = $help ?? null;
-$error = $error ?? $errors->first($name);
+$error = $error ?? $errors->first($fieldKey);
+$isOptionGroup = $type === 'checkbox' && ! empty($options ?? []);
 $classes = $classes ?? '';
 $before = $before ?? null;
 $after = $after ?? null;
@@ -18,7 +20,7 @@ $append = $append ?? null;
 @endphp
 
 <div class="form-field {{ $error ? 'form-field--error' : '' }} {{ $classes }}">
-    @if ($label)
+    @if ($label && $type !== 'checkbox')
         <label for="{{ $id }}" class="label">
             {{ $label }}
             @if ($required)
@@ -38,13 +40,16 @@ $append = $append ?? null;
 
         @switch($type)
             @case('select')
+                @php
+                    $selectedValue = old($fieldKey, $value);
+                @endphp
                 <select id="{{ $id }}" name="{{ $name }}" class="input @error($name) input--error @enderror" {{ $required ? 'required' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $readonly ? 'readonly' : '' }} {{ isset($multiple) ? 'multiple' : '' }}>
                     @if (isset($emptyOption))
                         <option value="">{{ $emptyOption }}</option>
                     @endif
-                    @foreach ($options ?? [] as $value => $label)
-                        <option value="{{ $value }}" {{ (old($name, $value) == $value) ? 'selected' : '' }}>
-                            {{ $label }}
+                    @foreach ($options ?? [] as $optionValue => $optionLabel)
+                        <option value="{{ $optionValue }}" @selected((string) $selectedValue === (string) $optionValue)>
+                            {{ $optionLabel }}
                         </option>
                     @endforeach
                 </select>
@@ -55,11 +60,39 @@ $append = $append ?? null;
                 @break
 
             @case('checkbox')
-                <label class="form-check">
-                    <input type="checkbox" id="{{ $id }}" name="{{ $name }}" class="checkbox" value="{{ $checkboxValue ?? 1 }}" {{ old($name, $value) ? 'checked' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $required ? 'required' : '' }}>
-                    <span class="form-check__label">{{ $label }}</span>
-                </label>
-                @php $label = ''; @endphp
+                @if ($isOptionGroup)
+                    @php
+                        $selectedValues = array_map('strval', (array) old($fieldKey, $value ?? []));
+                    @endphp
+                    <div class="form-check-group" role="group" aria-labelledby="{{ $id }}-label">
+                        <div class="label" id="{{ $id }}-label">
+                            {{ $label }}
+                            @if ($required)
+                                <span class="text-danger" aria-hidden="true">*</span>
+                            @endif
+                        </div>
+                        <div class="form-check-group--grid">
+                        @foreach ($options as $optionValue => $optionLabel)
+                            <label class="form-check" for="{{ $id }}-{{ $loop->index }}">
+                                <input
+                                    type="checkbox"
+                                    id="{{ $id }}-{{ $loop->index }}"
+                                    name="{{ $name }}"
+                                    value="{{ $optionValue }}"
+                                    {{ in_array((string) $optionValue, $selectedValues, true) ? 'checked' : '' }}
+                                    {{ $disabled ? 'disabled' : '' }}
+                                >
+                                <span class="form-check__label">{{ $optionLabel }}</span>
+                            </label>
+                        @endforeach
+                        </div>
+                    </div>
+                @else
+                    <label class="form-check">
+                        <input type="checkbox" id="{{ $id }}" name="{{ $name }}" class="checkbox" value="{{ $checkboxValue ?? 1 }}" {{ old($fieldKey, $value) ? 'checked' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $required ? 'required' : '' }}>
+                        <span class="form-check__label">{{ $label }}</span>
+                    </label>
+                @endif
                 @break
 
             @case('radio')

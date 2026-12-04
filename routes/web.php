@@ -16,6 +16,7 @@ use App\Http\Controllers\Chair\CommentController as ChairCommentController;
 use App\Http\Controllers\Chair\ProposalController as ChairProposalController;
 use App\Http\Controllers\Chair\ReportController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GlobalSearchController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Student\CommentController as StudentCommentController;
@@ -47,6 +48,12 @@ Route::post('/logout', [LoginController::class, 'destroy'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    // Type-ahead for the command palette. The controller scopes every result
+    // to the signed-in role; the browser never decides what is searchable.
+    Route::get('/search', GlobalSearchController::class)
+        ->middleware('throttle:60,1')
+        ->name('search');
 
     Route::middleware('role:student')->prefix('my')->name('student.')->group(function () {
         Route::get('/proposal', [StudentProposalController::class, 'show'])->name('proposal.show');

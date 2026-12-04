@@ -111,7 +111,9 @@
                         method="POST"
                         action="{{ $proposal ? route('student.proposal.update', $proposal) : route('student.proposal.store') }}"
                         data-similarity-form
+                        data-readiness-form
                         data-similarity-endpoint="{{ route('student.similarity.preview') }}"
+                        data-block-threshold="{{ (float) config('thesishub.block_threshold') }}"
                     >
                         @csrf
                         @if ($proposal)
@@ -222,6 +224,52 @@
             </section>
 
             <div class="stack">
+                @php
+                    $readinessChecks = [
+                        'title' => $proposal !== null && mb_strlen($proposal->title) >= 20 && count(preg_split('/\s+/', trim($proposal->title))) >= 4,
+                        'abstract' => $proposal !== null && mb_strlen($proposal->abstract) >= 150,
+                        'track' => $proposal?->specialization_id !== null,
+                        'match' => ! $matches->contains(fn ($match) => $match->isBlocking()),
+                    ];
+                    $readinessScore = (int) round((collect($readinessChecks)->filter()->count() / count($readinessChecks)) * 100);
+                @endphp
+
+                <section class="card" data-readiness>
+                    <div class="card__head">
+                        <h2>Draft readiness</h2>
+                        <div class="spacer"></div>
+                        <span class="badge badge--plain badge--{{ $readinessScore >= 100 ? 'success' : ($readinessScore >= 50 ? 'warning' : 'neutral') }}">{{ $readinessScore }}%</span>
+                    </div>
+                    <div class="card__body">
+                        <div class="readiness__score">
+                            <span class="readiness__value" data-readiness-value>{{ $readinessScore }}</span>
+                            <span class="readiness__of">out of 100</span>
+                        </div>
+                        <div class="meter mb-2">
+                            <div class="meter__fill {{ $readinessScore >= 100 ? 'meter__fill--success' : ($readinessScore >= 50 ? '' : 'meter__fill--warning') }}" style="width: {{ $readinessScore }}%;" data-readiness-meter></div>
+                        </div>
+
+                        <ul class="checklist">
+                            <li class="checklist__item" data-check="title" data-done="{{ $readinessChecks['title'] ? 'true' : 'false' }}">
+                                <span class="checklist__box" aria-hidden="true"><x-icon name="check" :size="10" /></span>
+                                Specific title (at least 4 words)
+                            </li>
+                            <li class="checklist__item" data-check="abstract" data-done="{{ $readinessChecks['abstract'] ? 'true' : 'false' }}">
+                                <span class="checklist__box" aria-hidden="true"><x-icon name="check" :size="10" /></span>
+                                Abstract of at least 150 characters
+                            </li>
+                            <li class="checklist__item" data-check="track" data-done="{{ $readinessChecks['track'] ? 'true' : 'false' }}">
+                                <span class="checklist__box" aria-hidden="true"><x-icon name="check" :size="10" /></span>
+                                Track selected
+                            </li>
+                            <li class="checklist__item" data-check="match" data-done="{{ $readinessChecks['match'] ? 'true' : 'false' }}">
+                                <span class="checklist__box" aria-hidden="true"><x-icon name="check" :size="10" /></span>
+                                No blocking archive match
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
                 @if ($proposal)
                     <section class="card">
                         <div class="card__head">

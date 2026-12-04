@@ -1,12 +1,9 @@
 /*
  * Public landing page behaviour.
  *
- * The 3D model is the only part that needs WebGL. Navigation, reveal-on-scroll
- * and the section links all work without it, and the page is readable with
- * JavaScript disabled because every section is plain markup.
+ * Navigation and reveal-on-scroll are the only enhancements. Every section is
+ * plain markup, so the page is fully readable with JavaScript disabled.
  */
-
-import { initHero3D } from './hero3d';
 
 const onReady = (fn) => {
     if (document.readyState === 'loading') {
@@ -19,7 +16,6 @@ const onReady = (fn) => {
 onReady(() => {
     initLandingNav();
     initReveal();
-    initHero3D();
 });
 
 function initLandingNav() {
@@ -32,7 +28,7 @@ function initLandingNav() {
     }
 
     const update = () => {
-        nav.classList.toggle('is-scrolled', window.scrollY > 24);
+        nav.classList.toggle('is-scrolled', window.scrollY > 16);
     };
 
     update();
@@ -50,6 +46,13 @@ function initLandingNav() {
                 menu.dataset.open = 'false';
                 toggle.setAttribute('aria-expanded', 'false');
             });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('[data-landing-nav]')) {
+                menu.dataset.open = 'false';
+                toggle.setAttribute('aria-expanded', 'false');
+            }
         });
     }
 }

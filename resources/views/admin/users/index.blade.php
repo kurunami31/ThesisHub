@@ -45,7 +45,17 @@
         ])
 
         @if ($users->isNotEmpty())
-            <div class="table-wrap">
+            <div class="term-ledger-head">
+                <span class="small muted">
+                    {{ $users->total() }} {{ Str::plural('user', $users->total()) }} matching this view · page {{ $users->currentPage() }} of {{ $users->lastPage() }}
+                </span>
+                <span class="term-ledger-head__hint">
+                    <x-icon name="chevron-down" :size="13" />
+                    Scroll to browse, paginate below
+                </span>
+            </div>
+
+            <div class="table-wrap table-wrap--scroll" tabindex="0" role="region" aria-label="Users table, scrollable">
                 <table class="table">
                     <thead>
                         <tr>

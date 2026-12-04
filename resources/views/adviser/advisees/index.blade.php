@@ -6,7 +6,7 @@
 @section('content')
     <div class="page-head">
         <div class="page-head__text">
-            <h1>Advisees</h1>
+            <h1>My advisees</h1>
             <p class="page-head__lede">
                 {{ $groups->count() }} {{ Str::plural('group', $groups->count()) }} under your supervision this term.
                 Open a proposal to see its archive comparison and begin a review.

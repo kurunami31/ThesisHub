@@ -5,7 +5,7 @@ $alignment = $alignment ?? 'center'; // left, center, right
 @endphp
 
 @if ($paginator && $paginator->hasPages())
-<div class="p-4 border-t flex justify-{{ $alignment }} gap-2" role="navigation" aria-label="Pagination">
+<div class="p-4 border-t flex flex-wrap items-center justify-{{ $alignment }} gap-2" role="navigation" aria-label="Pagination">
     {{-- Previous page link --}}
     @if ($paginator->onFirstPage())
         <span class="btn btn--ghost btn--sm" aria-disabled="true" aria-label="Previous page">

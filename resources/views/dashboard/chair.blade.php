@@ -8,8 +8,8 @@
         <div class="page-head__text">
             <h1>Everything waiting on a decision</h1>
             <p class="page-head__lede">
-                Proposals rise to the top as they age, and advisers are shown against
-                the load they are actually carrying this term.
+                Proposals rise to the top as they age, and advisers are shown against the load
+                they are actually carrying this term.
             </p>
         </div>
         <div class="page-head__actions">
@@ -22,29 +22,41 @@
     </div>
 
     <div class="grid grid--4 mb-2">
-        <div class="stat stat--warning">
-            <div class="stat__label">Awaiting decision</div>
-            <div class="stat__value">{{ $stats['pending'] }}</div>
-            <div class="stat__note">Submitted or under review</div>
-        </div>
-        <div class="stat stat--success">
-            <div class="stat__label">Approved this term</div>
-            <div class="stat__value">{{ $stats['approved'] }}</div>
-            <div class="stat__note">Cleared to proceed</div>
+        <div class="stat">
+            <span class="stat__icon warn" aria-hidden="true"><x-icon name="clock" :size="19" /></span>
+            <div>
+                <p class="stat__label">Awaiting decision</p>
+                <p class="stat__value">{{ $stats['pending'] }}</p>
+                <p class="stat__note">Submitted or under review</p>
+            </div>
         </div>
         <div class="stat">
-            <div class="stat__label">Groups without an adviser</div>
-            <div class="stat__value">{{ $stats['unassigned'] }}</div>
-            <div class="stat__note">Forming or active</div>
+            <span class="stat__icon success" aria-hidden="true"><x-icon name="check-circle" :size="19" /></span>
+            <div>
+                <p class="stat__label">Approved this term</p>
+                <p class="stat__value">{{ $stats['approved'] }}</p>
+                <p class="stat__note">Cleared to proceed</p>
+            </div>
         </div>
-        <div class="stat stat--danger">
-            <div class="stat__label">Advisers at capacity</div>
-            <div class="stat__value">{{ $stats['at_capacity'] }}</div>
-            <div class="stat__note">No free slots left</div>
+        <div class="stat">
+            <span class="stat__icon info" aria-hidden="true"><x-icon name="users" :size="19" /></span>
+            <div>
+                <p class="stat__label">Groups without an adviser</p>
+                <p class="stat__value">{{ $stats['unassigned'] }}</p>
+                <p class="stat__note">Forming or active</p>
+            </div>
+        </div>
+        <div class="stat">
+            <span class="stat__icon danger" aria-hidden="true"><x-icon name="alert-triangle" :size="19" /></span>
+            <div>
+                <p class="stat__label">Advisers at capacity</p>
+                <p class="stat__value">{{ $stats['at_capacity'] }}</p>
+                <p class="stat__note">No free slots left</p>
+            </div>
         </div>
     </div>
 
-    <div class="grid grid--sidebar">
+    <div class="grid grid--2">
         <section class="card">
             <div class="card__head">
                 <h2>Oldest first</h2>
@@ -54,6 +66,7 @@
 
             @if ($queue->isEmpty())
                 <div class="empty">
+                    <div class="empty__icon"><x-icon name="check-circle" :size="22" /></div>
                     <h3>Nothing is waiting</h3>
                     <p>Every submitted proposal has a recorded decision.</p>
                 </div>
@@ -108,7 +121,7 @@
                     <div class="mb-2">
                         <div class="row row--between">
                             <div>
-                                <div style="font-size: 13.5px; font-weight: 600;">{{ $row->adviser_name }}</div>
+                                <div style="font-size: 13px; font-weight: 600;">{{ $row->adviser_name }}</div>
                                 <div class="small muted">
                                     {{ $row->active_groups }} of {{ $row->max_advisees }} groups
                                 </div>
@@ -140,6 +153,7 @@
 
         @if ($unassigned->isEmpty())
             <div class="empty">
+                <div class="empty__icon"><x-icon name="user-check" :size="22" /></div>
                 <h3>Every group has an adviser</h3>
                 <p>Nothing to balance right now.</p>
             </div>

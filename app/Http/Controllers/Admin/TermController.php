@@ -18,9 +18,24 @@ class TermController extends Controller
         private TermManager $terms,
     ) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $terms = AcademicTerm::latest('school_year')->latest('semester')->paginate(20);
+        $query = AcademicTerm::query();
+
+        if ($request->filled('search')) {
+            $search = $request->string('search')->toString();
+
+            $query->where(function ($terms) use ($search): void {
+                $terms->where('school_year', 'like', "%{$search}%")
+                    ->orWhere('semester', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('is_active')) {
+            $query->where('is_active', $request->boolean('is_active'));
+        }
+
+        $terms = $query->latest('school_year')->latest('semester')->paginate(20)->withQueryString();
 
         return view('admin.terms.index', ['terms' => $terms]);
     }

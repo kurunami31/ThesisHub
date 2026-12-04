@@ -17,7 +17,7 @@
 
     @php($loadById = $load->keyBy('faculty_profile_id'))
 
-    <div class="grid grid--sidebar">
+    <div class="stack">
         <section class="card">
             <div class="card__head">
                 <h2>Groups awaiting an adviser</h2>
@@ -94,9 +94,10 @@
                 <h2>Capacity by adviser</h2>
             </div>
             <div class="card__body">
+                <div class="grid grid--3">
                 @foreach ($load as $row)
                     @php($pct = min(100, (float) $row->utilisation_pct))
-                    <div class="mb-2">
+                    <div>
                         <div class="row row--between">
                             <div>
                                 <div style="font-size: 13.5px; font-weight: 600;">{{ $row->adviser_name }}</div>
@@ -117,6 +118,7 @@
                         </div>
                     </div>
                 @endforeach
+                </div>
             </div>
         </section>
     </div>

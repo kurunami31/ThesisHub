@@ -6,7 +6,7 @@
 @section('content')
     <div class="page-head">
         <div class="page-head__text">
-            <h1>Proposals</h1>
+            <h1>Review queue</h1>
             <p class="page-head__lede">
                 Oldest submissions first. A title can only be approved once it has been
                 opened for review, and every decision is attributed.

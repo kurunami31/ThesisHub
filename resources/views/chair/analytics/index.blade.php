@@ -4,10 +4,13 @@
 @section('title', 'Department analytics')
 
 @section('content')
-<div class="card mb-6">
-    <header class="card__header">
-        <h2 class="card__title">Analytics</h2>
-        <form method="GET" class="inline">
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Department analytics</h1>
+        <p class="page-head__lede">Submission, decision and similarity signals for the selected term.</p>
+    </div>
+    <div class="page-head__actions">
+        <form method="GET">
             <label for="term_id" class="sr-only">Term</label>
             <select id="term_id" name="term_id" class="input input--sm" data-autosubmit>
                 @foreach ($terms as $t)
@@ -17,10 +20,10 @@
                 @endforeach
             </select>
         </form>
-    </header>
+    </div>
 </div>
 
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+<div class="grid grid--4 mb-2">
     <article class="card stat">
         <div class="stat__icon info" aria-hidden="true"><x-icon name="document" /></div>
         <div>
@@ -54,7 +57,7 @@
     </article>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+<div class="grid grid--2 mb-6">
     <section class="card">
         <header class="card__header">
             <h2 class="card__title">Approval funnel</h2>
@@ -108,7 +111,7 @@
     </section>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+<div class="stack mb-6">
     <section class="card">
         <header class="card__header">
             <h2 class="card__title">Similarity distribution</h2>
@@ -152,7 +155,8 @@
         </header>
         <div class="card__body p-0">
             @if ($adviserLoad->isNotEmpty())
-                <table class="table">
+                <div class="table-wrap">
+                    <table class="table">
                     <thead>
                         <tr>
                             <th scope="col">Adviser</th>
@@ -181,8 +185,9 @@
                                 </td>
                             </tr>
                         @endforeach
-                    </tbody>
-                </table>
+                        </tbody>
+                    </table>
+                </div>
             @else
                 <p class="text-muted p-4">No adviser data.</p>
             @endif
@@ -190,77 +195,3 @@
     </section>
 </div>
 @endsection
-
-@push('styles')
-<style>
-.funnel {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-.funnel__stage {
-    display: grid;
-    grid-template-columns: 132px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-}
-.funnel__track {
-    height: 26px;
-    background: var(--neutral-bg);
-    border-radius: 2px;
-    overflow: hidden;
-}
-.funnel__bar {
-    height: 100%;
-    background: var(--navy-900);
-    border-radius: 2px;
-    min-width: 2px;
-}
-.funnel__label {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 0.85rem;
-    color: var(--ink-2);
-}
-.funnel__count {
-    font-weight: 600;
-    color: var(--navy-950);
-    font-variant-numeric: tabular-nums;
-}
-
-.similarity-bar__header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 4px;
-    font-size: 0.85rem;
-}
-.similarity-bar__track {
-    height: 8px;
-    background: var(--neutral-bg);
-    border-radius: 4px;
-    overflow: hidden;
-}
-.similarity-bar__fill {
-    height: 100%;
-    transition: width 0.3s ease;
-}
-.similarity-bar__fill.success { background: var(--success); }
-.similarity-bar__fill.warn { background: var(--warning); }
-.similarity-bar__fill.danger { background: var(--danger); }
-
-.progress-bar {
-    height: 8px;
-    background: var(--neutral-bg);
-    border-radius: 4px;
-    overflow: hidden;
-}
-.progress-bar__fill {
-    height: 100%;
-    transition: width 0.3s ease;
-}
-.progress-bar__fill.success { background: var(--success); }
-.progress-bar__fill.warn { background: var(--warning); }
-.progress-bar__fill.danger { background: var(--danger); }
-</style>
-@endpush

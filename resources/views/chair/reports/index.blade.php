@@ -15,7 +15,7 @@
         </div>
     </div>
 
-    <div class="grid grid--2">
+    <div class="grid grid--3">
         <section class="card" data-reveal>
             <div class="card__head">
                 <h2>Adviser load</h2>
@@ -30,7 +30,7 @@
                     <select class="select" id="term_id" name="term_id" style="max-width: 260px;">
                         @foreach ($terms as $t)
                             <option value="{{ $t->id }}" @selected($currentTerm && $currentTerm->id === $t->id)>
-                                {{ $t->label }}
+                                {{ $t->label() }}
                             </option>
                         @endforeach
                     </select>
@@ -57,7 +57,7 @@
                     <select class="select" id="term_id" name="term_id" style="max-width: 260px;">
                         @foreach ($terms as $t)
                             <option value="{{ $t->id }}" @selected($currentTerm && $currentTerm->id === $t->id)>
-                                {{ $t->label }}
+                                {{ $t->label() }}
                             </option>
                         @endforeach
                     </select>
@@ -84,7 +84,7 @@
                     <select class="select" id="term_id" name="term_id" style="max-width: 260px;">
                         @foreach ($terms as $t)
                             <option value="{{ $t->id }}" @selected($currentTerm && $currentTerm->id === $t->id)>
-                                {{ $t->label }}
+                                {{ $t->label() }}
                             </option>
                         @endforeach
                     </select>

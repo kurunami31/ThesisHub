@@ -868,7 +868,8 @@ procs = [
     ['sp_find_similar_titles', '(p_proposal_id, p_limit)', 'Procedure', 'CTE-based Jaccard ranking of the most similar titles for one proposal, ordered by score'],
     ['sp_term_activity', '(p_term_id)', 'Procedure', 'Term summary: groups, proposals by status, average days to decision, and the submission window'],
 ]
-add_table(ads, ['Object', 'Signature', 'Type', 'Purpose'], procs[1:])
+add_table(ads, ['Object', 'Signature', 'Type', 'Purpose'], procs[1:],
+          col_widths=[1.45, 1.55, 0.95, 2.55], font_size=8.5)
 ads.add_paragraph()
 
 add_heading_style(ads, 1, '4. Triggers (5)')
@@ -947,7 +948,8 @@ seed_rows = [
     ['proposal_attachments', '0', 'Created at runtime; files live on the private disk'],
     ['notifications', '0', 'Created at runtime by the four notification classes'],
 ]
-add_table(ads, ['Entity', 'Count', 'Notes'], seed_rows[1:])
+add_table(ads, ['Entity', 'Count', 'Notes'], seed_rows[1:],
+          col_widths=[1.60, 0.60, 4.30], font_size=8.5)
 ads.add_paragraph()
 
 # 8. Backup/Restore Note

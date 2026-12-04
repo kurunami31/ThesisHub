@@ -1,0 +1,78 @@
+@extends('layouts.app')
+
+@section('eyebrow', 'Administration / Faculty')
+@section('title', 'Faculty profiles')
+
+@section('content')
+<div class="card mb-6">
+    <header class="card__header">
+        <h2 class="card__title">All faculty</h2>
+        <a href="{{ route('admin.faculty.create') }}" class="btn btn--primary">Add faculty</a>
+    </header>
+
+    <div class="card__body p-0">
+        @if ($faculty->isNotEmpty())
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Faculty</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Rank</th>
+                        <th scope="col" class="text-center">Capacity</th>
+                        <th scope="col">Specializations</th>
+                        <th scope="col" class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($faculty as $f)
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="avatar avatar--sm">{{ $f->user->initials() }}</span>
+                                    <div>
+                                        <div class="font-medium">{{ $f->user->name }}</div>
+                                        <div class="text-sm text-muted">{{ $f->employee_number }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge neutral">{{ $f->user->role->label() }}</span></td>
+                            <td>{{ $f->department->code ?? '—' }}</td>
+                            <td>{{ $f->academic_rank }}</td>
+                            <td class="text-center">
+                                <span class="badge {{ $f->max_advisees <= 3 ? 'warn' : 'neutral' }}">{{ $f->max_advisees }}</span>
+                            </td>
+                            <td>
+                                @if ($f->specializations->isNotEmpty())
+                                    @foreach ($f->specializations as $spec)
+                                        <span class="badge neutral badge--sm mr-1 mb-1">{{ $spec->name }} ({{ $spec->pivot->proficiency }})</span>
+                                    @endforeach
+                                @else
+                                    <span class="text-muted">—</span>
+                                @endif
+                            </td>
+                            <td class="text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="{{ route('admin.faculty.edit', $f) }}" class="btn btn--ghost btn--sm">Edit</a>
+                                    <form method="POST" action="{{ route('admin.faculty.destroy', $f) }}" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn--ghost btn--sm btn--danger"
+                                            onclick="return confirm('Delete this faculty profile?')">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+
+            <div class="p-4 border-t">
+                {{ $faculty->links('pagination.thesishub') }}
+            </div>
+        @else
+            <p class="text-muted p-8 text-center">No faculty profiles.</p>
+        @endif
+    </div>
+</div>
+@endsection

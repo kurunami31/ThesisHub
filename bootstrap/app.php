@@ -1,0 +1,67 @@
+<?php
+
+use App\Console\Commands\BackupDatabase;
+use App\Console\Commands\RestoreDatabase;
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\QueryMonitor;
+use App\Http\Middleware\SecurityHeaders;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class,
+        ]);
+
+        // Security headers on every response
+        $middleware->append(SecurityHeaders::class);
+
+        // Query monitoring in local development
+        if (env('APP_ENV') === 'local' && env('APP_DEBUG') === 'true') {
+            $middleware->append(QueryMonitor::class);
+        }
+
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn () => route('dashboard'));
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+        );
+    })
+    ->withSchedule(function (Schedule $schedule): void {
+        // Daily backup at 02:30 using the admin connection (has DDL rights)
+        $schedule->command(BackupDatabase::class, [
+            '--connection' => 'mysql_admin',
+        ])->dailyAt('02:30')
+            ->description('Daily database backup (compressed)')
+            ->onFailure(function () {
+                // Could notify via log, email, or webhook here
+                logger()->error('Scheduled backup failed');
+            });
+
+        // Weekly cleanup: keep only last 14 backups
+        $schedule->call(function (): void {
+            $dir = storage_path('app/backups');
+            $files = glob($dir.'/thesishub_*.sql.gz');
+            usort($files, 'filemtime');
+            while (count($files) > 14) {
+                unlink(array_shift($files));
+            }
+        })->weekly()->mondays()->at('03:00')
+            ->description('Prune backups older than 14 days');
+    })
+    ->withCommands([
+        BackupDatabase::class,
+        RestoreDatabase::class,
+    ])->create();

@@ -22,6 +22,10 @@ export default defineConfig({
         }),
     ],
     server: {
+        // Bind to IPv4 so public/hot and the CSP agree. Without this Vite can
+        // announce [::1]:5173 while the policy lists 127.0.0.1:5173, and the
+        // browser blocks every stylesheet and module.
+        host: '127.0.0.1',
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },

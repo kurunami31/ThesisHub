@@ -15,7 +15,7 @@ SELECT
     d.code                                  AS department_code,
     fp.max_advisees,
     COUNT(DISTINCT g.id)                    AS active_groups,
-    (fp.max_advisees - COUNT(DISTINCT g.id)) AS slots_remaining,
+    (CAST(fp.max_advisees AS SIGNED) - CAST(COUNT(DISTINCT g.id) AS SIGNED)) AS slots_remaining,
     fn_utilisation_pct(COUNT(DISTINCT g.id), fp.max_advisees) AS utilisation_pct
 FROM faculty_profiles fp
 JOIN users       u ON u.id = fp.user_id

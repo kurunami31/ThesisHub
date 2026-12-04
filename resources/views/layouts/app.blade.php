@@ -14,6 +14,7 @@
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -65,5 +66,7 @@
             </main>
         </div>
     </div>
+
+    @stack('scripts')
 </body>
 </html>

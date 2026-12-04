@@ -38,7 +38,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn--ghost btn--sm btn--danger"
-                        onclick="return confirm('Delete this comment?')">Delete</button>
+                        data-confirm="Delete this comment?">Delete</button>
                 </form>
             @endif
         </div>
@@ -68,7 +68,7 @@
 </div>
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce }}">
 // Edit comment
 document.querySelectorAll('.edit-comment-btn').forEach(btn => {
     btn.addEventListener('click', () => {

@@ -114,7 +114,8 @@
             <h2 class="card__title">Users by role</h2>
         </header>
         <div class="card__body p-0">
-            <table class="table">
+            <div class="table-wrap">
+<table class="table">
                 <thead>
                     <tr>
                         <th scope="col">Role</th>
@@ -134,6 +135,7 @@
                     @endforeach
                 </tbody>
             </table>
+</div>
         </div>
         <footer class="card__footer">
             <a href="{{ route('admin.users.index') }}" class="btn btn--secondary">Manage users</a>
@@ -146,7 +148,8 @@
         </header>
         <div class="card__body p-0">
             @if ($recentAudit->isNotEmpty())
-                <table class="table">
+                <div class="table-wrap">
+<table class="table">
                     <thead>
                         <tr>
                             <th scope="col">Action</th>
@@ -166,6 +169,7 @@
                         @endforeach
                     </tbody>
                 </table>
+</div>
             @else
                 <p class="text-muted p-4">No audit events yet.</p>
             @endif

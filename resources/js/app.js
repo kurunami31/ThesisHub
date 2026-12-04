@@ -353,11 +353,41 @@ export function initQueuePolling(termId) {
     start();
 }
 
+/* Boot page-specific behaviour from data attributes so no page needs an
+ * inline module (the Content Security Policy only allows nonce'd scripts). */
+document.addEventListener('DOMContentLoaded', () => {
+    const queue = document.querySelector('[data-queue-term]');
+
+    if (queue) {
+        initQueuePolling(queue.dataset.queueTerm || null);
+    }
+});
+
+/* Destructive actions ask first. The message lives in data-confirm so the
+ * markup needs no inline event handler, which the CSP would block. */
+document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-confirm]');
+
+    if (trigger && !window.confirm(trigger.dataset.confirm)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
+});
+
+/* Filter selects that apply immediately instead of waiting for a button. */
+document.addEventListener('change', (event) => {
+    const control = event.target.closest('[data-autosubmit]');
+
+    if (control && control.form) {
+        control.form.submit();
+    }
+});
+
 function escapeHtml(value) {
     return String(value)
-        .replaceAll('&', '&')
-        .replaceAll('<', '<')
-        .replaceAll('>', '>')
-        .replaceAll('"', '"')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
         .replaceAll("'", '&#039;');
 }

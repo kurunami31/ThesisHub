@@ -36,7 +36,7 @@
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn--ghost btn--sm btn--danger"
-                                onclick="return confirm('Delete this attachment?')">Delete</button>
+                                data-confirm="Delete this attachment?">Delete</button>
                         </form>
                     @endif
                 </div>

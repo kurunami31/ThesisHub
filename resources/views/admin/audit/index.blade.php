@@ -4,99 +4,117 @@
 @section('title', 'Audit trail')
 
 @section('content')
-<div class="card mb-6">
+<div class="card">
     <header class="card__header">
         <h2 class="card__title">All audit events</h2>
         <a href="{{ route('admin.audit.export') }}" class="btn btn--secondary">Export CSV</a>
     </header>
 
     <div class="card__body p-0">
-        <form method="GET" class="p-4 border-b space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div>
-                    <label for="action" class="sr-only">Action</label>
-                    <select id="action" name="action" class="input">
-                        <option value="">All actions</option>
-                        @foreach ($actions as $action)
-                            <option value="{{ $action }}" {{ request('action') === $action ? 'selected' : '' }}>
-                                {{ $action }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label for="entity_type" class="sr-only">Entity type</label>
-                    <select id="entity_type" name="entity_type" class="input">
-                        <option value="">All entities</option>
-                        @foreach ($entityTypes as $type)
-                            <option value="{{ $type }}" {{ request('entity_type') === $type ? 'selected' : '' }}>
-                                {{ $type }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label for="entity_id" class="sr-only">Entity ID</label>
-                    <input type="number" id="entity_id" name="entity_id" class="input" placeholder="Entity ID" value="{{ request('entity_id') }}">
-                </div>
-                <div>
-                    <label for="user_id" class="sr-only">Actor</label>
-                    <input type="number" id="user_id" name="user_id" class="input" placeholder="User ID" value="{{ request('user_id') }}">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label for="date_from" class="label">From</label>
-                    <input type="date" id="date_from" name="date_from" class="input" value="{{ request('date_from') }}">
-                </div>
-                <div>
-                    <label for="date_to" class="label">To</label>
-                    <input type="date" id="date_to" name="date_to" class="input" value="{{ request('date_to') }}">
-                </div>
-            </div>
-
-            <div class="flex gap-2">
-                <button type="submit" class="btn btn--primary">Filter</button>
-                <a href="{{ route('admin.audit.index') }}" class="btn btn--secondary">Clear</a>
-            </div>
-        </form>
+        @include('partials.table-filters', [
+            'filters' => [
+                'action' => [
+                    'type' => 'select',
+                    'label' => 'Action',
+                    'id' => 'action',
+                    'name' => 'action',
+                    'options' => $actions->mapWithKeys(fn($a) => [$a => $a])->toArray(),
+                    'placeholder' => 'All actions',
+                    'col' => '',
+                ],
+                'entity_type' => [
+                    'type' => 'select',
+                    'label' => 'Entity type',
+                    'id' => 'entity_type',
+                    'name' => 'entity_type',
+                    'options' => $entityTypes->mapWithKeys(fn($t) => [$t => $t])->toArray(),
+                    'placeholder' => 'All entities',
+                    'col' => '',
+                ],
+            ],
+            'searchPlaceholder' => 'Search by entity ID, user ID, or IP...',
+            'searchValue' => request('search'),
+            'columns' => [
+                'search' => [
+                    'id' => 'search',
+                    'name' => 'search',
+                    'label' => 'Search',
+                    'col' => 'lg:col-span-2',
+                ],
+                'advanced' => [
+                    'date_from' => [
+                        'type' => 'date',
+                        'label' => 'From date',
+                        'id' => 'date_from',
+                        'name' => 'date_from',
+                        'col' => '',
+                    ],
+                    'date_to' => [
+                        'type' => 'date',
+                        'label' => 'To date',
+                        'id' => 'date_to',
+                        'name' => 'date_to',
+                        'col' => '',
+                    ],
+                ],
+            ],
+            'showAdvanced' => true,
+        ])
 
         @if ($logs->isNotEmpty())
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th scope="col">Time</th>
-                        <th scope="col">Actor</th>
-                        <th scope="col">Action</th>
-                        <th scope="col">Entity</th>
-                        <th scope="col">Changes</th>
-                        <th scope="col">IP</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($logs as $log)
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
                         <tr>
-                            <td class="text-muted whitespace-nowrap">{{ $log->created_at->format('Y-m-d H:i:s') }}</td>
-                            <td>{{ $log->user?->name ?? 'System' }}</td>
-                            <td><code class="text-sm">{{ $log->action }}</code></td>
-                            <td>{{ $log->entity_type }} #{{ $log->entity_id }}</td>
-                            <td>
-                                <button type="button" class="btn btn--ghost btn--sm"
-                                    data-diff='{{ json_encode(["old" => $log->old_values, "new" => $log->new_values]) }}'
-                                    data-action="{{ $log->action }}">
-                                    View diff
-                                </button>
-                            </td>
-                            <td class="text-muted font-mono text-xs">{{ $log->ip_address ?? '—' }}</td>
+                            <th scope="col">Time</th>
+                            <th scope="col">Actor</th>
+                            <th scope="col">Action</th>
+                            <th scope="col">Entity</th>
+                            <th scope="col">Changes</th>
+                            <th scope="col">IP Address</th>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
-
-            <div class="p-4 border-t">
-                {{ $logs->links('pagination.thesishub') }}
+                    </thead>
+                    <tbody>
+                        @foreach ($logs as $log)
+                            <tr>
+                                <td class="text-muted whitespace-nowrap">{{ $log->created_at->format('Y-m-d H:i:s') }}</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <span class="avatar avatar--sm">{{ ($log->user?->name ?? 'S')[0] }}</span>
+                                        <div>
+                                            <div class="font-medium">{{ $log->user?->name ?? 'System' }}</div>
+                                            @if ($log->user)
+                                                <div class="text-sm text-muted">#{{ $log->user_id }}</div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge--plain {{ $log->action === 'deleted' ? 'danger' : ($log->action === 'created' ? 'success' : ($log->action === 'updated' ? 'info' : 'neutral')) }}">
+                                        {{ ucfirst($log->action) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="font-mono text-sm">{{ $log->entity_type }} #{{ $log->entity_id }}</span>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn--ghost btn--sm"
+                                        data-diff='{{ json_encode(["old" => $log->old_values, "new" => $log->new_values]) }}'
+                                        data-action="{{ $log->action }}">
+                                        View diff
+                                    </button>
+                                </td>
+                                <td class="text-muted font-mono text-xs">{{ $log->ip_address ?? '—' }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
+
+            @include('partials.table-pagination', [
+                'paginator' => $logs,
+                'perPageOptions' => [10, 20, 50, 100],
+            ])
         @else
             <p class="text-muted p-8 text-center">No audit events found.</p>
         @endif
@@ -131,7 +149,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce }}">
 document.querySelectorAll('[data-diff]').forEach(btn => {
     btn.addEventListener('click', () => {
         const diff = JSON.parse(btn.dataset.diff);
@@ -150,18 +168,4 @@ document.querySelectorAll('#diff-modal [data-modal-close]').forEach(el => {
     });
 });
 </script>
-<style>
-.diff-block {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 12px;
-    max-height: 400px;
-    overflow: auto;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-</style>
 @endpush

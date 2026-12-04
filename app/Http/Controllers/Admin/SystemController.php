@@ -39,7 +39,7 @@ class SystemController extends Controller
             FROM information_schema.tables
             WHERE table_schema = DATABASE()')?->size_mb ?? 0;
 
-        $migrations = DB::table('migrations')->latest('batch')->get(['migration', 'batch']);
+        $migrations = DB::table('migrations')->latest('batch')->get(['migration', 'batch', 'created_at']);
 
         return view('admin.system.index', [
             'failedJobs' => $failedJobs,

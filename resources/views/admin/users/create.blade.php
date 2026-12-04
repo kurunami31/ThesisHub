@@ -12,110 +12,90 @@
     <form method="POST" action="{{ route('admin.users.store') }}" class="card__body space-y-6">
         @csrf
 
-        <div>
-            <label for="name" class="label">Full name</label>
-            <input type="text" id="name" name="name" class="input @error('name') input--error @enderror" required value="{{ old('name') }}">
-            @error('name')
-                <p class="text-danger text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+        @include('partials.form-field', [
+            'name' => 'name',
+            'label' => 'Full name',
+            'required' => true,
+            'value' => old('name'),
+            'placeholder' => 'Juan Dela Cruz',
+        ])
 
-        <div>
-            <label for="email" class="label">Email</label>
-            <input type="email" id="email" name="email" class="input @error('email') input--error @enderror" required value="{{ old('email') }}">
-            @error('email')
-                <p class="text-danger text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+        @include('partials.form-field', [
+            'name' => 'email',
+            'type' => 'email',
+            'label' => 'Email',
+            'required' => true,
+            'value' => old('email'),
+            'placeholder' => 'user@university.edu',
+        ])
 
-        <div>
-            <label for="role" class="label">Role</label>
-            <select id="role" name="role" class="input @error('role') input--error @enderror" required onchange="toggleFields(this.value)">
-                <option value="">Select role</option>
-                @foreach ($roles as $role)
-                    <option value="{{ $role->value }}">{{ $role->label() }}</option>
-                @endforeach
-            </select>
-            @error('role')
-                <p class="text-danger text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+        @include('partials.form-field', [
+            'name' => 'role',
+            'type' => 'select',
+            'label' => 'Role',
+            'required' => true,
+            'options' => $roles->mapWithKeys(fn($r) => [$r->value => $r->label()])->toArray(),
+            'emptyOption' => 'Select role',
+        ])
 
-        <div id="password-field">
-            <label for="password" class="label">Password <span class="text-muted">(leave blank to auto-generate)</span></label>
-            <input type="password" id="password" name="password" class="input @error('password') input--error @enderror" autocomplete="new-password">
-            @error('password')
-                <p class="text-danger text-sm mt-1">{{ $message }}</p>
-            @enderror
-            <p class="text-sm text-muted mt-1">Minimum 8 characters.</p>
-        </div>
+        @include('partials.form-field', [
+            'name' => 'password',
+            'type' => 'password',
+            'label' => 'Password',
+            'help' => 'Leave blank to auto-generate. Minimum 8 characters.',
+            'autocomplete' => 'new-password',
+        ])
 
-        <div id="student-fields" class="hidden space-y-4">
+        <div id="student-fields" class="hidden space-y-6">
             <h3 class="text-lg font-medium">Student details</h3>
-            <div>
-                <label for="program_id" class="label">Program</label>
-                <select id="program_id" name="program_id" class="input @error('program_id') input--error @enderror">
-                    <option value="">Select program</option>
-                    @foreach ($programs as $program)
-                        <option value="{{ $program->id }}">{{ $program->code }} — {{ $program->name }}</option>
-                    @endforeach
-                </select>
-                @error('program_id')
-                    <p class="text-danger text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+
+            @include('partials.form-field', [
+                'name' => 'program_id',
+                'type' => 'select',
+                'label' => 'Program',
+                'options' => $programs->mapWithKeys(fn($p) => [$p->id => $p->code . ' — ' . $p->name])->toArray(),
+                'emptyOption' => 'Select program',
+            ])
         </div>
 
-        <div id="faculty-fields" class="hidden space-y-4">
+        <div id="faculty-fields" class="hidden space-y-6">
             <h3 class="text-lg font-medium">Faculty details</h3>
-            <div>
-                <label for="department_id" class="label">Department</label>
-                <select id="department_id" name="department_id" class="input @error('department_id') input--error @enderror">
-                    <option value="">Select department</option>
-                    @foreach ($departments as $dept)
-                        <option value="{{ $dept->id }}">{{ $dept->code }} — {{ $dept->name }}</option>
-                    @endforeach
-                </select>
-                @error('department_id')
-                    <p class="text-danger text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
 
-            <div>
-                <label for="employee_number" class="label">Employee number</label>
-                <input type="text" id="employee_number" name="employee_number" class="input @error('employee_number') input--error @enderror" value="{{ old('employee_number') }}">
-                @error('employee_number')
-                    <p class="text-danger text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+            @include('partials.form-field', [
+                'name' => 'department_id',
+                'type' => 'select',
+                'label' => 'Department',
+                'options' => $departments->mapWithKeys(fn($d) => [$d->id => $d->code . ' — ' . $d->name])->toArray(),
+                'emptyOption' => 'Select department',
+            ])
 
-            <div>
-                <label for="academic_rank" class="label">Academic rank</label>
-                <input type="text" id="academic_rank" name="academic_rank" class="input @error('academic_rank') input--error @enderror" value="{{ old('academic_rank') }}">
-                @error('academic_rank')
-                    <p class="text-danger text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+            @include('partials.form-field', [
+                'name' => 'employee_number',
+                'label' => 'Employee number',
+                'placeholder' => 'EMP-2025-001',
+            ])
 
-            <div>
-                <label for="max_advisees" class="label">Max advisees</label>
-                <input type="number" id="max_advisees" name="max_advisees" class="input @error('max_advisees') input--error @enderror" value="{{ old('max_advisees', 5) }}" min="1" max="20">
-                @error('max_advisees')
-                    <p class="text-danger text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+            @include('partials.form-field', [
+                'name' => 'academic_rank',
+                'label' => 'Academic rank',
+                'placeholder' => 'Assistant Professor',
+            ])
 
-            <div>
-                <label class="label">Specializations</label>
-                <div class="space-y-2">
-                    @foreach (\App\Models\Specialization::orderBy('name')->get() as $spec)
-                        <label class="flex items-center gap-2">
-                            <input type="checkbox" name="specialization_ids[]" value="{{ $spec->id }}" class="checkbox">
-                            <span>{{ $spec->name }}</span>
-                        </label>
-                    @endforeach
-                </div>
-            </div>
+            @include('partials.form-field', [
+                'name' => 'max_advisees',
+                'type' => 'number',
+                'label' => 'Max advisees',
+                'value' => old('max_advisees', 5),
+                'min' => 1,
+                'max' => 20,
+            ])
+
+            @include('partials.form-field', [
+                'name' => 'specialization_ids[]',
+                'type' => 'checkbox',
+                'label' => 'Specializations',
+                'options' => \App\Models\Specialization::orderBy('name')->get()->mapWithKeys(fn($s) => [$s->id => $s->name])->toArray(),
+            ])
         </div>
 
         <div class="flex justify-end gap-3 pt-4 border-t">
@@ -127,7 +107,11 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce }}">
+document.getElementById('role')?.addEventListener('change', (event) => {
+    toggleFields(event.target.value);
+});
+
 function toggleFields(role) {
     document.getElementById('student-fields').classList.toggle('hidden', role !== 'student');
     document.getElementById('faculty-fields').classList.toggle('hidden', !['adviser', 'chair'].includes(role));

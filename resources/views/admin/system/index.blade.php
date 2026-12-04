@@ -44,22 +44,24 @@
             <h2 class="card__title">Table row counts</h2>
         </header>
         <div class="card__body p-0">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th scope="col">Table</th>
-                        <th scope="col" class="text-right">Rows</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($tableCounts as $table => $count)
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
                         <tr>
-                            <td><code>{{ $table }}</code></td>
-                            <td class="text-right">{{ number_format($count) }}</td>
+                            <th scope="col">Table</th>
+                            <th scope="col" class="text-right">Rows</th>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach ($tableCounts as $table => $count)
+                            <tr>
+                                <td><code>{{ $table }}</code></td>
+                                <td class="text-right">{{ number_format($count) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 
@@ -92,22 +94,21 @@
     </header>
     <div class="card__body p-0">
         @if ($migrations->isNotEmpty())
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th scope="col">Batch</th>
-                        <th scope="col">Migration</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($migrations as $m)
-                        <tr>
-                            <td class="text-center">{{ $m->batch }}</td>
-                            <td><code>{{ $m->migration }}</code></td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+            <div class="migration-ledger">
+                @foreach ($migrations as $m)
+                    <article class="migration-entry">
+                        <div class="migration-entry__meta">
+                            <span class="migration-entry__batch">Batch {{ $m->batch }}</span>
+                            <time class="migration-entry__time" datetime="{{ \Carbon\Carbon::parse($m->created_at)->toIso8601String() }}">
+                                {{ \Carbon\Carbon::parse($m->created_at)->format('M j, Y H:i') }}
+                            </time>
+                        </div>
+                        <div class="migration-entry__name">
+                            <code>{{ $m->migration }}</code>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
         @else
             <p class="text-muted p-4">No migrations recorded.</p>
         @endif

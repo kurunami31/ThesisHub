@@ -3,13 +3,6 @@
 @section('title', 'Review queue')
 @section('eyebrow', $term?->label() ?? 'All terms')
 
-@push('scripts')
-    <script type="module">
-        import { initQueuePolling } from '/build/assets/app.js';
-        initQueuePolling({{ $term?->id ?? 'null' }});
-    </script>
-@endpush
-
 @section('content')
     <div class="page-head">
         <div class="page-head__text">
@@ -38,7 +31,7 @@
         @endforeach
     </nav>
 
-    <div id="queue-poll-indicator" class="small muted mb-2" style="display: none;" aria-live="polite"></div>
+    <div id="queue-poll-indicator" class="small muted mb-2" style="display: none;" aria-live="polite" data-queue-term="{{ $term?->id }}"></div>
 
     <section class="card">
         <div class="card__head">

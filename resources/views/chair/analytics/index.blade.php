@@ -9,7 +9,7 @@
         <h2 class="card__title">Analytics</h2>
         <form method="GET" class="inline">
             <label for="term_id" class="sr-only">Term</label>
-            <select id="term_id" name="term_id" class="input input--sm" onchange="this.form.submit()">
+            <select id="term_id" name="term_id" class="input input--sm" data-autosubmit>
                 @foreach ($terms as $t)
                     <option value="{{ $t->id }}" {{ $term && $term->id === $t->id ? 'selected' : '' }}>
                         {{ $t->label() }} @if ($t->is_active) <span class="badge success">Active</span> @endif
@@ -66,26 +66,26 @@
             @endphp
             <div class="funnel">
                 <div class="funnel__stage">
-                    <div class="funnel__bar" style="width: 100%;"></div>
                     <div class="funnel__label">Submitted <span class="funnel__count">{{ $totalSubmitted }}</span></div>
+                    <div class="funnel__track"><div class="funnel__bar" style="width: 100%;"></div></div>
                 </div>
                 @if ($totalDecided > 0)
                     <div class="funnel__stage">
-                        <div class="funnel__bar" style="width: {{ $totalSubmitted > 0 ? ($totalDecided / $totalSubmitted * 100) : 0 }}%;"></div>
-                        <div class="funnel__label">Decided <span class="funnel__count">{{ $totalDecided }}</span></div>
-                    </div>
+                    <div class="funnel__label">Decided <span class="funnel__count">{{ $totalDecided }}</span></div>
+                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalSubmitted > 0 ? ($totalDecided / $totalSubmitted * 100) : 0 }}%;"></div></div>
+                </div>
                     <div class="funnel__stage">
-                        <div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['approved'] / $totalDecided * 100) : 0 }}%;"></div>
-                        <div class="funnel__label">Approved <span class="funnel__count">{{ $funnelData['approved'] }}</span></div>
-                    </div>
+                    <div class="funnel__label">Approved <span class="funnel__count">{{ $funnelData['approved'] }}</span></div>
+                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['approved'] / $totalDecided * 100) : 0 }}%;"></div></div>
+                </div>
                     <div class="funnel__stage">
-                        <div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['rejected'] / $totalDecided * 100) : 0 }}%;"></div>
-                        <div class="funnel__label">Rejected <span class="funnel__count">{{ $funnelData['rejected'] }}</span></div>
-                    </div>
+                    <div class="funnel__label">Rejected <span class="funnel__count">{{ $funnelData['rejected'] }}</span></div>
+                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['rejected'] / $totalDecided * 100) : 0 }}%;"></div></div>
+                </div>
                     <div class="funnel__stage">
-                        <div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['revision'] / $totalDecided * 100) : 0 }}%;"></div>
-                        <div class="funnel__label">Revision <span class="funnel__count">{{ $funnelData['revision'] }}</span></div>
-                    </div>
+                    <div class="funnel__label">Revision <span class="funnel__count">{{ $funnelData['revision'] }}</span></div>
+                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['revision'] / $totalDecided * 100) : 0 }}%;"></div></div>
+                </div>
                 @else
                     <p class="text-muted text-center py-4">No decisions recorded yet.</p>
                 @endif
@@ -199,25 +199,34 @@
     gap: 8px;
 }
 .funnel__stage {
-    display: flex;
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
     align-items: center;
-    gap: 12px;
+    gap: 14px;
+}
+.funnel__track {
+    height: 26px;
+    background: var(--neutral-bg);
+    border-radius: 2px;
+    overflow: hidden;
 }
 .funnel__bar {
-    flex: 1;
-    height: 32px;
-    background: var(--primary);
-    border-radius: 4px;
-    min-width: 0;
+    height: 100%;
+    background: var(--navy-900);
+    border-radius: 2px;
+    min-width: 2px;
 }
 .funnel__label {
-    width: 120px;
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     font-size: 0.85rem;
+    color: var(--ink-2);
 }
 .funnel__count {
     font-weight: 600;
+    color: var(--navy-950);
+    font-variant-numeric: tabular-nums;
 }
 
 .similarity-bar__header {
@@ -228,7 +237,7 @@
 }
 .similarity-bar__track {
     height: 8px;
-    background: var(--bg-2);
+    background: var(--neutral-bg);
     border-radius: 4px;
     overflow: hidden;
 }
@@ -237,12 +246,12 @@
     transition: width 0.3s ease;
 }
 .similarity-bar__fill.success { background: var(--success); }
-.similarity-bar__fill.warn { background: var(--warn); }
+.similarity-bar__fill.warn { background: var(--warning); }
 .similarity-bar__fill.danger { background: var(--danger); }
 
 .progress-bar {
     height: 8px;
-    background: var(--bg-2);
+    background: var(--neutral-bg);
     border-radius: 4px;
     overflow: hidden;
 }
@@ -251,7 +260,7 @@
     transition: width 0.3s ease;
 }
 .progress-bar__fill.success { background: var(--success); }
-.progress-bar__fill.warn { background: var(--warn); }
+.progress-bar__fill.warn { background: var(--warning); }
 .progress-bar__fill.danger { background: var(--danger); }
 </style>
 @endpush

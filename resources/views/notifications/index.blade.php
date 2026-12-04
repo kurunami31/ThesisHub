@@ -70,14 +70,14 @@
     display: flex;
     gap: 12px;
     padding: 16px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
     transition: background 0.15s;
 }
 .notification-item:last-child {
     border-bottom: none;
 }
 .notification-item.unread {
-    background: var(--info-100);
+    background: var(--info-bg);
 }
 .notification-item__icon {
     flex-shrink: 0;
@@ -87,7 +87,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: var(--bg-2);
+    background: var(--neutral-bg);
     color: var(--ink-2);
 }
 .notification-item__content {

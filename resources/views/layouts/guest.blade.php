@@ -14,8 +14,10 @@
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 <body>
     @yield('content')
+    @stack('scripts')
 </body>
 </html>

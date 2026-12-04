@@ -80,7 +80,7 @@ return new class extends Migration
                      WHERE cg.`adviser_id` = fp.`id` AND cg.`status` IN ("forming", "active")),
                     0
                 ) AS `current_advisees`,
-                (fp.`max_advisees` - COALESCE(
+                (CAST(fp.`max_advisees` AS SIGNED) - COALESCE(
                     (SELECT COUNT(*) FROM `capstone_groups` cg
                      WHERE cg.`adviser_id` = fp.`id` AND cg.`status` IN ("forming", "active")),
                     0
@@ -125,10 +125,10 @@ return new class extends Migration
                 d.`code` AS `department_code`,
                 fp.`academic_rank`,
                 fp.`max_advisees`,
-                COUNT(cg.`id`) AS `current_load`,
-                (fp.`max_advisees` - COUNT(cg.`id`)) AS `slots_remaining`,
+                COUNT(DISTINCT cg.`id`) AS `current_load`,
+                (CAST(fp.`max_advisees` AS SIGNED) - CAST(COUNT(DISTINCT cg.`id`) AS SIGNED)) AS `slots_remaining`,
                 CASE
-                    WHEN fp.`max_advisees` > 0 THEN ROUND(COUNT(cg.`id`) / fp.`max_advisees` * 100, 1)
+                    WHEN fp.`max_advisees` > 0 THEN ROUND(COUNT(DISTINCT cg.`id`) / fp.`max_advisees` * 100, 1)
                     ELSE 0
                 END AS `utilisation_pct`,
                 GROUP_CONCAT(DISTINCT s.`name` ORDER BY s.`name` SEPARATOR ", ") AS `specializations`

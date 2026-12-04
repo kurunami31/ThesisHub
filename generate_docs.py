@@ -612,7 +612,7 @@ wst2.add_paragraph()
 add_heading_style(wst2, 2, '5.2 HTTP Security Headers (SecurityHeaders Middleware)')
 headers = [
     ['Header', 'Value'],
-    ['Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"],
+    ['Content-Security-Policy', "default-src 'self'; script-src 'self' 'nonce-<per response>'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"],
     ['X-Frame-Options', 'DENY'],
     ['X-Content-Type-Options', 'nosniff'],
     ['Referrer-Policy', 'strict-origin-when-cross-origin'],
@@ -624,6 +624,13 @@ headers = [
 ]
 add_table(wst2, ['Header', 'Value'], headers[1:],
           col_widths=[1.80, 4.70], font_size=8.5)
+add_styled_paragraph(wst2,
+    'Inline scripts execute only when they carry the nonce generated for that '
+    'response. Inline styles stay allowed because load and funnel bars set '
+    'computed widths, and the printable reports embed their own stylesheet. '
+    'In local development the Vite origin is added to script, style, font and '
+    'connect sources, and COEP is omitted so the dev server assets load.',
+    size=9.5)
 wst2.add_paragraph()
 
 add_heading_style(wst2, 2, '5.3 Database Privilege Separation')

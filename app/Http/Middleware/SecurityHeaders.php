@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -17,18 +18,44 @@ class SecurityHeaders
 {
     public function handle(Request $request, Closure $next): Response
     {
+        // A fresh nonce per response lets the few page-specific inline scripts
+        // run without loosening script-src to 'unsafe-inline'.
+        $nonce = base64_encode(random_bytes(16));
+        $request->attributes->set('csp_nonce', $nonce);
+        View::share('cspNonce', $nonce);
+
         $response = $next($request);
 
         $isLocal = app()->environment('local');
 
+        // Vite is pinned to 127.0.0.1 in vite.config.js, and the app is served
+        // from 127.0.0.1 or localhost, so both spellings are allowed. Bracketed
+        // IPv6 literals are rejected by browsers as CSP sources, so they must
+        // not be listed here.
+        $viteOrigins = $isLocal
+            ? ['http://127.0.0.1:5173', 'http://localhost:5173']
+            : [];
+        $viteScripts = $viteOrigins === [] ? '' : ' '.implode(' ', $viteOrigins);
+        $viteSockets = $viteOrigins === [] ? '' : ' '.implode(' ', array_map(
+            static fn (string $origin): string => str_replace('http://', 'ws://', $origin),
+            $viteOrigins,
+        ));
+
         // Content Security Policy
+        //
+        // Styles are allowed inline because the interface uses CSS custom
+        // properties and computed widths directly on elements (load bars,
+        // funnel bars, printed reports). Inline scripts are not: they must
+        // carry the per-response nonce.
+        $nonce = $request->attributes->get('csp_nonce');
+
         $csp = [
             "default-src 'self'",
-            "script-src 'self'".($isLocal ? ' http://127.0.0.1:5173' : ''),
-            "style-src 'self'".($isLocal ? ' http://127.0.0.1:5173' : ''),
+            "script-src 'self' 'nonce-{$nonce}'".$viteScripts,
+            "style-src 'self' 'unsafe-inline'".$viteScripts,
             "img-src 'self' data:",
-            "font-src 'self' data:",
-            "connect-src 'self'".($isLocal ? ' http://127.0.0.1:5173 ws://127.0.0.1:5173' : ''),
+            "font-src 'self' data:".$viteScripts,
+            "connect-src 'self'".$viteScripts.$viteSockets,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",
@@ -58,10 +85,16 @@ class SecurityHeaders
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         }
 
-        // Cross-Origin policies
+        // Cross-Origin policies. COEP stays off in local because the Vite dev
+        // server serves CSS and modules from a second origin without a
+        // Cross-Origin-Resource-Policy header, which the browser blocks
+        // (ERR_BLOCKED_BY_RESPONSE.NotSameOriginAfterDefaultedToSameOriginByCoep)
+        // and the page then renders unstyled.
         $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
         $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
-        $response->headers->set('Cross-Origin-Embedder-Policy', 'require-corp');
+        if (! $isLocal) {
+            $response->headers->set('Cross-Origin-Embedder-Policy', 'require-corp');
+        }
 
         // Remove server header
         $response->headers->remove('Server');

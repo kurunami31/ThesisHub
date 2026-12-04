@@ -23,6 +23,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureUserHasRole::class,
         ]);
 
+        // First-party browser requests (same origin, session cookie) must reach
+        // the API routes as the signed-in user; otherwise the review queue's
+        // polling call to /api/queue/status returns 401. Bearer tokens for
+        // external clients keep working unchanged.
+        $middleware->statefulApi();
+
         // Security headers on every response
         $middleware->append(SecurityHeaders::class);
 

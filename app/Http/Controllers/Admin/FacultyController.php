@@ -22,6 +22,7 @@ class FacultyController extends Controller
 
         return view('admin.faculty.index', [
             'faculty' => $faculty,
+            'departments' => Department::orderBy('code')->get(),
             'specializations' => Specialization::orderBy('name')->get(),
         ]);
     }

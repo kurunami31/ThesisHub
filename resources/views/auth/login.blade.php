@@ -109,6 +109,76 @@
                 Every title is screened against the department archive before an adviser reads it.
             </p>
             <div class="auth__rule" aria-hidden="true"></div>
+
+            <!-- Capstone Pipeline Preview -->
+            <section class="auth__pipeline" aria-labelledby="pipeline-heading">
+                <div class="auth__pipeline-head">
+                    <span class="auth__pipeline-line" aria-hidden="true"></span>
+                    <span id="pipeline-heading" class="auth__pipeline-label">THE CAPSTONE PATH</span>
+                </div>
+
+                <ol class="auth__steps" role="list">
+                    <li class="auth__step auth__step--complete" aria-current="false">
+                        <span class="auth__step-node" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                                <path d="M2.5 5L4.5 7L7.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <div class="auth__step-content">
+                            <span class="auth__step-title">Title submission</span>
+                            <span class="auth__step-desc">Student submits a proposed capstone title</span>
+                        </div>
+                    </li>
+                    <li class="auth__step auth__step--active" aria-current="step">
+                        <span class="auth__step-node auth__step-node--active" aria-hidden="true">
+                            <span class="auth__step-pulse" aria-hidden="true"></span>
+                        </span>
+                        <div class="auth__step-content">
+                            <span class="auth__step-title">Department screening</span>
+                            <span class="auth__step-desc">Checked against the archive for duplicates</span>
+                            <span class="auth__step-badge">IN PROGRESS</span>
+                        </div>
+                    </li>
+                    <li class="auth__step auth__step--pending" aria-current="false">
+                        <span class="auth__step-node" aria-hidden="true"></span>
+                        <div class="auth__step-content">
+                            <span class="auth__step-title">Adviser assignment</span>
+                            <span class="auth__step-desc">Chair matches an adviser to the team</span>
+                        </div>
+                    </li>
+                    <li class="auth__step auth__step--pending" aria-current="false">
+                        <span class="auth__step-node" aria-hidden="true"></span>
+                        <div class="auth__step-content">
+                            <span class="auth__step-title">Proposal defense</span>
+                            <span class="auth__step-desc">Panel reviews the approved proposal</span>
+                        </div>
+                    </li>
+                    <li class="auth__step auth__step--pending" aria-current="false">
+                        <span class="auth__step-node" aria-hidden="true"></span>
+                        <div class="auth__step-content">
+                            <span class="auth__step-title">Final archive</span>
+                            <span class="auth__step-desc">Completed work is stored for future screening</span>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="auth__stats" aria-label="Capstone program statistics">
+                    <div class="auth__stat">
+                        <span class="auth__stat-value" data-count-up="1284">1,284</span>
+                        <span class="auth__stat-label">Titles archived</span>
+                    </div>
+                    <div class="auth__stat-divider" aria-hidden="true"></div>
+                    <div class="auth__stat">
+                        <span class="auth__stat-value" data-count-up="36">36</span>
+                        <span class="auth__stat-label">Active advisers</span>
+                    </div>
+                    <div class="auth__stat-divider" aria-hidden="true"></div>
+                    <div class="auth__stat">
+                        <span class="auth__stat-value" data-count-up="212">212</span>
+                        <span class="auth__stat-label">Duplicates caught</span>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <div class="auth__center" aria-hidden="true">
@@ -454,6 +524,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle URL hash for direct register access
     if (window.location.hash === '#register') {
         document.querySelector('[data-switch="register"]')?.click();
+    }
+
+    // Count-up animation for pipeline stats
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+        document.querySelectorAll('[data-count-up]').forEach(el => {
+            const target = parseInt(el.dataset.countUp.replace(/,/g, ''), 10);
+            const duration = 800;
+            const start = performance.now();
+            const step = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(target * eased);
+                el.textContent = current.toLocaleString();
+                if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
     }
 });
 </script>

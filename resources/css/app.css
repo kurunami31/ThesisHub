@@ -3183,13 +3183,14 @@ hr { border: 0; }
 }
 
 /* The connecting line running down the left side of the stepper —
-   centered on the nodes (8px from left edge). */
+   centered on the nodes (8px from left edge), spanning exactly from
+   the first node center to the last node center. */
 .auth__steps::before {
     content: "";
     position: absolute;
     left: 8px;
-    top: 18px;
-    bottom: 18px;
+    top: 20px;
+    bottom: 20px;
     width: 1px;
     background: rgba(255, 255, 255, .1);
     z-index: 0;

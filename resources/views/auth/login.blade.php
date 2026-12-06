@@ -6,16 +6,15 @@
 <style nonce="{{ $cspNonce }}">
 .auth__form-wrapper {
     position: relative;
+    display: grid;
     width: 100%;
     max-width: 420px;
     margin: 0 auto;
-    height: 800px;
     overflow: hidden;
 }
 .auth__form {
-    position: absolute;
-    top: 0;
-    left: 0;
+    grid-area: 1 / 1;
+    align-self: start;
     width: 100%;
     max-width: 420px;
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
@@ -131,7 +130,10 @@
 @section('content')
 <div class="auth">
     <section class="auth__brand">
-        <img src="{{ asset('brand/logo-white.png') }}" alt="ThesisHub" width="208" height="39">
+        <div class="auth__top">
+            <img src="{{ asset('brand/logo-white.png') }}" alt="ThesisHub" width="208" height="39">
+            <span class="auth__meta">ITPE 130 · WST2</span>
+        </div>
 
         <div class="auth__statement">
             <div class="auth__lead">
@@ -141,19 +143,40 @@
                     <span class="auth__statement-sub">Screened before review.</span>
                 </h2>
                 <p>
-                    Titles are matched against the department archive before they reach
-                    a reviewer.
+                    Every title is matched against the department archive.
                 </p>
             </div>
 
-            <div class="auth__checks">
-                <span class="auth__checks-label">What the system checks</span>
-                <ul class="auth__points">
-                    <li>Three similarity checks on every title</li>
-                    <li>Adviser capacity enforced, never hidden</li>
-                    <li>Decisions recorded with author and time</li>
-                </ul>
-            </div>
+            <figure class="auth__specimen" aria-label="Example duplicate screening result">
+                <figcaption class="auth__specimen-head">
+                    <span class="auth__specimen-label">Screening specimen</span>
+                    <span class="auth__specimen-live"><i aria-hidden="true"></i>live</span>
+                </figcaption>
+
+                <div class="auth__specimen-row">
+                    <span class="auth__specimen-k">Incoming</span>
+                    <span class="auth__specimen-title">Campus Shuttle Route Board</span>
+                </div>
+
+                <div class="auth__specimen-row">
+                    <span class="auth__specimen-k">Closest archive match</span>
+                    <span class="auth__specimen-title">Campus Shuttle Route Information System</span>
+                </div>
+
+                <div class="auth__meter" role="img" aria-label="Similarity 0.82, above the 0.70 block threshold">
+                    <span class="auth__meter-track">
+                        <span class="auth__meter-fill"></span>
+                        <span class="auth__meter-threshold" aria-hidden="true"></span>
+                    </span>
+                    <span class="auth__meter-score">0.82</span>
+                    <span class="auth__meter-verdict">Block</span>
+                </div>
+
+                <div class="auth__specimen-foot">
+                    <span>Jaccard · Trigram · Keyword</span>
+                    <span>Block ≥ 0.70 · Warn ≥ 0.45</span>
+                </div>
+            </figure>
 
             <div class="auth__flow" aria-label="Proposal lifecycle">
                 <span class="auth__flow-label">Lifecycle</span>

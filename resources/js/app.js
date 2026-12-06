@@ -1241,7 +1241,10 @@ function initFormValidation() {
 
         fields.forEach((field) => {
             field.addEventListener('blur', () => {
-                if (field.value.trim() !== '' || field.required) {
+                // Only react to a field the visitor has actually filled in.
+                // An untouched required field waits for submit, otherwise
+                // merely tabbing through the page would flag everything.
+                if (field.value.trim() !== '') {
                     validate(field);
                 }
             });

@@ -3055,28 +3055,179 @@ hr { border: 0; }
 
 .auth__statement {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    column-gap: 40px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: 32px;
     row-gap: 24px;
     align-items: start;
-    max-width: 560px;
+    width: 100%;
+    max-width: 604px;
+}
+
+.auth__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.auth__meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #6f87a5;
+    white-space: nowrap;
 }
 
 .auth__lead { min-width: 0; }
 
-.auth__checks {
+.auth__specimen {
+    position: relative;
+    margin: 0;
     min-width: 0;
-    padding-top: 7px;
-    border-top: 1px solid rgba(255, 255, 255, .14);
+    padding: 15px 15px 13px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .02));
+    box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9);
 }
 
-.auth__checks-label {
-    display: block;
+.auth__specimen::before {
+    content: "";
+    position: absolute;
+    inset: 0 16px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, .85), transparent);
+}
+
+.auth__specimen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 11px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.auth__specimen-label {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #9fb4cc;
+}
+
+.auth__specimen-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 9.5px;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: #6f87a5;
+    color: #8fb6ff;
+}
+
+.auth__specimen-live i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4f8cff;
+    box-shadow: 0 0 0 3px rgba(79, 140, 255, .18);
+}
+
+.auth__specimen-row { margin-bottom: 12px; }
+
+.auth__specimen-k {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #8298b3;
+}
+
+.auth__specimen-title {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: #eef4fc;
+}
+
+.auth__meter {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 4px;
+}
+
+.auth__meter-track {
+    position: relative;
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+
+.auth__meter-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 82%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3b82f6, #ef4444);
+    animation: auth-meter 1.1s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.auth__meter-threshold {
+    position: absolute;
+    inset: 0 auto 0 70%;
+    width: 1px;
+    background: rgba(255, 255, 255, .62);
+}
+
+@keyframes auth-meter {
+    from { width: 0; }
+    to { width: 82%; }
+}
+
+.auth__meter-score {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.auth__meter-verdict {
+    padding: 2px 6px;
+    border: 1px solid rgba(248, 113, 113, .45);
+    border-radius: 4px;
+    background: rgba(239, 68, 68, .18);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #ffc2c2;
+}
+
+.auth__specimen-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #8298b3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth__meter-fill { animation: none; }
 }
 
 .auth__statement h2 {

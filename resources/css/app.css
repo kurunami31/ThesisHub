@@ -3031,7 +3031,7 @@ hr { border: 0; }
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 36px 56px 32px;
+    padding: 48px 56px 32px;
     background:
         radial-gradient(720px 520px at 88% 6%, rgba(67, 130, 255, .28), transparent 64%),
         radial-gradient(520px 420px at 4% 100%, rgba(37, 99, 235, .20), transparent 70%),

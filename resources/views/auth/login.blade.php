@@ -88,42 +88,7 @@
 .password-field .input {
     padding-right: 52px;
 }
-.auth__statement-sub {
-    display: block;
-    margin-top: 8px;
-    font-size: 16px;
-    line-height: 1.45;
-    font-weight: 500;
-    letter-spacing: -.01em;
-    color: #9fb6cf;
-}
-.auth__flow {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
-    margin-top: 0;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-.auth__flow-label {
-    color: #6f87a5;
-}
-.auth__flow-steps {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: nowrap;
-    gap: 6px;
-    color: #cfdced;
-}
-.auth__flow-steps span[aria-hidden] {
-    color: #5d7593;
-}
+
 </style>
 @endpush
 
@@ -132,68 +97,32 @@
     <section class="auth__brand">
         <div class="auth__top">
             <img src="{{ asset('brand/logo-white.png') }}" alt="ThesisHub" width="208" height="39">
-            <span class="auth__meta">ITPE 130 · WST2</span>
         </div>
 
         <div class="auth__statement">
-            <div class="auth__lead">
-                <span class="eyebrow" style="color: #7fb0ff;">BSIT Capstone Program</span>
-                <h2>
-                    Your research starts here.
-                    <span class="auth__statement-sub">Screened before review.</span>
-                </h2>
-                <p>
-                    Every title is matched against the department archive.
-                </p>
-            </div>
+            <span class="auth__eyebrow">BSIT Capstone Program</span>
+            <h2 class="auth__title">
+                <span>Your research</span>
+                <span class="auth__title-accent">starts here.</span>
+            </h2>
+            <p class="auth__sub">
+                Every title is screened against the department archive before an adviser reads it.
+            </p>
+            <div class="auth__rule" aria-hidden="true"></div>
+        </div>
 
-            <figure class="auth__specimen" aria-label="Example duplicate screening result">
-                <figcaption class="auth__specimen-head">
-                    <span class="auth__specimen-label">Screening specimen</span>
-                    <span class="auth__specimen-live"><i aria-hidden="true"></i>live</span>
-                </figcaption>
-
-                <div class="auth__specimen-row">
-                    <span class="auth__specimen-k">Incoming</span>
-                    <span class="auth__specimen-title">Campus Shuttle Route Board</span>
-                </div>
-
-                <div class="auth__specimen-row">
-                    <span class="auth__specimen-k">Closest archive match</span>
-                    <span class="auth__specimen-title">Campus Shuttle Route Information System</span>
-                </div>
-
-                <div class="auth__meter" role="img" aria-label="Similarity 0.82, above the 0.70 block threshold">
-                    <span class="auth__meter-track">
-                        <span class="auth__meter-fill"></span>
-                        <span class="auth__meter-threshold" aria-hidden="true"></span>
-                    </span>
-                    <span class="auth__meter-score">0.82</span>
-                    <span class="auth__meter-verdict">Block</span>
-                </div>
-
-                <div class="auth__specimen-foot">
-                    <span>Jaccard · Trigram · Keyword</span>
-                    <span>Block ≥ 0.70 · Warn ≥ 0.45</span>
-                </div>
-            </figure>
-
-            <div class="auth__flow" aria-label="Proposal lifecycle">
-                <span class="auth__flow-label">Lifecycle</span>
-                <span class="auth__flow-steps">
-                    <span>Draft</span>
-                    <span aria-hidden="true">→</span>
-                    <span>Submitted</span>
-                    <span aria-hidden="true">→</span>
-                    <span>Review</span>
-                    <span aria-hidden="true">→</span>
-                    <span>Decision</span>
-                </span>
-            </div>
+        <div class="auth__center" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="56" stroke="rgba(120,168,255,.35)" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="44" stroke="rgba(96,165,250,.25)" stroke-width="1"/>
+                <circle cx="60" cy="60" r="28" stroke="rgba(147,186,255,.18)" stroke-width="1"/>
+                <circle cx="60" cy="60" r="10" fill="rgba(96,165,250,.35)"/>
+            </svg>
         </div>
 
         <div class="auth__foot">
-            Bachelor of Science in Information Technology · Demonstration instance
+            <span>Bachelor of Science in Information Technology</span>
+            <span class="auth__foot-meta">Demonstration instance</span>
         </div>
     </section>
 

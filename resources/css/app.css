@@ -3077,6 +3077,7 @@ hr { border: 0; }
 .auth__statement {
     width: 100%;
     margin-bottom: 8px; /* small gap before pipeline */
+    text-align: center;
 }
 
 .auth__top {
@@ -3114,6 +3115,11 @@ hr { border: 0; }
     opacity: .55;
 }
 
+/* Override text-align for eyebrow to keep it left-aligned with logo. */
+.auth__top .auth__eyebrow {
+    text-align: left;
+}
+
 .auth__title {
     margin: 12px 0 0;
     font-family: var(--display);
@@ -3135,7 +3141,7 @@ hr { border: 0; }
 }
 
 .auth__sub {
-    margin: 12px 0 0;
+    margin: 12px auto 0; /* centered */
     max-width: 40ch;
     font-size: 13.5px;
     line-height: 1.55;
@@ -3144,8 +3150,7 @@ hr { border: 0; }
 
 /* One simple rule to anchor the composition. */
 .auth__rule {
-    margin: 16px 0 0;
-    width: 100%;
+    margin: 16px auto 0; /* centered */
     max-width: 220px;
     height: 1px;
     background: linear-gradient(90deg, rgba(255, 255, 255, .25), transparent);
@@ -3155,9 +3160,12 @@ hr { border: 0; }
 .auth__pipeline {
     margin-top: 16px;
     padding-bottom: 8px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* Section label matching the eyebrow style. */
+/* Section label matching the eyebrow style — left-aligned like the eyebrow. */
 .auth__pipeline-head {
     display: flex;
     align-items: center;
@@ -3180,18 +3188,20 @@ hr { border: 0; }
     white-space: nowrap;
 }
 
-/* Vertical stepper — ordered list with connecting line. */
+/* Vertical stepper — ordered list with connecting line, centered as a block. */
 .auth__steps {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 0;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
     list-style: none;
+    width: fit-content;
+    max-width: 100%;
 }
 
-/* The connecting line running down the left side. */
+/* The connecting line running down the left side of the stepper. */
 .auth__steps::before {
     content: "";
     position: absolute;
@@ -3322,19 +3332,23 @@ hr { border: 0; }
     align-self: flex-start;
 }
 
-/* Stats row — three compact metrics with vertical dividers. */
+/* Stats row — three compact metrics with vertical dividers, centered. */
 .auth__stats {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: center;
+    gap: 16px;
     margin-top: 18px;
     padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, .1);
+    width: 100%;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .auth__stat {
-    flex: 1 1 0;
+    flex: 0 0 auto;
     text-align: center;
 }
 

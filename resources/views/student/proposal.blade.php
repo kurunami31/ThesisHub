@@ -25,6 +25,10 @@
         </section>
     </div>
 @else
+@php
+    $submissionOpen = $group?->academicTerm?->isSubmissionOpen() ?? false;
+    $submissionReason = $group?->academicTerm?->submissionWindowReason();
+@endphp
 <div class="page-container" id="main">
     {/* Page Header */}
     <header class="page-header">

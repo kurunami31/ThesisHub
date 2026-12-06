@@ -3115,7 +3115,7 @@ hr { border: 0; }
 }
 
 .auth__title {
-    margin: 18px 0 0; /* more space after eyebrow */
+    margin: 28px 0 0; /* more space after eyebrow */
     font-family: var(--display);
     font-size: clamp(34px, 3.3vw, 48px);
     font-weight: 600;
@@ -3135,7 +3135,7 @@ hr { border: 0; }
 }
 
 .auth__sub {
-    margin: 16px 0 0; /* more space after title */
+    margin: 16px 0 0; /* space after title */
     max-width: 40ch;
     font-size: 13.5px;
     line-height: 1.55;

@@ -19,6 +19,7 @@ class UpdateSpecializationRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:80', Rule::unique('specializations', 'name')->ignore($specialization)],
             'description' => ['nullable', 'string', 'max:255'],
+            'department_id' => ['required', 'exists:departments,id'],
         ];
     }
 }

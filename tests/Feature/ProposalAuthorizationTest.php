@@ -226,4 +226,26 @@ class ProposalAuthorizationTest extends TestCase
             ->get(route('adviser.proposals.show', $this->proposalA))
             ->assertForbidden();
     }
+
+    public function test_a_student_may_delete_their_own_draft_over_the_api(): void
+    {
+        $this->actingAs($this->studentA)
+            ->deleteJson("/api/proposals/{$this->proposalA->id}")
+            ->assertNoContent();
+
+        $this->assertDatabaseMissing('proposals', ['id' => $this->proposalA->id]);
+    }
+
+    public function test_a_student_cannot_delete_another_groups_or_a_submitted_proposal(): void
+    {
+        $this->actingAs($this->studentA)
+            ->deleteJson("/api/proposals/{$this->proposalB->id}")
+            ->assertForbidden();
+
+        $submitted = $this->moveToUnderReview($this->proposalA);
+
+        $this->actingAs($this->studentA)
+            ->deleteJson("/api/proposals/{$submitted->id}")
+            ->assertForbidden();
+    }
 }

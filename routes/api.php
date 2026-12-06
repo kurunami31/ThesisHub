@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::post('/auth/token', [AuthController::class, 'store']);
+Route::post('/auth/token', [AuthController::class, 'store'])->middleware('throttle:login');
 Route::delete('/auth/token', [AuthController::class, 'destroy'])->middleware('auth:sanctum');
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -31,10 +31,14 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::apiResource('proposals', ProposalController::class)
-        ->only(['index', 'show', 'store', 'update']);
+        ->only(['index', 'show', 'store', 'update', 'destroy']);
 
     Route::post('/proposals/{proposal}/submit', [ProposalController::class, 'submit']);
-    Route::post('/similarity/preview', [ProposalController::class, 'preview']);
+
+    // The preview compares against the whole archive on every pause in
+    // typing, so it carries its own tighter budget.
+    Route::post('/similarity/preview', [ProposalController::class, 'preview'])
+        ->middleware('throttle:similarity-preview');
 
     Route::get('/queue/status', [QueueController::class, 'status']);
 });

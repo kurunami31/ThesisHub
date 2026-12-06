@@ -15,6 +15,8 @@ use App\Services\Similarity\SimilarityEngine;
 use App\Support\TextNormalizer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -124,6 +126,25 @@ class ProposalController extends Controller
         $this->proposals->replaceTokens($proposal->id, app(TextNormalizer::class)->tokenize($data['title']));
 
         return response()->json(['data' => new ProposalResource($proposal->refresh())]);
+    }
+
+    /**
+     * Remove an untouched draft.
+     *
+     * Child proposals point at this row with ON DELETE RESTRICT, so they are
+     * detached first instead of letting the database refuse the delete. Every
+     * other relation (tokens, matches, comments, attachments) cascades.
+     */
+    public function destroy(Proposal $proposal): Response
+    {
+        Gate::authorize('delete', $proposal);
+
+        DB::transaction(function () use ($proposal): void {
+            $proposal->children()->update(['parent_id' => null]);
+            $proposal->delete();
+        });
+
+        return response()->noContent();
     }
 
     public function submit(Request $request, Proposal $proposal): JsonResponse

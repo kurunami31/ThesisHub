@@ -17,8 +17,8 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th scope="col">Code</th>
-                                <th scope="col">Name</th>
+                                <th scope="col" style="text-align: left;">Code</th>
+                                <th scope="col" style="text-align: center;">Name</th>
                                 <th scope="col" class="text-right">Actions</th>
                             </tr>
                         </thead>
@@ -26,7 +26,7 @@
                             @foreach ($departments as $dept)
                                 <tr>
                                     <td><code>{{ $dept->code }}</code></td>
-                                    <td>{{ $dept->name }}</td>
+                                    <td style="text-align: center;">{{ $dept->name }}</td>
                                     <td>
                                         <div class="row-actions">
                                             <button type="button" class="btn btn--ghost btn--sm" data-edit-dept='{{ json_encode($dept) }}'>Edit</button>
@@ -61,8 +61,8 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th scope="col">Code</th>
-                                <th scope="col">Name</th>
+                                <th scope="col" style="text-align: left;">Code</th>
+                                <th scope="col" style="text-align: center;">Name</th>
                                 <th scope="col">Department</th>
                                 <th scope="col" class="text-right">Actions</th>
                             </tr>
@@ -71,7 +71,7 @@
                             @foreach ($programs as $prog)
                                 <tr>
                                     <td><code>{{ $prog->code }}</code></td>
-                                    <td>{{ $prog->name }}</td>
+                                    <td style="text-align: center;">{{ $prog->name }}</td>
                                     <td>{{ $prog->department->code ?? '—' }}</td>
                                     <td>
                                         <div class="row-actions">
@@ -108,7 +108,7 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th scope="col">Name</th>
+                            <th scope="col" style="text-align: left;">Name</th>
                             <th scope="col">Description</th>
                             <th scope="col" class="text-right">Actions</th>
                         </tr>
@@ -255,6 +255,15 @@
                 'rows' => 3,
             ])
 
+            @include('partials.form-field', [
+                'name' => 'department_id',
+                'type' => 'select',
+                'label' => 'Department',
+                'required' => true,
+                'options' => $departments->mapWithKeys(fn($d) => [$d->id => $d->code . ' — ' . $d->name])->toArray(),
+                'emptyOption' => 'Select department',
+            ])
+
             <footer class="modal__footer">
                 <button type="button" class="btn btn--secondary" data-modal-close>Cancel</button>
                 <button type="submit" class="btn btn--primary">Save</button>
@@ -327,6 +336,7 @@ document.querySelectorAll('[data-edit-spec]').forEach(btn => {
         document.getElementById('spec-id').value = spec.id;
         document.getElementById('spec-name').value = spec.name;
         document.getElementById('spec-description').value = spec.description ?? '';
+        document.getElementById('spec-department_id').value = spec.department_id ?? '';
         document.querySelector('#spec-form').action = '{{ route('admin.reference.specializations.update', ':id') }}'.replace(':id', spec.id);
         document.querySelector('#spec-form [name="_method"]').value = 'PUT';
         openModal(document.getElementById('spec-modal'));
@@ -351,6 +361,7 @@ document.querySelectorAll('.modal').forEach(modal => {
             }
             if (modal.id === 'spec-modal') {
                 document.getElementById('spec-modal-title').textContent = 'Add specialization';
+                document.getElementById('spec-department_id').value = '';
                 document.querySelector('#spec-form').action = '{{ route('admin.reference.specializations.store') }}';
                 document.querySelector('#spec-form [name="_method"]').value = 'POST';
             }

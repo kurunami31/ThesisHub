@@ -1456,6 +1456,21 @@ hr { border: 0; }
     vertical-align: middle;
 }
 
+/* Headers are centred; the identifying first column stays left-aligned. */
+.table th,
+.table td {
+    text-align: center;
+}
+
+.table td:first-child {
+    text-align: left;
+}
+
+.table .row-actions,
+.table .form-actions {
+    justify-content: center;
+}
+
 .table tbody tr:last-child td { border-bottom: 0; }
 .table tbody tr { transition: background .12s var(--ease); }
 .table tbody tr:hover { background: var(--surface-2); }
@@ -3038,7 +3053,31 @@ hr { border: 0; }
 .auth__brand > * { position: relative; z-index: 1; }
 .auth__brand img { width: 208px; height: auto; }
 
-.auth__statement { max-width: 32ch; }
+.auth__statement {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    column-gap: 40px;
+    row-gap: 24px;
+    align-items: start;
+    max-width: 560px;
+}
+
+.auth__lead { min-width: 0; }
+
+.auth__checks {
+    min-width: 0;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+.auth__checks-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #6f87a5;
+}
 
 .auth__statement h2 {
     color: #fff;
@@ -3053,15 +3092,15 @@ hr { border: 0; }
 .auth__points {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    margin-top: 24px;
+    gap: 10px;
+    margin-top: 14px;
     list-style: none;
     padding: 0;
 }
 
 .auth__points li {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 9px;
     font-size: 12.5px;
     color: #bccde2;
@@ -3071,6 +3110,7 @@ hr { border: 0; }
     content: "";
     width: 6px;
     height: 6px;
+    margin-top: 6px;
     border-radius: 50%;
     background: #6ea8ff;
     box-shadow: 0 0 0 3px rgba(110, 168, 255, .16);
@@ -3211,6 +3251,14 @@ hr { border: 0; }
     .topbar { padding-inline: 24px; }
 }
 
+@media (max-width: 1200px) {
+    .auth__statement {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 22px;
+        max-width: 42ch;
+    }
+}
+
 @media (max-width: 980px) {
     .search-trigger { min-width: 0; width: 38px; padding: 0; justify-content: center; }
     .search-trigger__label,
@@ -3301,6 +3349,75 @@ hr { border: 0; }
     .dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .table td,
     .table th { padding-inline: 12px; }
+}
+
+@media (max-width: 720px) {
+    .table-wrap--stacked {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .table--stacked,
+    .table--stacked tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .table--stacked thead { display: none; }
+
+    .table--stacked tbody {
+        padding: 12px;
+        background: var(--surface-2);
+    }
+
+    .table--stacked tbody tr {
+        display: block;
+        margin-bottom: 10px;
+        padding: 2px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+    }
+
+    .table--stacked tbody tr:last-child { margin-bottom: 0; }
+    .table--stacked tbody tr:hover { background: var(--surface); }
+
+    .table--stacked tbody td {
+        display: grid;
+        grid-template-columns: minmax(84px, 38%) minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+    }
+
+    .table--stacked tbody td::before {
+        content: attr(data-label);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        text-align: left;
+    }
+
+    .table--stacked tbody td:first-child {
+        display: block;
+        padding: 11px 0 9px;
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    .table--stacked tbody td:first-child::before { display: none; }
+    .table--stacked tbody td:last-child { border-bottom: 0; }
+
+    .table--stacked tbody td > .row-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .table--stacked .user-cell { align-items: flex-start; }
 }
 
 @media (max-width: 560px) {

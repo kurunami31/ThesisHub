@@ -4,13 +4,21 @@ $label = $label ?? '';
 $fieldKey = str_ends_with($name, '[]') ? substr($name, 0, -2) : $name;
 $id = $id ?? $fieldKey;
 $type = $type ?? 'text';
+$errorId = $id . '-error';
+$helpId = $id . '-help';
+
+// Resolve error early (supports explicit $error or auto from $errors bag)
+$error = $error ?? (isset($errors) ? $errors->first($fieldKey) : null);
+$help = $help ?? null;
+
+$describedBy = $error ? $errorId : ($help ? $helpId : null);
+$ariaDescribedBy = $describedBy ? 'aria-describedby="' . $describedBy . '"' : '';
+$ariaInvalid = $error ? 'aria-invalid="true"' : '';
 $required = $required ?? false;
 $disabled = $disabled ?? false;
 $readonly = $readonly ?? false;
 $value = $value ?? old($fieldKey);
 $placeholder = $placeholder ?? '';
-$help = $help ?? null;
-$error = $error ?? $errors->first($fieldKey);
 $isOptionGroup = $type === 'checkbox' && ! empty($options ?? []);
 $classes = $classes ?? '';
 $before = $before ?? null;
@@ -43,7 +51,7 @@ $append = $append ?? null;
                 @php
                     $selectedValue = old($fieldKey, $value);
                 @endphp
-                <select id="{{ $id }}" name="{{ $name }}" class="input @error($name) input--error @enderror" {{ $required ? 'required' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $readonly ? 'readonly' : '' }} {{ isset($multiple) ? 'multiple' : '' }}>
+                <select id="{{ $id }}" name="{{ $name }}" class="input @error($name) input--error @enderror" {{ $required ? 'required' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $readonly ? 'readonly' : '' }} {{ $ariaDescribedBy }} {{ $ariaInvalid }} {{ isset($multiple) ? 'multiple' : '' }}>
                     @if (isset($emptyOption))
                         <option value="">{{ $emptyOption }}</option>
                     @endif
@@ -56,7 +64,7 @@ $append = $append ?? null;
                 @break
 
             @case('textarea')
-                <textarea id="{{ $id }}" name="{{ $name }}" class="input @error($name) input--error @enderror" {{ $required ? 'required' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $readonly ? 'readonly' : '' }} placeholder="{{ $placeholder }}" rows="{{ $rows ?? 3 }}">{{ old($name, $value) }}</textarea>
+                <textarea id="{{ $id }}" name="{{ $name }}" class="input @error($name) input--error @enderror" {{ $required ? 'required' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $readonly ? 'readonly' : '' }} {{ $ariaDescribedBy }} {{ $ariaInvalid }} placeholder="{{ $placeholder }}" rows="{{ $rows ?? 3 }}">{{ old($name, $value) }}</textarea>
                 @break
 
             @case('checkbox')
@@ -64,7 +72,7 @@ $append = $append ?? null;
                     @php
                         $selectedValues = array_map('strval', (array) old($fieldKey, $value ?? []));
                     @endphp
-                    <div class="form-check-group" role="group" aria-labelledby="{{ $id }}-label">
+                    <div class="form-check-group" role="group" aria-labelledby="{{ $id }}-label" @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif @if ($error) aria-invalid="true" @endif>
                         <div class="label" id="{{ $id }}-label">
                             {{ $label }}
                             @if ($required)
@@ -89,7 +97,7 @@ $append = $append ?? null;
                     </div>
                 @else
                     <label class="form-check">
-                        <input type="checkbox" id="{{ $id }}" name="{{ $name }}" class="checkbox" value="{{ $checkboxValue ?? 1 }}" {{ old($fieldKey, $value) ? 'checked' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $required ? 'required' : '' }}>
+                        <input type="checkbox" id="{{ $id }}" name="{{ $name }}" class="checkbox" value="{{ $checkboxValue ?? 1 }}" {{ old($fieldKey, $value) ? 'checked' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $required ? 'required' : '' }} {{ $ariaDescribedBy }} {{ $ariaInvalid }}>
                         <span class="form-check__label">{{ $label }}</span>
                     </label>
                 @endif
@@ -108,7 +116,7 @@ $append = $append ?? null;
                 @break
 
             @default
-                <input type="{{ $type }}" id="{{ $id }}" name="{{ $name }}" class="input @error($name) input--error @enderror" {{ $required ? 'required' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $readonly ? 'readonly' : '' }} value="{{ old($name, $value) }}" placeholder="{{ $placeholder }}" {{ isset($min) ? 'min="' . $min . '"' : '' }} {{ isset($max) ? 'max="' . $max . '"' : '' }} {{ isset($maxlength) ? 'maxlength="' . $maxlength . '"' : '' }} {{ isset($pattern) ? 'pattern="' . $pattern . '"' : '' }} {{ isset($autocomplete) ? 'autocomplete="' . $autocomplete . '"' : '' }}>
+                <input type="{{ $type }}" id="{{ $id }}" name="{{ $name }}" class="input @error($name) input--error @enderror" {{ $required ? 'required' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $readonly ? 'readonly' : '' }} {{ $ariaDescribedBy }} {{ $ariaInvalid }} value="{{ old($name, $value) }}" placeholder="{{ $placeholder }}" {{ isset($min) ? 'min="' . $min . '"' : '' }} {{ isset($max) ? 'max="' . $max . '"' : '' }} {{ isset($maxlength) ? 'maxlength="' . $maxlength . '"' : '' }} {{ isset($pattern) ? 'pattern="' . $pattern . '"' : '' }} {{ isset($autocomplete) ? 'autocomplete="' . $autocomplete . '"' : '' }}>
         @endswitch
 
         @if ($after)
@@ -117,8 +125,8 @@ $append = $append ?? null;
     </div>
 
     @if ($error)
-        <p class="text-danger text-sm mt-1" role="alert">{{ $error }}</p>
+        <p id="{{ $errorId }}" class="text-danger text-sm mt-1" role="alert">{{ $error }}</p>
     @elseif ($help)
-        <p class="text-sm text-muted mt-1">{{ $help }}</p>
+        <p id="{{ $helpId }}" class="text-sm text-muted mt-1">{{ $help }}</p>
     @endif
 </div>

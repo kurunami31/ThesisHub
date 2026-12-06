@@ -59,6 +59,17 @@ class ProposalPolicy
             && $proposal->status->isEditable();
     }
 
+    /**
+     * Deleting is narrower than editing: only an untouched draft may be
+     * removed. A revision keeps the submitted version as evidence, so the
+     * group withdraws it by starting again rather than erasing history.
+     */
+    public function delete(User $user, Proposal $proposal): bool
+    {
+        return $this->belongsToStudent($user, $proposal)
+            && $proposal->status === ProposalStatus::Draft;
+    }
+
     public function review(User $user, Proposal $proposal): bool
     {
         if (! $user->role->canReviewProposals()) {

@@ -10,6 +10,7 @@ use App\Http\Controllers\Adviser\AdviseeController;
 use App\Http\Controllers\Adviser\ProposalController as AdviserProposalController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Chair\AdviserController as ChairAdviserController;
 use App\Http\Controllers\Chair\AnalyticsController as ChairAnalyticsController;
 use App\Http\Controllers\Chair\CommentController as ChairCommentController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Student\CommentController as StudentCommentController;
 use App\Http\Controllers\Student\ProposalController as StudentProposalController;
+use App\Http\Controllers\ThemePreferenceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,12 +36,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
 
+// Colour theme is a client preference, so it must be writable before sign-in.
+// The value is validated and stored by PHP (encrypted cookie), not by hand.
+Route::post('/preferences/theme', ThemePreferenceController::class)->name('preferences.theme');
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
 
     // Failed attempts are counted inside the controller, keyed by email + IP,
     // so a successful sign-in is never throttled and a wrong password is.
     Route::post('/login', [LoginController::class, 'store']);
+
+    Route::get('/register', [RegisterController::class, 'show'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store']);
 });
 
 Route::post('/logout', [LoginController::class, 'destroy'])

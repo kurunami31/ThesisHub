@@ -54,7 +54,7 @@
                             <th scope="col">Department</th>
                             <th scope="col">Rank</th>
                             <th scope="col" class="text-center">Capacity</th>
-                            <th scope="col">Specializations</th>
+                            <th scope="col" style="text-align: center;">Specializations</th>
                             <th scope="col">Actions</th>
                         </tr>
                     </thead>
@@ -76,9 +76,9 @@
                                 <td class="text-center">
                                     <span class="badge neutral badge--plain">{{ $f->max_advisees }} max</span>
                                 </td>
-                                <td>
+                                <td style="text-align: center;">
                                     @if ($f->specializations->isNotEmpty())
-                                        <div class="flex flex-wrap gap-2">
+                                        <div class="flex flex-wrap gap-2 justify-center" style="justify-content: center;">
                                             @foreach ($f->specializations as $spec)
                                                 <span class="chip">{{ $spec->name }} <span class="text-muted">{{ $spec->pivot->proficiency }}</span></span>
                                             @endforeach

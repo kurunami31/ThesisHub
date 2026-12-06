@@ -18,10 +18,11 @@
         (function () {
             try {
                 var stored = window.localStorage.getItem('thesishub.theme');
+                var cookieTheme = @json($themePreference ?? null);
                 var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.dataset.theme = stored || (prefersDark ? 'dark' : 'light');
+                document.documentElement.dataset.theme = stored || cookieTheme || (prefersDark ? 'dark' : 'light');
             } catch (error) {
-                document.documentElement.dataset.theme = 'light';
+                document.documentElement.dataset.theme = @json($themePreference ?? 'light');
             }
         })();
     </script>

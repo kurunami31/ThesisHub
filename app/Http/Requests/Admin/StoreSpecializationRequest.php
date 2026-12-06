@@ -16,6 +16,7 @@ class StoreSpecializationRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:80', 'unique:specializations,name'],
             'description' => ['nullable', 'string', 'max:255'],
+            'department_id' => ['required', 'exists:departments,id'],
         ];
     }
 }

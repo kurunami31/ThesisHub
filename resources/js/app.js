@@ -24,8 +24,10 @@ onReady(() => {
     initFlashDismiss();
     initToasts();
     initConfirmations();
+    initResponsiveTables();
     initModals();
     initPasswordToggles();
+    initFormValidation();
     initDemoAccounts();
     initCharacterCounter();
     initProposalReadiness();
@@ -65,7 +67,9 @@ function initTheme() {
     apply(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
 
     toggle?.addEventListener('click', () => {
-        apply(root.dataset.theme === 'dark' ? 'light' : 'dark');
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(theme);
+        persistThemePreference(theme);
     });
 
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (event) => {
@@ -78,6 +82,35 @@ function initTheme() {
         }
 
         apply(event.matches ? 'dark' : 'light', false);
+    });
+}
+
+/**
+ * Mirror the theme choice into the PHP-issued cookie.
+ *
+ * localStorage still wins on this device, but the cookie is what lets the
+ * server apply the theme on the next request before paint (and on a device
+ * where localStorage is blocked). Failure is silent: the visual toggle has
+ * already happened, so a refused request must not undo it.
+ */
+function persistThemePreference(theme) {
+    const token = document.querySelector('meta[name="csrf-token"]')?.content;
+
+    if (!token) {
+        return;
+    }
+
+    fetch('/preferences/theme', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': token,
+        },
+        body: JSON.stringify({ theme }),
+        keepalive: true,
+    }).catch(() => {
+        // Offline or a blocked cookie; the local choice still applies.
     });
 }
 
@@ -977,6 +1010,43 @@ function initConfirmations() {
     });
 }
 
+/* ------------------------------------------------------- responsive tables */
+
+function initResponsiveTables() {
+    const tables = Array.from(document.querySelectorAll('.table')).filter((table) => {
+        return !table.closest('.table-wrap--scroll') && !table.hasAttribute('data-no-stack');
+    });
+
+    if (!tables.length) {
+        return;
+    }
+
+    tables.forEach((table) => {
+        const headers = Array.from(table.tHead?.rows[0]?.cells ?? []).map((cell) => {
+            return cell.textContent.trim();
+        });
+
+        table.querySelectorAll('tbody tr').forEach((row) => {
+            Array.from(row.cells).forEach((cell, index) => {
+                if (!cell.hasAttribute('data-label')) {
+                    cell.setAttribute('data-label', headers[index] || 'Details');
+                }
+            });
+        });
+    });
+
+    const media = window.matchMedia('(max-width: 720px)');
+    const apply = () => {
+        tables.forEach((table) => {
+            table.classList.toggle('table--stacked', media.matches);
+            table.closest('.table-wrap')?.classList.toggle('table-wrap--stacked', media.matches);
+        });
+    };
+
+    apply();
+    media.addEventListener('change', apply);
+}
+
 /* ---------------------------------------------------------------- modals */
 
 function initModals() {
@@ -1050,6 +1120,157 @@ function initPasswordToggles() {
             button.setAttribute('aria-pressed', String(reveal));
             button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
             button.title = reveal ? 'Hide password' : 'Show password';
+        });
+    });
+}
+
+/* ------------------------------------------------------- client validation */
+
+/**
+ * Lightweight, accessible validation for forms marked [data-validate].
+ *
+ * Server-side validation remains the authority — this only gives the visitor
+ * an inline answer before a round trip. Fields opt in individually:
+ *
+ *   required                - must not be empty
+ *   type="email"            - must look like an address
+ *   data-minlength="8"      - minimum length
+ *   data-match="other-id"   - must equal another field (password confirmation)
+ *
+ * Errors are real <p role="alert"> nodes tied to the field with aria-invalid,
+ * so screen readers announce the same message a sighted user sees.
+ */
+function initFormValidation() {
+    document.querySelectorAll('form[data-validate]').forEach((form) => {
+        const fields = Array.from(form.querySelectorAll('input, textarea, select')).filter((field) => {
+            return field.required || field.dataset.match || field.dataset.minlength;
+        });
+
+        if (fields.length === 0) {
+            return;
+        }
+
+        const messageFor = (field) => {
+            const value = field.value.trim();
+
+            if (field.required && value === '') {
+                return field.type === 'checkbox' ? 'Please tick this box.' : 'This field is required.';
+            }
+
+            if (field.type === 'email' && value !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                return 'Enter a valid email address.';
+            }
+
+            const min = Number(field.dataset.minlength || field.minLength || 0);
+            if (min > 0 && value.length < min) {
+                return `Use at least ${min} characters.`;
+            }
+
+            if (field.dataset.match) {
+                const other = document.getElementById(field.dataset.match);
+
+                if (other && field.value !== other.value) {
+                    return 'The passwords do not match.';
+                }
+            }
+
+            return '';
+        };
+
+        const clear = (field) => {
+            const errorId = `${field.id}-client-error`;
+            document.getElementById(errorId)?.remove();
+            field.removeAttribute('aria-invalid');
+
+            const describedBy = (field.getAttribute('aria-describedby') || '')
+                .split(/\s+/)
+                .filter((id) => id !== '' && id !== errorId);
+
+            if (describedBy.length > 0) {
+                field.setAttribute('aria-describedby', describedBy.join(' '));
+            } else {
+                field.removeAttribute('aria-describedby');
+            }
+        };
+
+        const show = (field, message) => {
+            if (!field.id) {
+                field.id = `field-${Math.random().toString(36).slice(2, 9)}`;
+            }
+
+            let error = document.getElementById(`${field.id}-client-error`);
+
+            if (!error) {
+                error = document.createElement('p');
+                error.id = `${field.id}-client-error`;
+                error.className = 'text-danger text-sm mt-1';
+                error.setAttribute('role', 'alert');
+
+                const anchor = field.closest('.password-field')
+                    || (field.type === 'checkbox' ? field.closest('.checkbox') : null)
+                    || field;
+
+                anchor.after(error);
+            }
+
+            error.textContent = message;
+
+            const describedBy = (field.getAttribute('aria-describedby') || '')
+                .split(/\s+/)
+                .filter(Boolean);
+
+            if (!describedBy.includes(error.id)) {
+                describedBy.push(error.id);
+            }
+
+            field.setAttribute('aria-describedby', describedBy.join(' '));
+            field.setAttribute('aria-invalid', 'true');
+        };
+
+        const validate = (field) => {
+            const message = messageFor(field);
+
+            if (message) {
+                show(field, message);
+            } else {
+                clear(field);
+            }
+
+            return message === '';
+        };
+
+        fields.forEach((field) => {
+            field.addEventListener('blur', () => {
+                if (field.value.trim() !== '' || field.required) {
+                    validate(field);
+                }
+            });
+
+            field.addEventListener('input', () => {
+                if (document.getElementById(`${field.id}-client-error`)) {
+                    validate(field);
+                }
+
+                // A password change also invalidates the "must match" check.
+                fields
+                    .filter((candidate) => candidate.dataset.match === field.id)
+                    .forEach(validate);
+            });
+        });
+
+        form.addEventListener('submit', (event) => {
+            let firstInvalid = null;
+
+            fields.forEach((field) => {
+                if (!validate(field) && firstInvalid === null) {
+                    firstInvalid = field;
+                }
+            });
+
+            if (firstInvalid) {
+                event.preventDefault();
+                firstInvalid.focus();
+            }
         });
     });
 }

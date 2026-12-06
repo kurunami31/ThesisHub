@@ -48,7 +48,7 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th scope="col">Table</th>
+                            <th scope="col" style="text-align: left;">Table</th>
                             <th scope="col" class="text-right">Rows</th>
                         </tr>
                     </thead>

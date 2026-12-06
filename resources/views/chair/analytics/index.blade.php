@@ -159,7 +159,7 @@
                     <table class="table">
                     <thead>
                         <tr>
-                            <th scope="col">Adviser</th>
+                            <th scope="col" class="text-center">Adviser</th>
                             <th scope="col" class="text-center">Dept</th>
                             <th scope="col" class="text-center">Capacity</th>
                             <th scope="col" class="text-center">Current</th>

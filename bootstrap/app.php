@@ -5,6 +5,7 @@ use App\Console\Commands\RestoreDatabase;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\QueryMonitor;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\ShareThemePreference;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -31,6 +32,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Security headers on every response
         $middleware->append(SecurityHeaders::class);
+
+        // Hand the persisted theme cookie to the inline first-paint script.
+        $middleware->web(append: [ShareThemePreference::class]);
 
         // Query monitoring in local development
         if (env('APP_ENV') === 'local' && env('APP_DEBUG') === 'true') {

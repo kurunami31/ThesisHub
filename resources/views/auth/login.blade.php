@@ -181,15 +181,6 @@
             </section>
         </div>
 
-        <div class="auth__center" aria-hidden="true">
-            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <circle cx="60" cy="60" r="56" stroke="rgba(120,168,255,.35)" stroke-width="1.5"/>
-                <circle cx="60" cy="60" r="44" stroke="rgba(96,165,250,.25)" stroke-width="1"/>
-                <circle cx="60" cy="60" r="28" stroke="rgba(147,186,255,.18)" stroke-width="1"/>
-                <circle cx="60" cy="60" r="10" fill="rgba(96,165,250,.35)"/>
-            </svg>
-        </div>
-
         <div class="auth__foot">
             <span>Bachelor of Science in Information Technology</span>
             <span class="auth__foot-meta">Demonstration instance</span>

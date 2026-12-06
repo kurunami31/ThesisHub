@@ -3399,19 +3399,6 @@ hr { border: 0; }
 /* Mobile — left panel is hidden via existing @media (max-width: 880px) .auth__brand { display: none; }
    so this section naturally doesn't render on mobile. */
 
-/* Central graphic — the project's visual anchor, echoing the clipped circle. */
-.auth__center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 24px 0 0;
-}
-
-.auth__center svg {
-    width: 120px;
-    height: 120px;
-    opacity: .5;
-}
 
 .auth__foot {
     position: relative;
@@ -3454,7 +3441,6 @@ hr { border: 0; }
     .auth__title-accent { animation-delay: .07s; }
     .auth__sub { animation-delay: .12s; }
     .auth__rule { animation-delay: .18s; }
-    .auth__center { animation-delay: .24s; }
 }
 
 @keyframes auth-rise {

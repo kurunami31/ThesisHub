@@ -2375,7 +2375,7 @@ hr { border: 0; }
 
 .table th:last-child,
 .table td:last-child {
-    text-align: right;
+    text-align: center;
 }
 
 .table .row-actions,

@@ -2367,12 +2367,11 @@ hr { border: 0; }
 .table th:first-child,
 .table td:first-child {
     text-align: left;
-    padding-left: 0;
 }
 
 .table th:last-child,
 .table td:last-child {
-    padding-right: 0;
+    text-align: right;
 }
 
 .table .row-actions,

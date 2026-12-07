@@ -1230,7 +1230,7 @@ hr { border: 0; }
     padding: 14px 20px;
     border-top: 1px solid var(--line);
     background: var(--surface-2);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    border-radius: var(--radius-lg);
 }
 
 .card--flat { box-shadow: none; }
@@ -2090,7 +2090,7 @@ hr { border: 0; }
     padding: 14px 22px;
     border-top: 1px solid var(--line);
     background: var(--surface-2);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    border-radius: var(--radius-lg);
 }
 
 .card--flat { box-shadow: none; }
@@ -2272,7 +2272,7 @@ hr { border: 0; }
 
 /* ----------------------------------------------------------------- table */
 
-.table-wrap { overflow-x: auto; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.table-wrap { overflow-x: auto; border-radius: var(--radius-lg); }
 
 .table-wrap--scroll {
     max-height: 560px;

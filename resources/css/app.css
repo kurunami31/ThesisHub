@@ -1190,6 +1190,7 @@ hr { border: 0; }
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-xs);
+    overflow: hidden;
 }
 
 .card > .card__body,
@@ -2061,6 +2062,7 @@ hr { border: 0; }
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-xs);
+    overflow: hidden;
 }
 
 .card > .card__body,
@@ -2307,7 +2309,7 @@ hr { border: 0; }
 
 .table-filters {
     background: var(--surface-2);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: var(--radius-lg);
 }
 
 .table-filters summary {

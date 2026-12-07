@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="page-container" id="main">
-    {/* Page Header */}
+    {{-- Page Header --}}
     <header class="page-header">
         <a href="{{ route('adviser.advisees.index') }}" class="page-header__back">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -24,11 +24,11 @@
         </p>
     </header>
 
-    {/* Page Grid */}
+    {{-- Page Grid --}}
     <div class="page-grid" data-mobile-order="decision,abstract,archive,attachments,submission,part">
-        {/* MAIN COLUMN */}
+        {{-- MAIN COLUMN --}}
         <main class="page-grid__main">
-            {/* Abstract */}
+            {{-- Abstract --}}
             <section class="card" data-order="abstract">
                 <div class="card__head">
                     <h2>Abstract</h2>
@@ -38,7 +38,7 @@
                 </div>
             </section>
 
-            {/* Archive comparison */}
+            {{-- Archive comparison --}}
             <section class="card" data-order="archive">
                 <div class="card__head">
                     <h2>Archive comparison</h2>
@@ -54,7 +54,7 @@
                 </div>
             </section>
 
-            {/* Attachments */}
+            {{-- Attachments --}}
             <section class="card" data-order="attachments">
                 <div class="card__head">
                     <h2>Attachments</h2>
@@ -146,10 +146,10 @@
             </section>
         </main>
 
-        {/* SIDEBAR COLUMN */}
+        {{-- SIDEBAR COLUMN --}}
         <aside class="page-grid__sidebar">
             <div class="page-grid__sidebar-inner">
-                {/* Chair's decision */}
+                {{-- Chair's decision --}}
                 @if ($proposal->decided_at !== null)
                     <section class="card" data-order="decision">
                         <div class="card__head">
@@ -175,7 +175,7 @@
                     </section>
                 @endif
 
-                {/* Submission */}
+                {{-- Submission --}}
                 <section class="card" data-order="submission">
                     <div class="card__head">
                         <h2>Submission</h2>
@@ -197,7 +197,7 @@
                     </div>
                 </section>
 
-                {/* Your part - compact info callout */}
+                {{-- Your part - compact info callout --}}
                 <div class="callout" data-order="part">
                     <svg class="callout__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                     <div class="callout__body">

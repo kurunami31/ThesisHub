@@ -4056,6 +4056,7 @@ hr { border: 0; }
 
 /* Vertical stepper — ordered list with connecting line, left-aligned. */
 .auth__steps {
+    --step-gap: 14px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -4065,36 +4066,36 @@ hr { border: 0; }
     list-style: none;
 }
 
-/* The connecting line running down the left side of the stepper —
-   centered on the nodes (8px from left edge), spanning exactly from
-   the first node center to the last node center. */
-.auth__steps::before {
+.auth__step {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 0 0 var(--step-gap) 32px;
+    z-index: 1;
+}
+
+.auth__step:last-child { padding-bottom: 0; }
+
+/* The connector is drawn per row rather than as one line behind the list,
+   so it always leaves a node at its exact centre and reaches the next node
+   even when a row is taller (active badge) or shorter (last row). */
+.auth__step:not(:last-child)::before {
     content: "";
     position: absolute;
-    left: 8px;
-    top: 20px;
-    bottom: 20px;
+    left: 7.5px;
+    top: 16px;
+    bottom: calc(var(--step-gap) * -1);
     width: 1px;
     background: rgba(255, 255, 255, .1);
     z-index: 0;
 }
 
-.auth__step {
-    position: relative;
-    display: flex;
-    gap: 12px;
-    padding: 6px 0 6px 32px;
-    z-index: 1;
-}
-
-.auth__step:first-child { padding-top: 0; }
-.auth__step:last-child { padding-bottom: 0; }
-
 /* Circular node on the left — centered on the connecting line. */
 .auth__step-node {
     position: absolute;
     left: 0;
-    top: 12px;
+    top: 0;
+    z-index: 1;
     width: 16px;
     height: 16px;
     border-radius: 50%;
@@ -4265,8 +4266,8 @@ hr { border: 0; }
 @media (max-height: 800px) {
     .auth__pipeline { margin-top: 12px; padding-bottom: 8px; }
     .auth__step-desc { display: none; }
-    .auth__step { padding: 4px 0 4px 32px; }
-    .auth__step:first-child { padding-top: 0; }
+    .auth__steps { --step-gap: 16px; }
+    .auth__step { padding: 0 0 var(--step-gap) 32px; }
     .auth__step:last-child { padding-bottom: 0; }
     .auth__stats { margin-top: 14px; padding-top: 8px; }
     .auth__stat-value { font-size: 18px; }

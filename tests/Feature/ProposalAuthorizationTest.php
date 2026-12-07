@@ -165,6 +165,15 @@ class ProposalAuthorizationTest extends TestCase
         $this->assertFalse(Gate::forUser($this->studentA)->allows('update', $this->proposalB));
     }
 
+    public function test_a_student_can_open_their_draft_proposal_page(): void
+    {
+        $this->actingAs($this->studentA)
+            ->get(route('student.proposal.show'))
+            ->assertOk()
+            ->assertSee('Campus Shuttle Route Information Board')
+            ->assertDontSee('{/*');
+    }
+
     public function test_a_student_cannot_update_another_groups_proposal_over_http(): void
     {
         $this->actingAs($this->studentA)

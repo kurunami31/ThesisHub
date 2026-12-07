@@ -27,6 +27,12 @@ class ArchiveSeeder extends Seeder
 
     public function run(): void
     {
+        if (app()->isProduction()) {
+            $this->command?->error('Refusing to seed demo archive data while APP_ENV=production.');
+
+            return;
+        }
+
         // Never double-import. If any proposal exists, the archive is there.
         if (DB::table('proposals')->exists()) {
             $this->command?->warn('Archive already seeded — skipping.');

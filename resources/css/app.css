@@ -3878,7 +3878,7 @@ hr { border: 0; }
 .dl > div dd {
     display: table-cell;
     min-width: 0;
-    padding: 9px 12px;
+    padding: 9px 0;
 }
 
 .dl > div dt {
@@ -3886,15 +3886,12 @@ hr { border: 0; }
     font-size: 11px;
     font-weight: 500;
     color: var(--ink-3);
-    border-right: 1px solid var(--line);
 }
 
 .dl > div dd {
     font-size: 13.5px;
     color: var(--ink);
     word-break: break-word;
-    border-left: 1px solid var(--line);
-    padding-left: 12px;
 }
 
 .dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -3903,13 +3900,12 @@ hr { border: 0; }
 .term-grid {
     display: grid;
     width: 100% !important;
-    gap: 12px;
+    gap: 0;
 }
 
 .term-grid__row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
     border-bottom: 1px solid var(--line);
 }
 
@@ -3928,16 +3924,14 @@ hr { border: 0; }
     font-weight: 500;
     color: var(--ink-3);
     margin: 0 0 4px 0;
-    padding-right: 12px;
-    border-right: 1px solid var(--line);
+    padding-right: 0;
 }
 
 .term-grid__value {
     margin: 0;
     font-size: 13.5px;
     color: var(--ink);
-    padding-left: 12px;
-    border-left: 1px solid var(--line);
+    padding-left: 0;
     word-break: break-word;
 }
 

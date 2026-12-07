@@ -2274,7 +2274,7 @@ hr { border: 0; }
 
 /* ----------------------------------------------------------------- table */
 
-.table-wrap { overflow-x: auto; border-radius: var(--radius-lg); }
+.table-wrap { overflow-x: auto; border-radius: 0; margin-inline: -22px; }
 
 .table-wrap--scroll {
     max-height: 560px;

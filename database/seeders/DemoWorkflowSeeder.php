@@ -55,7 +55,11 @@ class DemoWorkflowSeeder extends Seeder
         $this->students = DB::table('student_profiles')->orderBy('id')->pluck('id')->all();
         $this->chairId = DB::table('users')->where('role', 'chair')->value('id');
 
-        // The six scenarios, in proposal-state order.
+        // The six scenarios, in proposal-state order. The `adviser` value is a
+        // position in $advisers, not a database id: ids shift when the seeder
+        // is run inside a rolled-back test transaction (or into a database
+        // that already has rows), so resolving by position keeps the demo
+        // reproducible everywhere.
         $scenarios = [
             [
                 'code' => 'BSIT-G1', 'group_status' => 'forming', 'proposal_status' => 'draft',
@@ -79,17 +83,17 @@ class DemoWorkflowSeeder extends Seeder
             [
                 'code' => 'BSCS-G2', 'group_status' => 'active', 'proposal_status' => 'under_review',
                 'title' => 'Sensor-Based Water Tank Level Monitoring for Dormitories',
-                'adviser' => 6, 'student' => 153,
+                'adviser' => 5, 'student' => 153,
             ],
             [
                 'code' => 'BSIS-G1', 'group_status' => 'active', 'proposal_status' => 'approved',
                 'title' => 'Clinic Medicine Stock and Expiry Watchlist',
-                'adviser' => 3, 'student' => 154,
+                'adviser' => 2, 'student' => 154,
             ],
             [
                 'code' => 'BSIS-G2', 'group_status' => 'forming', 'proposal_status' => 'revision',
                 'title' => 'Faculty Consultation Hour Booking and No-Show Tracking',
-                'adviser' => 7, 'student' => 155,
+                'adviser' => 6, 'student' => 155,
             ],
         ];
 
@@ -127,7 +131,7 @@ class DemoWorkflowSeeder extends Seeder
                 'group_status' => 'active',
                 'proposal_status' => $status,
                 'title' => $title,
-                'adviser' => $this->advisers[$adviserIndex],
+                'adviser' => $adviserIndex,
                 // Students 0-13 already led archived groups in earlier terms.
                 // The unique key is (term, leader), so reusing them in the
                 // live term is correct, not a violation.
@@ -143,6 +147,7 @@ class DemoWorkflowSeeder extends Seeder
     {
         $now = Carbon::now();
         $programCode = substr($data['code'], 0, 4);
+        $adviserId = $data['adviser'] === null ? null : $this->advisers[$data['adviser']];
 
         $this->sequence++;
         $daysAgo = 2 + ($this->sequence % 9);
@@ -151,7 +156,7 @@ class DemoWorkflowSeeder extends Seeder
             'academic_term_id' => $this->termId,
             'program_id' => $this->programIds[$programCode],
             'leader_student_id' => $this->students[$data['student']],
-            'adviser_id' => $data['adviser'],
+            'adviser_id' => $adviserId,
             'code' => $data['code'],
             'status' => $data['group_status'],
             'created_at' => $now,
@@ -192,10 +197,10 @@ class DemoWorkflowSeeder extends Seeder
 
         $this->storeTokens($proposalId, $this->normalizer->tokenize($data['title']));
 
-        if ($data['adviser'] !== null) {
+        if ($adviserId !== null) {
             DB::table('adviser_assignments')->insert([
                 'group_id' => $groupId,
-                'faculty_profile_id' => $data['adviser'],
+                'faculty_profile_id' => $adviserId,
                 'assigned_by' => $this->chairId,
                 'assigned_at' => $now->copy()->subDays(10),
                 'ended_at' => null,

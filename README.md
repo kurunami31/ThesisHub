@@ -1,5 +1,7 @@
 # ThesisHub
 
+[![Tests](https://github.com/kurunami31/ThesisHub/actions/workflows/tests.yml/badge.svg)](https://github.com/kurunami31/ThesisHub/actions/workflows/tests.yml)
+
 Capstone title vetting and adviser load balancing for the College of Computer
 Studies. Students submit proposals, the system screens them for duplicate or
 near-duplicate titles, the Chair decides, and adviser capacity is tracked on a
@@ -138,7 +140,24 @@ php artisan test
 
 The suite covers authentication, authorization policies, the proposal state
 machine, similarity strategies, analytics and adviser capacity (including the
-database trigger).
+database trigger). `RolePageSmokeTest` additionally renders every role's primary
+screens against the demo dataset, so a controller and its Blade view can no
+longer drift apart unnoticed.
+
+### Continuous integration
+
+Every push to `main` and every pull request runs the same gates on GitHub
+Actions (`tests` job): Composer and npm installs, an asset build, Pint and the
+full PHPUnit suite against a MySQL 8.0 service. The workflow sets
+`log_bin_trust_function_creators` before the suite, so the stored routines the
+migrations create are allowed in CI just as they are locally.
+
+To reproduce CI locally:
+
+```powershell
+vendor/bin/pint --test app tests database routes config
+php artisan test
+```
 
 ## Documentation
 

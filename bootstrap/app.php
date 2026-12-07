@@ -33,6 +33,15 @@ return Application::configure(basePath: dirname(__DIR__))
         // Security headers on every response
         $middleware->append(SecurityHeaders::class);
 
+        // Behind a reverse proxy, trust its forwarded scheme/host so generated
+        // URLs are https and the secure session cookie is actually sent.
+        // Empty by default; set APP_TRUSTED_PROXIES="*" or a comma list.
+        $trustedProxies = env('APP_TRUSTED_PROXIES');
+
+        if (filled($trustedProxies)) {
+            $middleware->trustProxies(at: $trustedProxies === '*' ? '*' : explode(',', (string) $trustedProxies));
+        }
+
         // Hand the persisted theme cookie to the inline first-paint script.
         $middleware->web(append: [ShareThemePreference::class]);
 

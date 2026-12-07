@@ -27,6 +27,12 @@ class UserSeeder extends Seeder
 
     public function run(): void
     {
+        if (app()->isProduction()) {
+            $this->command?->error('Refusing to seed demo accounts while APP_ENV=production.');
+
+            return;
+        }
+
         $passwordHash = Hash::make(self::PASSWORD);
         $departmentId = DB::table('departments')->where('code', 'CCS')->value('id');
 

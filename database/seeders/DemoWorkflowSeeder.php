@@ -41,6 +41,12 @@ class DemoWorkflowSeeder extends Seeder
 
     public function run(): void
     {
+        if (app()->isProduction()) {
+            $this->command?->error('Refusing to seed demo workflow data while APP_ENV=production.');
+
+            return;
+        }
+
         if (DB::table('capstone_groups')->where('code', 'like', '%-G%')->exists()) {
             $this->command?->warn('Demo workflow already seeded — skipping.');
 

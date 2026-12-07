@@ -3835,7 +3835,7 @@ hr { border: 0; }
 
 .dl > div {
     display: grid;
-    grid-template-columns: minmax(130px, .8fr) minmax(0, 1.6fr);
+    grid-template-columns: 140px 1fr;
     gap: 18px;
     align-items: baseline;
     padding: 9px 0;
@@ -3852,6 +3852,39 @@ hr { border: 0; }
 }
 
 .dl dd { margin: 0; color: var(--ink); }
+
+.term-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.term-grid__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.term-grid__row--full {
+    grid-template-columns: 1fr;
+}
+
+.term-grid__item {
+    display: contents;
+}
+
+.term-grid__label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin: 0 0 4px 0;
+}
+
+.term-grid__value {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink);
+    word-break: break-word;
+}
 
 .relative { position: relative; }
 .absolute { position: absolute; }

@@ -72,29 +72,47 @@
         </header>
         <div class="card__body">
             @if ($term)
-                <dl class="dl">
-                    <div><dt>School year</dt><dd>{{ $term->school_year }}</dd></div>
-                    <div><dt>Semester</dt><dd>{{ $term->semester === '1st' ? '1st Semester' : ($term->semester === '2nd' ? '2nd Semester' : ucfirst($term->semester) . ' Semester') }}</dd></div>
-                    <div><dt>Starts</dt><dd>{{ $term->starts_on->format('M j, Y') }}</dd></div>
-                    <div><dt>Ends</dt><dd>{{ $term->ends_on->format('M j, Y') }}</dd></div>
-                    <div>
-                        <dt>Submission window</dt>
-                        <dd>
-                            @if ($term->submission_opens_at && $term->submission_closes_at)
-                                {{ $term->submission_opens_at->format('M j, Y') }} – {{ $term->submission_closes_at->format('M j, Y') }}
-                                @if ($term->submission_opens_at->isPast() && $term->submission_closes_at->isFuture())
-                                    <span class="badge success">Open</span>
-                                @elseif ($term->submission_closes_at->isPast())
-                                    <span class="badge danger">Closed</span>
-                                @else
-                                    <span class="badge neutral">Not yet open</span>
-                                @endif
-                            @else
-                                <span class="text-muted">Not configured</span>
-                            @endif
-                        </dd>
+                <div class="term-grid">
+                    <div class="term-grid__row">
+                        <div class="term-grid__item">
+                            <dt class="term-grid__label">School year</dt>
+                            <dd class="term-grid__value">{{ $term->school_year }}</dd>
+                        </div>
+                        <div class="term-grid__item">
+                            <dt class="term-grid__label">Semester</dt>
+                            <dd class="term-grid__value">{{ $term->semester === '1st' ? '1st Semester' : ($term->semester === '2nd' ? '2nd Semester' : ucfirst($term->semester) . ' Semester') }}</dd>
+                        </div>
                     </div>
-                </dl>
+                    <div class="term-grid__row">
+                        <div class="term-grid__item">
+                            <dt class="term-grid__label">Starts</dt>
+                            <dd class="term-grid__value">{{ $term->starts_on->format('M j, Y') }}</dd>
+                        </div>
+                        <div class="term-grid__item">
+                            <dt class="term-grid__label">Ends</dt>
+                            <dd class="term-grid__value">{{ $term->ends_on->format('M j, Y') }}</dd>
+                        </div>
+                    </div>
+                    <div class="term-grid__row term-grid__row--full">
+                        <div class="term-grid__item">
+                            <dt class="term-grid__label">Submission window</dt>
+                            <dd class="term-grid__value">
+                                @if ($term->submission_opens_at && $term->submission_closes_at)
+                                    {{ $term->submission_opens_at->format('M j, Y') }} – {{ $term->submission_closes_at->format('M j, Y') }}
+                                    @if ($term->submission_opens_at->isPast() && $term->submission_closes_at->isFuture())
+                                        <span class="badge success">Open</span>
+                                    @elseif ($term->submission_closes_at->isPast())
+                                        <span class="badge danger">Closed</span>
+                                    @else
+                                        <span class="text-muted">Not yet open</span>
+                                    @endif
+                                @else
+                                    <span class="text-muted">Not configured</span>
+                                @endif
+                            </dd>
+                        </div>
+                    </div>
+                </div>
             @else
                 <p class="text-muted">No active term set.</p>
             @endif
@@ -152,8 +170,8 @@
                         </tr>
                     @endforeach
                 </tbody>
-            </table>
-</div>
+</table>
+            </div>
         </div>
         <footer class="card__footer">
             <a href="{{ route('admin.users.index') }}" class="btn btn--secondary">Manage users</a>
@@ -186,8 +204,8 @@
                             </tr>
                         @endforeach
                     </tbody>
-                </table>
-</div>
+</table>
+                </div>
             @else
                 <p class="text-muted p-4">No audit events yet.</p>
             @endif

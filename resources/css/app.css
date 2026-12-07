@@ -2278,12 +2278,12 @@ hr { border: 0; }
 
 /* ----------------------------------------------------------------- table */
 
-.table-wrap { width: 100%; overflow-x: auto; border-radius: 0; }
+.table-wrap { width: 100%; border-radius: 0; }
 
 .table-wrap--scroll {
     max-height: 560px;
-    overflow: auto;
-    scrollbar-gutter: stable;
+    overflow-y: auto;
+    overflow-x: visible;
     overscroll-behavior: contain;
 }
 
@@ -2339,6 +2339,7 @@ hr { border: 0; }
 
 .table {
     width: 100%;
+    min-width: 100%;
     border-collapse: collapse;
     font-size: 13px;
 }
@@ -2371,6 +2372,11 @@ hr { border: 0; }
 .table th:first-child,
 .table td:first-child {
     text-align: left;
+}
+
+.table-wrap--scroll .table {
+    width: 100% !important;
+    min-width: 100%;
 }
 
 .table th:last-child,

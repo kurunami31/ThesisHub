@@ -4,6 +4,12 @@
 @section('title', 'User management')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>User management</h1>
+        <p class="page-head__lede">Accounts, roles and access. Deactivating an account keeps its history.</p>
+    </div>
+</div>
 <div class="card">
     <header class="card__header">
         <h2 class="card__title">All users</h2>

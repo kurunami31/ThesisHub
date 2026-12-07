@@ -9,6 +9,7 @@
         <x-icon name="search" :size="19" />
         <input
             type="search"
+            id="command-search"
             class="command__input"
             data-command-input
             placeholder="Search proposals, people and pages…"

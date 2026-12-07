@@ -4,6 +4,12 @@
 @section('title', 'System health')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>System health</h1>
+        <p class="page-head__lede">Database size, queued work and the state of the nightly backup.</p>
+    </div>
+</div>
 <div class="grid grid--4 mb-2">
     <article class="card stat">
         <div class="stat__icon warn" aria-hidden="true"><x-icon name="alert-triangle" /></div>
@@ -86,7 +92,7 @@
                 <dl class="dl">
                     <div><dt>Latest file</dt><dd><code>{{ $lastBackup['name'] }}</code></dd></div>
                     <div><dt>Size</dt><dd>{{ number_format($lastBackup['size'] / 1024 / 1024, 2) }} MB</dd></div>
-                    <div><dt>Created</dt><dd>{{ $lastBackup['modified'] }}</dd></div>
+                    <div><dt>Created</dt><dd>{{ \Carbon\Carbon::parse($lastBackup['modified'])->format('M j, Y g:i A') }}</dd></div>
                     <div><dt>Total backups</dt><dd>{{ $backupCount }}</dd></div>
                 </dl>
             @else

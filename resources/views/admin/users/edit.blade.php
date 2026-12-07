@@ -4,9 +4,14 @@
 @section('title', 'Edit user: '.$user->name)
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Edit user</h1>
+    </div>
+</div>
 <div class="card form-card">
     <header class="card__header">
-        <h2 class="card__title">Edit user</h2>
+        <h2 class="card__title">User details</h2>
     </header>
 
     <form method="POST" action="{{ route('admin.users.update', $user) }}" class="card__body form-stack">

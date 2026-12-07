@@ -4,9 +4,14 @@
 @section('title', 'Add user')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Add user</h1>
+    </div>
+</div>
 <div class="card form-card">
     <header class="card__header">
-        <h2 class="card__title">Create new user</h2>
+        <h2 class="card__title">Account details</h2>
     </header>
 
     <form method="POST" action="{{ route('admin.users.store') }}" class="card__body form-stack">

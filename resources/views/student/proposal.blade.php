@@ -25,7 +25,7 @@
         </section>
     </div>
 @else
-<div class="page-container" id="main">
+<div class="page-container">
     {{-- Page Header --}}
     <header class="page-header">
         <div class="page-header__meta-row">
@@ -99,7 +99,7 @@
     @if ($proposal && $proposal->isEditable())
         <div class="page-grid" data-mobile-order="readiness,title,archive,attachments,comments,group,whatgetschecked">
             {{-- MAIN COLUMN --}}
-            <main class="page-grid__main">
+            <div class="page-grid__main">
                 {{-- Title and abstract (form card) --}}
                 <section class="card" data-order="title">
                     <div class="card__head">
@@ -282,6 +282,7 @@
                                 <form method="POST" action="{{ route('proposals.attachments.store', $proposal) }}" enctype="multipart/form-data" style="display: contents;">
                                     @csrf
                                     <input type="file" id="file" name="file" class="input" accept=".pdf,.doc,.docx" required style="display: none;"
+                                        aria-label="Attachment file"
                                         @error('file') aria-invalid="true" @enderror
                                         aria-describedby="{{ $errors->has('file') ? 'file-error' : 'file-hint' }}">
                                     @error('file')
@@ -304,7 +305,7 @@
                         @include('student.proposals._comments', ['proposal' => $proposal])
                     </div>
                 </section>
-            </main>
+            </div>
 
             {{-- SIDEBAR COLUMN --}}
             <aside class="page-grid__sidebar">

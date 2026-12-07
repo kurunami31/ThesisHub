@@ -74,7 +74,7 @@
             @if ($term)
                 <dl class="dl">
                     <div><dt>School year</dt><dd>{{ $term->school_year }}</dd></div>
-                    <div><dt>Semester</dt><dd>{{ $term->semester }}</dd></div>
+                    <div><dt>Semester</dt><dd>{{ $term->semester === '1st' ? '1st Semester' : ($term->semester === '2nd' ? '2nd Semester' : ucfirst($term->semester) . ' Semester') }}</dd></div>
                     <div><dt>Starts</dt><dd>{{ $term->starts_on->format('M j, Y') }}</dd></div>
                     <div><dt>Ends</dt><dd>{{ $term->ends_on->format('M j, Y') }}</dd></div>
                     <div>
@@ -112,8 +112,9 @@
             @if ($lastBackup)
                 <dl class="dl">
                     <div><dt>File</dt><dd>{{ basename($lastBackup) }}</dd></div>
-                    <div><dt>Size</dt><dd>{{ number_format(\Illuminate\Support\Facades\Storage::disk('local')->size($lastBackup) / 1024 / 1024, 2) }} MB</dd></div>
-                    <div><dt>Modified</dt><dd>{{ \Illuminate\Support\Facades\Storage::disk('local')->lastModified($lastBackup) }}</dd></div>
+                    <div><dt>Size</dt><dd>{{ number_format(\Illuminate\Support\Facades\Storage::disk('backups')->size($lastBackup) / 1024 / 1024, 2) }} MB</dd></div>
+                    <div><dt>Modified</dt><dd>{{ \Carbon\Carbon::parse(\Illuminate\Support\Facades\Storage::disk('backups')->lastModified($lastBackup))->format('M j, Y g:i A') }}</dd></div>
+                    <div><dt>Total backups</dt><dd>{{ $backupCount }}</dd></div>
                 </dl>
             @else
                 <p class="text-muted">No backup files found.</p>

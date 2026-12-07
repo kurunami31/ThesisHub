@@ -4,9 +4,14 @@
 @section('title', 'Edit term: '.$term->label())
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Edit academic term</h1>
+    </div>
+</div>
 <div class="card form-card">
     <header class="card__header">
-        <h2 class="card__title">Edit academic term</h2>
+        <h2 class="card__title">Term details</h2>
     </header>
 
     <form method="POST" action="{{ route('admin.terms.update', $term) }}" class="card__body form-stack">

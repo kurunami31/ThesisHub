@@ -4,6 +4,12 @@
 @section('title', 'Reference data')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Reference data</h1>
+        <p class="page-head__lede">Departments, programs and specialization tracks used across the system.</p>
+    </div>
+</div>
 <div class="grid grid--2">
     <!-- Departments -->
     <section class="card">
@@ -155,6 +161,7 @@
 
             @include('partials.form-field', [
                 'name' => 'code',
+                'id' => 'dept-code',
                 'label' => 'Code',
                 'required' => true,
                 'placeholder' => 'e.g., CCS',
@@ -164,6 +171,7 @@
 
             @include('partials.form-field', [
                 'name' => 'name',
+                'id' => 'dept-name',
                 'label' => 'Name',
                 'required' => true,
                 'placeholder' => 'e.g., College of Computer Studies',
@@ -193,6 +201,7 @@
 
             @include('partials.form-field', [
                 'name' => 'code',
+                'id' => 'prog-code',
                 'label' => 'Code',
                 'required' => true,
                 'placeholder' => 'e.g., BSIT',
@@ -202,6 +211,7 @@
 
             @include('partials.form-field', [
                 'name' => 'name',
+                'id' => 'prog-name',
                 'label' => 'Name',
                 'required' => true,
                 'placeholder' => 'e.g., Bachelor of Science in Information Technology',
@@ -210,6 +220,7 @@
 
             @include('partials.form-field', [
                 'name' => 'department_id',
+                'id' => 'prog-department',
                 'type' => 'select',
                 'label' => 'Department',
                 'required' => true,
@@ -240,6 +251,7 @@
 
             @include('partials.form-field', [
                 'name' => 'name',
+                'id' => 'spec-name',
                 'label' => 'Name',
                 'required' => true,
                 'placeholder' => 'e.g., Web & Mobile Systems',
@@ -248,6 +260,7 @@
 
             @include('partials.form-field', [
                 'name' => 'description',
+                'id' => 'spec-description',
                 'type' => 'textarea',
                 'label' => 'Description',
                 'placeholder' => 'Brief description of this specialization track',
@@ -257,6 +270,7 @@
 
             @include('partials.form-field', [
                 'name' => 'department_id',
+                'id' => 'spec-department_id',
                 'type' => 'select',
                 'label' => 'Department',
                 'required' => true,

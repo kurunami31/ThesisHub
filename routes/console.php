@@ -27,3 +27,11 @@ Schedule::command('db:backup')
 */
 Schedule::command('queue:prune-failed --hours=720')
     ->dailyAt('02:30');
+
+/*
+| Audit rows are append-only, so nothing removes them on its own. Weekly is
+| often enough for a year-long window, and off-peak so the delete never lands
+| in the middle of a working day.
+*/
+Schedule::command('audit:prune')
+    ->weeklyOn(0, '03:00');

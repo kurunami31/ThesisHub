@@ -4,7 +4,7 @@
 @section('eyebrow', $proposal->group?->academicTerm?->label() ?? 'Proposal')
 
 @section('content')
-<div class="page-container" id="main">
+<div class="page-container">
     {{-- Page Header --}}
     <header class="page-header">
         <a href="{{ route('adviser.advisees.index') }}" class="page-header__back">
@@ -27,7 +27,7 @@
     {{-- Page Grid --}}
     <div class="page-grid" data-mobile-order="decision,abstract,archive,attachments,submission,part">
         {{-- MAIN COLUMN --}}
-        <main class="page-grid__main">
+        <div class="page-grid__main">
             {{-- Abstract --}}
             <section class="card" data-order="abstract">
                 <div class="card__head">
@@ -132,6 +132,7 @@
                             <form method="POST" action="{{ route('proposals.attachments.store', $proposal) }}" enctype="multipart/form-data" style="display: contents;">
                                 @csrf
                                 <input type="file" id="file" name="file" class="input" accept=".pdf,.doc,.docx" required style="display: none;"
+                                    aria-label="Attachment file"
                                     @error('file') aria-invalid="true" @enderror
                                     aria-describedby="{{ $errors->has('file') ? 'file-error' : 'file-hint' }}">
                                 @error('file')
@@ -144,7 +145,7 @@
                     @endif
                 </div>
             </section>
-        </main>
+        </div>
 
         {{-- SIDEBAR COLUMN --}}
         <aside class="page-grid__sidebar">

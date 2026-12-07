@@ -30,7 +30,7 @@
     $submissionReason = $group?->academicTerm?->submissionWindowReason();
 @endphp
 <div class="page-container" id="main">
-    {/* Page Header */}
+    {{-- Page Header --}}
     <header class="page-header">
         <div class="page-header__meta-row">
             <h1 class="page-header__title">{{ $proposal ? 'Edit your proposal' : 'Write your proposal' }}</h1>
@@ -102,9 +102,9 @@
 
     @if ($proposal && $proposal->isEditable())
         <div class="page-grid" data-mobile-order="readiness,title,archive,attachments,comments,group,whatgetschecked">
-            {/* MAIN COLUMN */}
+            {{-- MAIN COLUMN --}}
             <main class="page-grid__main">
-                {/* Title and abstract (form card) */}
+                {{-- Title and abstract (form card) --}}
                 <section class="card" data-order="title">
                     <div class="card__head">
                         <h2>Title and abstract</h2>
@@ -208,7 +208,7 @@
                     </div>
                 </section>
 
-                {/* Attachments */}
+                {{-- Attachments --}}
                 <section class="card" data-order="attachments">
                     <div class="card__head">
                         <h2>Attachments</h2>
@@ -299,7 +299,7 @@
                     </div>
                 </section>
 
-                {/* Comments */}
+                {{-- Comments --}}
                 <section class="card" data-order="comments">
                     <div class="card__head">
                         <h2>Comments</h2>
@@ -310,10 +310,10 @@
                 </section>
             </main>
 
-            {/* SIDEBAR COLUMN */}
+            {{-- SIDEBAR COLUMN --}}
             <aside class="page-grid__sidebar">
                 <div class="page-grid__sidebar-inner">
-                    {/* Draft readiness + actions */}
+                    {{-- Draft readiness + actions --}}
                     @php
                         $readinessChecks = [
                             'title' => $proposal !== null && mb_strlen($proposal->title) >= 20 && count(preg_split('/\s+/', trim($proposal->title))) >= 4,
@@ -364,7 +364,7 @@
 
                             <hr class="rule" style="margin: 16px 0;">
 
-                            {/* Actions */}
+                            {{-- Actions --}}
                             <div style="display: flex; flex-direction: column; gap: 8px;">
                                 <form
                                     method="POST"
@@ -394,7 +394,7 @@
                         </div>
                     </section>
 
-                    {/* Stored matches */}
+                    {{-- Stored matches --}}
                     <section class="card" data-order="archive">
                         <div class="card__head">
                             <h2>Stored matches</h2>
@@ -410,7 +410,7 @@
                         </div>
                     </section>
 
-                    {/* Group */}
+                    {{-- Group --}}
                     <section class="card" data-order="group">
                         <div class="card__head">
                             <h2>Group</h2>
@@ -432,7 +432,7 @@
                         </div>
                     </section>
 
-                    {/* What gets checked - accordion */}
+                    {{-- What gets checked - accordion --}}
                     <section class="card" data-order="whatgetschecked">
                         <button class="accordion__trigger" aria-expanded="false" aria-controls="what-gets-checked">
                             <span>What gets checked</span>
@@ -461,7 +461,7 @@
             </aside>
         </div>
 
-        {/* Sticky bottom bar for mobile */}
+        {{-- Sticky bottom bar for mobile --}}
         <div class="sticky-bottom-bar" aria-hidden="true">
             <div class="sticky-bottom-bar__actions">
                 <form

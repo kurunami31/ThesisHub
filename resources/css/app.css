@@ -1190,6 +1190,7 @@ hr { border: 0; }
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-xs);
+    overflow: hidden;
 }
 
 .card > .card__body,
@@ -1205,6 +1206,7 @@ hr { border: 0; }
     padding: 14px 20px;
     border-bottom: 1px solid var(--line);
     background: var(--surface-2);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .card__head h2,
@@ -3831,7 +3833,15 @@ hr { border: 0; }
     border: 0;
 }
 
-.dl { display: grid; gap: 0; margin: 0; }
+/* Base list is a single column of rows. Each row owns its own 2-column
+   label/value grid, so the list itself must never split rows into columns.
+   (The legacy 110px/1fr rule above is intentionally overridden here.) */
+.dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+}
 
 .dl > div {
     display: grid;
@@ -3839,6 +3849,7 @@ hr { border: 0; }
     gap: 18px;
     align-items: baseline;
     padding: 9px 0;
+    border-top: 0;
     border-bottom: 1px solid var(--line);
 }
 

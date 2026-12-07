@@ -65,7 +65,7 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th scope="col" style="text-align: left !important; padding-left: 72px !important;">User</th>
+                            <th scope="col">User</th>
                             <th scope="col">Role</th>
                             <th scope="col">Status</th>
                             <th scope="col">Program / Department</th>

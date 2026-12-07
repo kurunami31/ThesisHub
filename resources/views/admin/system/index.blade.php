@@ -10,7 +10,7 @@
         <p class="page-head__lede">Database size, queued work and the state of the nightly backup.</p>
     </div>
 </div>
-<div class="grid grid--4 mb-2">
+<div class="grid stat-grid mb-2">
     <article class="card stat">
         <div class="stat__icon warn" aria-hidden="true"><x-icon name="alert-triangle" /></div>
         <div>

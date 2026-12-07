@@ -2283,8 +2283,17 @@ hr { border: 0; }
 .table-wrap--scroll {
     max-height: 560px;
     overflow-y: auto;
-    overflow-x: visible;
+    overflow-x: hidden;
+    scrollbar-width: none;
     overscroll-behavior: contain;
+}
+.table-wrap--scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.table-wrap--scroll .table {
+    width: 100%;
+    min-width: 100%;
 }
 
 .table-wrap--scroll:focus-visible {

@@ -70,7 +70,7 @@
                             <th scope="col">Status</th>
                             <th scope="col">Program / Department</th>
                             <th scope="col">Last login</th>
-                            <th scope="col" class="text-right">Actions</th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>

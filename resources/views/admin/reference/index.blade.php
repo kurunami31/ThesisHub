@@ -25,7 +25,7 @@
                             <tr>
                                 <th scope="col" style="text-align: left;">Code</th>
                                 <th scope="col" style="text-align: center;">Name</th>
-                                <th scope="col" class="text-right">Actions</th>
+                                <th scope="col">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -70,7 +70,7 @@
                                 <th scope="col" style="text-align: left;">Code</th>
                                 <th scope="col" style="text-align: center;">Name</th>
                                 <th scope="col">Department</th>
-                                <th scope="col" class="text-right">Actions</th>
+                                <th scope="col">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -116,7 +116,7 @@
                         <tr>
                             <th scope="col" style="text-align: left;">Name</th>
                             <th scope="col">Description</th>
-                            <th scope="col" class="text-right">Actions</th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>

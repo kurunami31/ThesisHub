@@ -2084,7 +2084,11 @@ hr { border: 0; }
 
 .card__head .spacer { flex: 1; }
 
-.card__body { padding: 22px 0; }
+.card__body {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 22px;
+}
 .card__body--flush { padding: 0; }
 
 .card__foot,

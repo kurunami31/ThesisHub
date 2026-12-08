@@ -36,7 +36,7 @@
                 @endif
             </div>
         </div>
-        <p class="page-header__meta">{{ $group->code }} · {{ $group->program?->code }} @if ($group->adviser) · advised by {{ $group->adviser->user?->name }} @endif</p>
+        <p class="page-header__meta page-header__eyebrow">{{ $group->code }} · {{ $group->program?->code }} @if ($group->adviser) · advised by {{ $group->adviser->user?->name }} @endif</p>
         <p class="page-header__description">Nothing is visible to the chair until you submit.</p>
     </header>
 
@@ -97,11 +97,21 @@
     @endif
 
     @if ($proposal && $proposal->isEditable())
+        @php
+            $readinessChecks = [
+                'title' => $proposal !== null && mb_strlen($proposal->title) >= 20 && count(preg_split('/\s+/', trim($proposal->title))) >= 4,
+                'abstract' => $proposal !== null && mb_strlen($proposal->abstract) >= 150,
+                'track' => $proposal?->specialization_id !== null,
+                'match' => ! $matches->contains(fn ($match) => $match->isBlocking()),
+            ];
+            $readinessScore = (int) round((collect($readinessChecks)->filter()->count() / count($readinessChecks)) * 100);
+        @endphp
+
         <div class="page-grid" data-mobile-order="readiness,title,archive,attachments,comments,group,whatgetschecked">
             {{-- MAIN COLUMN --}}
             <div class="page-grid__main">
                 {{-- Title and abstract (form card) --}}
-                <section class="card" data-order="title">
+                <section class="card card--form" data-order="title">
                     <div class="card__head">
                         <h2>Title and abstract</h2>
                     </div>
@@ -159,14 +169,10 @@
                                     @error('abstract') aria-invalid="true" @enderror
                                 >{{ old('abstract', $proposal?->abstract) }}</textarea>
                                 <div class="field__hint">
-                                    <div class="progress--inline" style="margin-bottom: 6px;">
-                                        <span class="progress__label" id="abstract-counter-label" style="font-size: 12px; color: var(--ink-3); min-width: 140px;">0 / 150 characters</span>
-                                        <div class="progress" style="flex: 1;">
-                                            <div class="progress__fill" id="abstract-progress-fill" style="width: 0%;"></div>
-                                        </div>
+                                    <div class="counter-row" id="abstract-counter-row">
+                                        <span class="counter-row__counter" id="abstract-counter-label" data-state="pending">0 / 150 characters</span>
+                                        <span class="counter-row__text">State the problem, who it affects, and what the system will do.</span>
                                     </div>
-                                    <span data-counter-for="abstract" data-min="150" style="display: none;"></span>
-                                    · State the problem, who it affects, and what the system will do.
                                 </div>
                                 @error('abstract')<div class="field__error">{{ $message }}</div>@enderror
                             </div>
@@ -194,10 +200,12 @@
                             </div>
 
                             @if ($proposal === null || $proposal->isEditable())
-                                <div class="form-actions" style="display: flex; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line);">
-                                    <button class="btn btn--primary" type="submit">
-                                        {{ $proposal ? 'Save changes' : 'Save draft' }}
-                                    </button>
+                                <div class="card__foot">
+                                    <div class="form-actions">
+                                        <button class="btn btn--primary" type="submit">
+                                            {{ $proposal ? 'Save changes' : 'Save draft' }}
+                                        </button>
+                                    </div>
                                 </div>
                             @endif
                         </form>
@@ -205,7 +213,7 @@
                 </section>
 
                 {{-- Attachments --}}
-                <section class="card" data-order="attachments">
+                <section class="card attachments-card" data-order="attachments">
                     <div class="card__head">
                         <h2>Attachments</h2>
                     </div>
@@ -256,16 +264,6 @@
                                     </article>
                                 @endforeach
                             </div>
-                        @else
-                            <div class="empty-state">
-                                <svg class="empty-state__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                    <polyline points="17 8 12 3 7 8" />
-                                    <line x1="12" y1="3" x2="12" y2="15" />
-                                </svg>
-                                <span class="empty-state__title">No attachments yet</span>
-                                <span class="empty-state__text">Upload supporting documents for this proposal</span>
-                            </div>
                         @endif
 
                         @if ($canAttach)
@@ -297,7 +295,7 @@
                 </section>
 
                 {{-- Comments --}}
-                <section class="card" data-order="comments">
+                <section class="card comments-card" data-order="comments">
                     <div class="card__head">
                         <h2>Comments</h2>
                     </div>
@@ -311,24 +309,14 @@
             <aside class="page-grid__sidebar">
                 <div class="page-grid__sidebar-inner">
                     {{-- Draft readiness + actions --}}
-                    @php
-                        $readinessChecks = [
-                            'title' => $proposal !== null && mb_strlen($proposal->title) >= 20 && count(preg_split('/\s+/', trim($proposal->title))) >= 4,
-                            'abstract' => $proposal !== null && mb_strlen($proposal->abstract) >= 150,
-                            'track' => $proposal?->specialization_id !== null,
-                            'match' => ! $matches->contains(fn ($match) => $match->isBlocking()),
-                        ];
-                        $readinessScore = (int) round((collect($readinessChecks)->filter()->count() / count($readinessChecks)) * 100);
-                    @endphp
-
-                    <section class="card card--collapsible" aria-expanded="true" data-order="readiness">
-                        <div class="card__head">
+                    <section class="card readiness-card" data-order="readiness">
+                        <div class="card__head card__head--no-chevron">
                             <h2>Draft readiness</h2>
                             <div class="spacer"></div>
                             <span class="badge badge--plain badge--{{ $readinessScore >= 100 ? 'success' : ($readinessScore >= 50 ? 'warning' : 'neutral') }}">{{ $readinessScore }}%</span>
                         </div>
                         <div class="card__body">
-                            <div class="progress" style="margin-bottom: 16px;">
+                            <div class="progress" style="margin-bottom: 16px;" role="progressbar" aria-valuenow="{{ $readinessScore }}" aria-valuemax="100" aria-label="Draft readiness {{ $readinessScore }} percent">
                                 <div class="progress__fill {{ $readinessScore >= 100 ? 'progress__fill--success' : ($readinessScore >= 50 ? '' : 'progress__fill--warning') }}" style="width: {{ $readinessScore }}%;" data-readiness-meter></div>
                             </div>
 
@@ -362,31 +350,45 @@
                             <hr class="rule" style="margin: 16px 0;">
 
                             {{-- Actions --}}
-                            <div style="display: flex; flex-direction: column; gap: 8px;">
-                                <form
-                                    method="POST"
-                                    action="{{ route('student.proposal.submit', $proposal) }}"
-                                    data-confirm="Submit this title for review? It will be checked against the archive and locked while the chair decides."
-                                >
-                                    @csrf
-                                    <button class="btn btn--primary btn--block" type="submit" {{ $readinessScore < 100 ? 'disabled' : '' }}>
-                                        Submit for review
-                                        <x-icon name="arrow-right" :size="15" />
-                                    </button>
-                                </form>
-                                <form
-                                    method="POST"
-                                    action="{{ route('student.proposal.update', $proposal) }}"
-                                >
-                                    @csrf
-                                    @method('PUT')
-                                    <button class="btn btn--secondary btn--block" type="submit">
-                                        Save changes
-                                    </button>
-                                </form>
-                                <p class="small muted" style="margin: 8px 0 0; text-align: center; font-size: 12px;">
-                                    The archive check runs again on submit. A close match is refused here, not later.
-                                </p>
+                            <div class="card__foot">
+                                <div class="form-actions">
+                                    <form
+                                        method="POST"
+                                        action="{{ route('student.proposal.submit', $proposal) }}"
+                                        data-confirm="Submit this title for review? It will be checked against the archive and locked while the chair decides."
+                                    >
+                                        @csrf
+                                        <button class="btn btn--primary btn--block" type="submit" {{ $readinessScore < 100 ? 'disabled aria-disabled="true"' : '' }}>
+                                            Submit for review
+                                            <x-icon name="arrow-right" :size="15" />
+                                        </button>
+                                    </form>
+                                    <form
+                                        method="POST"
+                                        action="{{ route('student.proposal.update', $proposal) }}"
+                                    >
+                                        @csrf
+                                        @method('PUT')
+                                        <button class="btn btn--secondary btn--block" type="submit">
+                                            Save changes
+                                        </button>
+                                    </form>
+                                    <p class="readiness-hint">
+                                        The archive check runs again on submit. A close match is refused here, not later.
+                                    </p>
+                                    @if ($readinessScore < 100)
+                                        <div class="submit-disabled-reason" role="alert" aria-live="polite">
+                                            @php
+                                                $missing = [];
+                                                if (! $readinessChecks['title']) $missing[] = 'specific title (at least 4 words)';
+                                                if (! $readinessChecks['abstract']) $missing[] = 'abstract of at least 150 characters';
+                                                if (! $readinessChecks['track']) $missing[] = 'track selected';
+                                                if (! $readinessChecks['match']) $missing[] = 'no blocking archive match';
+                                            @endphp
+                                            Add {{ implode(', ', $missing) }} to submit.
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -413,18 +415,23 @@
                             <h2>Group</h2>
                         </div>
                         <div class="card__body">
-                            <dl class="dl dl--stacked">
-                                <dt>Code</dt>
-                                <dd class="mono">{{ $group->code }}</dd>
-
-                                <dt>Leader</dt>
-                                <dd>{{ $group->leader?->user?->name }}</dd>
-
-                                <dt>Adviser</dt>
-                                <dd>{{ $group->adviser?->user?->name ?? 'Not assigned' }}</dd>
-
-                                <dt>Version</dt>
-                                <dd class="mono">{{ $proposal?->version ?? '—' }}</dd>
+                            <dl class="dl">
+                                <div class="dl__row">
+                                    <dt>Code</dt>
+                                    <dd class="mono">{{ $group->code }}</dd>
+                                </div>
+                                <div class="dl__row">
+                                    <dt>Leader</dt>
+                                    <dd>{{ $group->leader?->user?->name }}</dd>
+                                </div>
+                                <div class="dl__row">
+                                    <dt>Adviser</dt>
+                                    <dd class="{{ ! $group->adviser ? 'text-warning' : '' }}">{{ $group->adviser?->user?->name ?? 'Not assigned' }}</dd>
+                                </div>
+                                <div class="dl__row">
+                                    <dt>Version</dt>
+                                    <dd class="mono">{{ $proposal?->version ?? '—' }}</dd>
+                                </div>
                             </dl>
                         </div>
                     </section>
@@ -467,7 +474,7 @@
                     data-confirm="Submit this title for review? It will be checked against the archive and locked while the chair decides."
                 >
                     @csrf
-                    <button class="btn btn--primary btn--block" type="submit" {{ $readinessScore < 100 ? 'disabled' : '' }}>
+                    <button class="btn btn--primary btn--block" type="submit" {{ $readinessScore < 100 ? 'disabled aria-disabled="true"' : '' }}>
                         Submit for review
                         <x-icon name="arrow-right" :size="15" />
                     </button>
@@ -498,19 +505,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // Abstract character counter with progress
     const abstractInput = document.getElementById('abstract');
     const counterLabel = document.getElementById('abstract-counter-label');
-    const progressFill = document.getElementById('abstract-progress-fill');
-    const minChars = 150;
-    const maxChars = 5000;
 
-    if (abstractInput && counterLabel && progressFill) {
+    if (abstractInput && counterLabel) {
         const updateCounter = () => {
             const len = abstractInput.value.length;
-            const pct = Math.min((len / minChars) * 100, 100);
-            counterLabel.textContent = `${len} / ${minChars} characters`;
-            progressFill.style.width = `${pct}%`;
-            progressFill.classList.toggle('progress__fill--success', len >= minChars);
-            progressFill.classList.toggle('progress__fill--warning', len < minChars);
-            progressFill.classList.toggle('progress__fill--danger', false);
+            const pct = Math.min((len / 150) * 100, 100);
+            counterLabel.textContent = `${len} / 150 characters`;
+
+            // Update data-state for visual feedback
+            if (len >= 150) {
+                counterLabel.dataset.state = 'success';
+            } else if (len > 0) {
+                counterLabel.dataset.state = 'error';
+            } else {
+                counterLabel.dataset.state = 'pending';
+            }
         };
         abstractInput.addEventListener('input', updateCounter);
         updateCounter();

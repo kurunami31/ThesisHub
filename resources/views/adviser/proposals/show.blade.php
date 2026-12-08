@@ -158,14 +158,18 @@
                         </div>
                         <div class="card__body">
                             <dl class="dl dl--stacked">
-                                <dt>Outcome</dt>
-                                <dd><x-status :status="$proposal->status" class="badge badge--status" /></dd>
-
-                                <dt>Decided by</dt>
-                                <dd>{{ $proposal->decidedBy?->name ?? 'Unknown' }}</dd>
-
-                                <dt>Decided on</dt>
-                                <dd class="mono">{{ $proposal->decided_at->format('j M Y') }}</dd>
+                                <div class="dl__row">
+                                    <dt>Outcome</dt>
+                                    <dd><x-status :status="$proposal->status" class="badge badge--status" /></dd>
+                                </div>
+                                <div class="dl__row">
+                                    <dt>Decided by</dt>
+                                    <dd>{{ $proposal->decidedBy?->name ?? 'Unknown' }}</dd>
+                                </div>
+                                <div class="dl__row">
+                                    <dt>Decided on</dt>
+                                    <dd class="mono">{{ $proposal->decided_at->format('j M Y') }}</dd>
+                                </div>
                             </dl>
 
                             @if ($proposal->decision_notes)
@@ -183,17 +187,22 @@
                     </div>
                     <div class="card__body">
                         <dl class="dl dl--stacked">
-                            <dt>Group</dt>
-                            <dd class="mono">{{ $proposal->group?->code }}</dd>
-
-                            <dt>Leader</dt>
-                            <dd>{{ $proposal->group?->leader?->user?->name ?? '—' }}</dd>
-
-                            <dt>Program</dt>
-                            <dd>{{ $proposal->group?->program?->code }}</dd>
-
-                            <dt>Submitted</dt>
-                            <dd class="mono">{{ $proposal->submitted_at?->format('j M Y') ?? 'Not submitted' }}</dd>
+                            <div class="dl__row">
+                                <dt>Group</dt>
+                                <dd class="mono">{{ $proposal->group?->code }}</dd>
+                            </div>
+                            <div class="dl__row">
+                                <dt>Leader</dt>
+                                <dd>{{ $proposal->group?->leader?->user?->name ?? '—' }}</dd>
+                            </div>
+                            <div class="dl__row">
+                                <dt>Program</dt>
+                                <dd>{{ $proposal->group?->program?->code }}</dd>
+                            </div>
+                            <div class="dl__row">
+                                <dt>Submitted</dt>
+                                <dd class="mono">{{ $proposal->submitted_at?->format('j M Y') ?? 'Not submitted' }}</dd>
+                            </div>
                         </dl>
                     </div>
                 </section>

@@ -90,10 +90,22 @@
         <div class="card__body">
             @if ($lastBackup)
                 <dl class="dl">
-                    <div><dt>Latest file</dt><dd><code>{{ $lastBackup['name'] }}</code></dd></div>
-                    <div><dt>Size</dt><dd>{{ number_format($lastBackup['size'] / 1024 / 1024, 2) }} MB</dd></div>
-                    <div><dt>Created</dt><dd>{{ \Carbon\Carbon::parse($lastBackup['modified'])->format('M j, Y g:i A') }}</dd></div>
-                    <div><dt>Total backups</dt><dd>{{ $backupCount }}</dd></div>
+                    <div class="dl__row">
+                        <dt>Latest file</dt>
+                        <dd><code>{{ $lastBackup['name'] }}</code></dd>
+                    </div>
+                    <div class="dl__row">
+                        <dt>Size</dt>
+                        <dd>{{ number_format($lastBackup['size'] / 1024 / 1024, 2) }} MB</dd>
+                    </div>
+                    <div class="dl__row">
+                        <dt>Created</dt>
+                        <dd>{{ \Carbon\Carbon::parse($lastBackup['modified'])->format('M j, Y g:i A') }}</dd>
+                    </div>
+                    <div class="dl__row">
+                        <dt>Total backups</dt>
+                        <dd>{{ $backupCount }}</dd>
+                    </div>
                 </dl>
             @else
                 <p class="text-muted">No backup files found in storage/app/backups.</p>

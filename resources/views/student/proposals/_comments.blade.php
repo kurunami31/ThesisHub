@@ -9,7 +9,7 @@
         @endforeach
     </div>
 @else
-    <p class="text-muted">No comments yet.</p>
+    <p class="text-muted" style="text-align: center; padding: 20px 0;">No comments yet.</p>
 @endif
 
 @if (auth()->user()->can('comment', $proposal))

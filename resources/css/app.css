@@ -2658,6 +2658,9 @@ hr { border: 0; }
     color: var(--neutral);
     white-space: nowrap;
     border: 1px solid transparent;
+    /* Grid items are blockified and stretch by default, which turned a badge
+       inside a chart row into a full-width bar. Only affects grid parents. */
+    justify-self: start;
 }
 
 .badge::before {

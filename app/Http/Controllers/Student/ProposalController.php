@@ -44,9 +44,15 @@ class ProposalController extends Controller
         $group = $this->currentGroup($request);
         $proposal = $group?->latestProposal;
 
+        // Mirror submit(): a missing term does not block a submission, but a
+        // configured window that has not opened (or has closed) does.
+        $term = $group?->academicTerm;
+
         return view('student.proposal', [
             'group' => $group,
             'proposal' => $proposal,
+            'submissionOpen' => $term === null || $term->isSubmissionOpen(),
+            'submissionReason' => $term?->submissionWindowReason(),
             'specializations' => Specialization::orderBy('name')->get(),
             'matches' => $proposal === null
                 ? collect()

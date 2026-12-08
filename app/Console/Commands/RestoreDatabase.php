@@ -48,13 +48,20 @@ class RestoreDatabase extends Command
         $username = $config['username'];
         $password = $config['password'];
 
-        // Resolve "latest" to the symlink in the default backup directory
+        // Resolve "latest" to the newest dump in the backups disk. A plain
+        // (.sql) dump is valid too, so both the compressed and uncompressed
+        // convenience copies are checked.
         if ($source === 'latest') {
-            $defaultDir = storage_path('app/backups');
-            $source = $defaultDir.DIRECTORY_SEPARATOR.'latest.sql.gz';
+            $defaultDir = config('filesystems.disks.backups.root', storage_path('app/backups'));
+            $candidates = [
+                $defaultDir.DIRECTORY_SEPARATOR.'latest.sql.gz',
+                $defaultDir.DIRECTORY_SEPARATOR.'latest.sql',
+            ];
 
-            if (! file_exists($source)) {
-                $this->error("No latest backup found at {$source}");
+            $source = collect($candidates)->first(fn (string $file): bool => file_exists($file));
+
+            if ($source === null) {
+                $this->error('No latest backup found in '.$defaultDir);
 
                 return self::FAILURE;
             }
@@ -80,7 +87,10 @@ class RestoreDatabase extends Command
 
         $this->info("Restoring {$database} from {$source}");
 
-        $mysqlPath = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe';
+        $mysqlPath = config('thesishub.mysql_client_path', 'mysql');
+
+        // The password travels in the environment, not in argv.
+        $processEnv = ['MYSQL_PWD' => (string) $password];
 
         // Drop and recreate the database
         $dropCreate = new Process([
@@ -88,10 +98,9 @@ class RestoreDatabase extends Command
             '--host='.$host,
             '--port='.$port,
             '--user='.$username,
-            '--password='.$password,
             '-e',
             "DROP DATABASE IF EXISTS `{$database}`; CREATE DATABASE `{$database}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;",
-        ], null, null, null, 60);
+        ], null, $processEnv, null, 60);
 
         $dropCreate->run();
 
@@ -113,9 +122,8 @@ class RestoreDatabase extends Command
             '--host='.$host,
             '--port='.$port,
             '--user='.$username,
-            '--password='.$password,
             $database,
-        ], null, null, null, 300);
+        ], null, $processEnv, null, 300);
         $mysql->setTimeout(300);
         $mysql->setInput($input);
         $mysql->run();

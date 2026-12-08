@@ -14,6 +14,14 @@
     </article>
 
     <article class="card stat">
+        <div class="stat__icon info" aria-hidden="true"><x-icon name="clock" /></div>
+        <div>
+            <p class="stat__label">Queued jobs</p>
+            <p class="stat__value">{{ $pendingJobs }}</p>
+        </div>
+    </article>
+
+    <article class="card stat">
         <div class="stat__icon info" aria-hidden="true"><x-icon name="database" /></div>
         <div>
             <p class="stat__label">Database size</p>

@@ -48,7 +48,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store']);
 
     Route::get('/register', [RegisterController::class, 'show'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store']);
+
+    // Sign-up creates accounts, so it gets the same shape of budget as a
+    // sign-in: a handful per minute per IP, enough for a person, useless for
+    // an account-creation script.
+    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:6,1');
 });
 
 Route::post('/logout', [LoginController::class, 'destroy'])

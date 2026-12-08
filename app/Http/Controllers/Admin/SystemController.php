@@ -15,15 +15,21 @@ class SystemController extends Controller
     public function index(): View
     {
         $failedJobs = DB::table('failed_jobs')->count();
+        $pendingJobs = DB::table('jobs')->count();
 
-        $backupFiles = Storage::disk('local')->files('backups');
-        $lastBackup = ! empty($backupFiles)
-            ? collect($backupFiles)
-                ->map(fn ($f) => [
-                    'path' => $f,
-                    'name' => basename($f),
-                    'size' => Storage::disk('local')->size($f),
-                    'modified' => Storage::disk('local')->lastModified($f),
+        // `latest.sql.gz` is a convenience copy of the newest dump, not a dump
+        // of its own, so it must not inflate the count or win "latest".
+        $backupFiles = collect(Storage::disk('backups')->files())
+            ->filter(fn (string $file): bool => str_starts_with(basename($file), 'thesishub_'))
+            ->values();
+
+        $lastBackup = $backupFiles->isNotEmpty()
+            ? $backupFiles
+                ->map(fn (string $file): array => [
+                    'path' => $file,
+                    'name' => basename($file),
+                    'size' => Storage::disk('backups')->size($file),
+                    'modified' => Storage::disk('backups')->lastModified($file),
                 ])
                 ->sortByDesc('modified')
                 ->first()
@@ -45,8 +51,9 @@ class SystemController extends Controller
 
         return view('admin.system.index', [
             'failedJobs' => $failedJobs,
+            'pendingJobs' => $pendingJobs,
             'lastBackup' => $lastBackup,
-            'backupCount' => count($backupFiles),
+            'backupCount' => $backupFiles->count(),
             'tableCounts' => $tableCounts,
             'dbSize' => $dbSize,
             'migrations' => $migrations,

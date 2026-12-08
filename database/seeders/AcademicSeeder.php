@@ -18,6 +18,12 @@ class AcademicSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->isProduction()) {
+            $this->command?->error('Refusing to seed demo reference data while APP_ENV=production.');
+
+            return;
+        }
+
         $departmentId = DB::table('departments')->where('code', 'CCS')->value('id')
             ?? DB::table('departments')->insertGetId([
                 'code' => 'CCS',

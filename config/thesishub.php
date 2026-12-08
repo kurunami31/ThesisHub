@@ -17,6 +17,21 @@ return [
     'warn_threshold' => (float) env('THESIS_WARN_THRESHOLD', 0.45),
 
     /*
+    |----------------------------------------------------------------------
+    | Student self-registration
+    |----------------------------------------------------------------------
+    | When the list is non-empty, only addresses on those domains may create
+    | an account. Leave it empty on a demo machine; set it to the department
+    | domain(s) in production. Comma-separated in the environment.
+    */
+    'registration' => [
+        'allowed_email_domains' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('REGISTRATION_EMAIL_DOMAINS', '')),
+        ))),
+    ],
+
+    /*
     | The algorithm used when a caller does not ask for a specific one.
     | Jaccard is the default because it is the easiest to explain to a
     | student: "the share of words the two titles have in common".
@@ -70,4 +85,30 @@ return [
         'per_page' => 5,
     ],
 
+    /*
+    | Off-site backup target. Every dump is written to the "backups" disk
+    | (storage/app/backups) first, then copied to this disk when it is set.
+    | Use any disk defined in config/filesystems.php, typically "s3".
+    */
+    'backup_disk' => env('BACKUP_DISK'),
+
+    // How many local dumps to keep. The newest N stay; older files (and
+    // stale "latest" copies) are removed so the disk cannot fill silently.
+    'backup_retention' => (int) env('BACKUP_KEEP', 14),
+
+    /*
+    | The mysqldump binary. On Windows the MySQL installer does not add its
+    | bin directory to PATH, so the usual install location is the default
+    | there; elsewhere the binary is expected to be on PATH.
+    */
+    'mysqldump_path' => env('MYSQLDUMP_PATH', PHP_OS_FAMILY === 'Windows'
+        ? 'C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysqldump.exe'
+        : 'mysqldump'),
+
+    /*
+    | The mysql client binary, used by `db:restore`. Same platform default.
+    */
+    'mysql_client_path' => env('MYSQL_CLIENT_PATH', PHP_OS_FAMILY === 'Windows'
+        ? 'C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe'
+        : 'mysql'),
 ];

@@ -24,6 +24,7 @@ use App\Services\Similarity\SimilarityEngine;
 use App\Services\Similarity\TrigramStrategy;
 use App\Support\TextNormalizer;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
@@ -90,6 +91,12 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::defaultView('pagination.thesishub');
         Paginator::defaultSimpleView('pagination.thesishub');
+
+        // Every screen is a handful of relations away from a table that sits in
+        // a loop — the chair ledgers, the adviser load board. Failing loudly in
+        // development and in the test suite turns an N+1 into a fix, instead of
+        // a slow page nobody can explain six months later.
+        Model::preventLazyLoading(! app()->isProduction());
 
         // The rail shows the active term on every authenticated screen. One
         // composer keeps that definition out of every controller.

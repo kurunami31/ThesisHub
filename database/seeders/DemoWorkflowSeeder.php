@@ -186,7 +186,10 @@ class DemoWorkflowSeeder extends Seeder
             'group_id' => $groupId,
             'specialization_id' => $this->specializationIds[$this->trackFor($data['title'])] ?? null,
             'title' => $data['title'],
-            'abstract' => "This study proposes {$data['title']} to replace the manual process currently used by the partner office.",
+            // Keep this comfortably above the 150-character minimum the
+            // proposal form enforces, so the seeded drafts show a ready-to-
+            // submit state instead of tripping their own validation.
+            'abstract' => "This study proposes {$data['title']} to replace the manual process currently used by the partner office, reducing turnaround time and keeping records accurate.",
             'normalized_title' => $this->normalizer->normalize($data['title']),
             'status' => $status,
             'version' => 1,

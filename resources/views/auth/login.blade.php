@@ -94,7 +94,7 @@
 
 @section('content')
 <div class="auth">
-    <section class="auth__brand">
+    <aside class="auth__brand" aria-label="About ThesisHub">
         <div class="auth__top">
             <img src="{{ asset('brand/logo-white.png') }}" alt="ThesisHub" width="208" height="39">
         </div>
@@ -185,9 +185,9 @@
             <span>Bachelor of Science in Information Technology</span>
             <span class="auth__foot-meta">Demonstration instance</span>
         </div>
-    </section>
+    </aside>
 
-    <section class="auth__panel">
+    <main class="auth__panel">
         <div class="auth__panel-tools">
             <button
                 type="button"
@@ -291,7 +291,7 @@
                 <div class="auth__switch">
                     <p>
                         Don't have an account?
-                        <a href="#" class="text-brand-600 hover:text-brand-700 font-medium" data-switch="register">Create one</a>
+                        <a href="{{ route('register') }}" class="text-brand-600 hover:text-brand-700 font-medium" data-switch="register">Create one</a>
                     </p>
                 </div>
 
@@ -451,12 +451,12 @@
                 <div class="auth__switch">
                     <p>
                         Already have an account?
-                        <a href="#" class="text-brand-600 hover:text-brand-700 font-medium" data-switch="login">Sign in</a>
+                        <a href="{{ route('login') }}" class="text-brand-600 hover:text-brand-700 font-medium" data-switch="login">Sign in</a>
                     </p>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 </div>
 @endsection
 

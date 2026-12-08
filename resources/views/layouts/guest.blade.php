@@ -27,7 +27,8 @@
         })();
     </script>
 
-    @vite(['resources/css/app.css', 'resources/css/auth.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/auth.css'])
     @stack('styles')
 </head>
 <body>

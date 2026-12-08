@@ -97,26 +97,21 @@
                 <div class="grid grid--3">
                 @foreach ($load as $row)
                     @php($pct = min(100, (float) $row->utilisation_pct))
-                    <div>
-                        <div class="row row--between">
-                            <div>
-                                <div style="font-size: 13.5px; font-weight: 600;">{{ $row->adviser_name }}</div>
-                                <div class="small muted">
-                                    {{ $row->department_code }} ·
-                                    {{ $row->active_groups }}/{{ $row->max_advisees }}
-                                </div>
-                            </div>
-                            <div class="mono {{ (int) $row->slots_remaining <= 0 ? 'text-danger' : 'muted' }}">
-                                {{ (int) $row->slots_remaining }} left
-                            </div>
-                        </div>
-                        <div class="meter mt-1">
+                    <article class="chart-row chart-row--stacked">
+                        <div class="chart-row__label">{{ $row->adviser_name }}</div>
+                        <div class="chart-row__caption">{{ $row->department_code }} · {{ $row->active_groups }}/{{ $row->max_advisees }}</div>
+                        <div class="chart-row__value mono {{ (int) $row->slots_remaining <= 0 ? 'text-danger' : 'muted' }}">{{ (int) $row->slots_remaining }} left</div>
+                        <div class="chart-row__track">
                             <div
-                                class="meter__fill {{ (int) $row->slots_remaining <= 0 ? 'meter__fill--danger' : ($pct >= 80 ? 'meter__fill--warning' : '') }}"
+                                class="chart-row__bar {{ (int) $row->slots_remaining <= 0 ? 'chart-row__bar--danger' : ($pct >= 80 ? 'chart-row__bar--warning' : 'chart-row__bar--primary') }}"
                                 style="width: {{ $pct }}%"
+                                role="progressbar"
+                                aria-valuenow="{{ min(100, (int) $pct) }}"
+                                aria-valuemax="100"
+                                aria-label="{{ $row->adviser_name }}: {{ $row->active_groups }} of {{ $row->max_advisees }} groups"
                             ></div>
                         </div>
-                    </div>
+                    </article>
                 @endforeach
                 </div>
             </div>

@@ -4,9 +4,14 @@
 @section('title', 'Add faculty')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Add faculty</h1>
+    </div>
+</div>
 <div class="card form-card">
     <header class="card__header">
-        <h2 class="card__title">Create faculty profile</h2>
+        <h2 class="card__title">Profile details</h2>
     </header>
 
     <form method="POST" action="{{ route('admin.faculty.store') }}" class="card__body form-stack">

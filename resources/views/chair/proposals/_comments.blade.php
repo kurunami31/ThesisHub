@@ -19,7 +19,7 @@
             <input type="checkbox" name="is_private" id="is_private" class="checkbox" value="1">
             <label for="is_private" class="form-check-label small">Private note (visible to chair, admin, and assigned adviser only)</label>
         </div>
-        <textarea name="body" class="textarea" rows="3" placeholder="Write a comment or private note..." required></textarea>
+        <textarea name="body" class="textarea" rows="3" placeholder="Write a comment or private note..." aria-label="Write a comment or private note" required></textarea>
         <div class="form-actions">
             <button type="submit" class="btn btn--primary">Post comment</button>
         </div>

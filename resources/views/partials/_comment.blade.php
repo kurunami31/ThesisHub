@@ -65,7 +65,7 @@
         <form method="POST" action="{{ route('student.proposal.comments.store', $comment->proposal) }}" class="comment-form reply-form hidden" data-reply-form="{{ $comment->id }}">
             @csrf
             <input type="hidden" name="parent_id" value="{{ $comment->id }}">
-            <textarea name="body" class="textarea" rows="2" placeholder="Write a reply..." required></textarea>
+            <textarea name="body" class="textarea" rows="2" placeholder="Write a reply..." aria-label="Write a reply" required></textarea>
             <div class="form-actions">
                 <button type="submit" class="btn btn--primary btn--sm">Reply</button>
                 <button type="button" class="btn btn--secondary btn--sm cancel-reply-btn">Cancel</button>

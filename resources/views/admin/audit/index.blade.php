@@ -4,6 +4,12 @@
 @section('title', 'Audit trail')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Audit trail</h1>
+        <p class="page-head__lede">Every decision and administrative change, attributed and timestamped.</p>
+    </div>
+</div>
 <div class="card">
     <header class="card__header">
         <h2 class="card__title">All audit events</h2>

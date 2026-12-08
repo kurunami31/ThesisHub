@@ -76,7 +76,7 @@
                         @if ($deadline === null)
                             —
                         @elseif ($daysLeft !== null && $daysLeft >= 0)
-                            {{ $daysLeft }}<span style="font-size: 15px; font-weight: 500; letter-spacing: 0;">d</span>
+                            {{ $daysLeft }} <span class="stat__unit">days</span>
                         @else
                             Closed
                         @endif
@@ -166,7 +166,7 @@
                                     <div class="callout__title">{{ $nextStep[0] }}</div>
                                     <div class="callout__text">{{ $nextStep[1] }}</div>
                                     <div class="callout__actions">
-                                        <a class="btn btn--sm" href="{{ route('student.proposal.show') }}">{{ $nextStep[2] }}</a>
+                                        <a class="btn btn--secondary btn--sm" href="{{ route('student.proposal.show') }}">{{ $nextStep[2] }}</a>
                                     </div>
                                 </div>
                             </div>
@@ -215,8 +215,8 @@
                         <span class="badge badge--plain badge--{{ $readiness >= 100 ? 'success' : ($readiness >= 50 ? 'warning' : 'neutral') }}">{{ $readiness }}%</span>
                     </div>
                     <div class="card__body">
-                        <div class="meter mb-2">
-                            <div class="meter__fill {{ $readiness >= 100 ? 'meter__fill--success' : ($readiness >= 50 ? '' : 'meter__fill--warning') }}" style="width: {{ $readiness }}%;"></div>
+                        <div class="progress" role="progressbar" aria-valuenow="{{ $readiness }}" aria-valuemax="100" aria-label="Draft readiness {{ $readiness }} percent">
+                            <div class="progress__fill {{ $readiness >= 100 ? 'progress__fill--success' : ($readiness >= 50 ? '' : 'progress__fill--warning') }}" style="width: {{ $readiness }}%;"></div>
                         </div>
 
                         <ul class="checklist">
@@ -245,32 +245,38 @@
                         <h2>Group</h2>
                     </div>
                     <div class="card__body">
-                        <div class="row row--between">
-                            <span class="small muted">Group code</span>
-                            <span class="mono">{{ $group->code }}</span>
-                        </div>
-                        <div class="row row--between mt-1">
-                            <span class="small muted">Program</span>
-                            <span>{{ $group->program?->code }}</span>
-                        </div>
-                        <div class="row row--between mt-1">
-                            <span class="small muted">Leader</span>
-                            <span>{{ $group->leader?->user?->name }}</span>
-                        </div>
-                        <div class="row row--between mt-1">
-                            <span class="small muted">Status</span>
-                            <span class="badge badge--plain badge--{{ $group->status->tone() }}">{{ $group->status->label() }}</span>
-                        </div>
-
-                        <hr class="rule">
-
-                        <div class="small muted">Adviser</div>
-                        @if ($group->adviser)
-                            <div style="font-weight: 600;">{{ $group->adviser->user?->name }}</div>
-                            <div class="small muted">{{ $group->adviser->academic_rank ?? 'Faculty' }}</div>
-                        @else
-                            <div class="small text-warning">Not yet assigned by the chair</div>
-                        @endif
+                        <dl class="dl">
+                            <div class="dl__row">
+                                <dt>Group code</dt>
+                                <dd class="mono">{{ $group->code }}</dd>
+                            </div>
+                            <div class="dl__row">
+                                <dt>Program</dt>
+                                <dd>{{ $group->program?->code }}</dd>
+                            </div>
+                            <div class="dl__row">
+                                <dt>Leader</dt>
+                                <dd>{{ $group->leader?->user?->name }}</dd>
+                            </div>
+                            <div class="dl__row">
+                                <dt>Status</dt>
+                                <dd><span class="badge badge--plain badge--{{ $group->status->tone() }}">{{ $group->status->label() }}</span></dd>
+                            </div>
+                            <div class="dl__row">
+                                <dt>Adviser</dt>
+                                <dd>
+                                    @if ($group->adviser)
+                                        <span style="font-weight: 600; display: block;">{{ $group->adviser->user?->name }}</span>
+                                        <span class="small muted" style="display: block;">{{ $group->adviser->academic_rank ?? 'Faculty' }}</span>
+                                    @else
+                                        <span class="small text-warning" style="display: inline-flex; align-items: center; gap: 6px;">
+                                            <x-icon name="alert" :size="14" />
+                                            Not yet assigned by the chair
+                                        </span>
+                                    @endif
+                                </dd>
+                            </div>
+                        </dl>
                     </div>
                 </section>
 
@@ -279,11 +285,11 @@
                         <h2>How vetting works</h2>
                     </div>
                     <div class="card__body">
-                        <p class="small mb-2">
+                        <p class="mb-2" style="max-width: 70ch; margin-bottom: 12px;">
                             On submit, your title is compared with every stored proposal using
                             three measures. A close match is refused before the chair ever sees it.
                         </p>
-                        <p class="small muted mb-0">
+                        <p class="muted mb-0" style="max-width: 70ch;">
                             A warning between
                             {{ number_format((float) config('thesishub.warn_threshold') * 100, 0) }}%
                             and

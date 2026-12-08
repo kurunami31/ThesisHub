@@ -133,29 +133,28 @@
                     <h2>Term capacity</h2>
                 </div>
                 <div class="card__body">
-                    <div class="row" style="gap: 20px; align-items: center;">
-                        <div class="capacity-ring" style="--value: {{ $pct }};" role="img" aria-label="{{ number_format($pct, 0) }} percent of capacity used">
-                            <div class="capacity-ring__inner">
-                                <div class="capacity-ring__value">{{ number_format($pct, 0) }}%</div>
-                                <span class="capacity-ring__label">used</span>
-                            </div>
+                    <div class="chart-row chart-row--stacked">
+                        <div class="chart-row__label">Term capacity</div>
+                        <div class="chart-row__caption">{{ $groups->count() }} of {{ $loadRow->max_advisees ?? $profile?->max_advisees ?? '—' }} groups</div>
+                        <div class="chart-row__value mono">{{ number_format($pct, 0) }}%</div>
+                        <div class="chart-row__track">
+                            <div
+                                class="chart-row__bar {{ $pct >= 100 ? 'chart-row__bar--danger' : ($pct >= 80 ? 'chart-row__bar--warning' : 'chart-row__bar--primary') }}"
+                                style="width: {{ $pct }}%"
+                                role="progressbar"
+                                aria-valuenow="{{ min(100, (int) $pct) }}"
+                                aria-valuemax="100"
+                                aria-label="Term capacity: {{ number_format($pct, 0) }} percent used"
+                            ></div>
                         </div>
-                        <div>
-                            <div style="font-size: 13.5px; font-weight: 600;">
-                                {{ $groups->count() }} of {{ $loadRow->max_advisees ?? $profile?->max_advisees ?? '—' }} groups
-                            </div>
-                            <div class="small muted mt-1">
-                                {{ (int) ($loadRow->slots_remaining ?? 0) }} slots remaining this term.
-                            </div>
-                            @if ($pct >= 100)
-                                <div class="badge badge--danger mt-1">At capacity</div>
-                            @elseif ($pct >= 80)
-                                <div class="badge badge--warning mt-1">Nearly full</div>
-                            @else
-                                <div class="badge badge--success mt-1">Capacity available</div>
-                            @endif
-                        </div>
-                    </div>
+                    </article>
+                    @if ($pct >= 100)
+                        <div class="badge badge--danger mt-1">At capacity</div>
+                    @elseif ($pct >= 80)
+                        <div class="badge badge--warning mt-1">Nearly full</div>
+                    @else
+                        <div class="badge badge--success mt-1">Capacity available</div>
+                    @endif
                 </div>
             </section>
 
@@ -165,7 +164,7 @@
                         <h2>Tagged tracks</h2>
                     </div>
                     <div class="card__body">
-                        <div class="row">
+                        <div class="chip-list">
                             @foreach ($profile->specializations as $track)
                                 <span class="chip">{{ $track->name }}</span>
                             @endforeach

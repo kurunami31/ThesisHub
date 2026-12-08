@@ -4,6 +4,12 @@
 @section('title', 'User management')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>User management</h1>
+        <p class="page-head__lede">Accounts, roles and access. Deactivating an account keeps its history.</p>
+    </div>
+</div>
 <div class="card">
     <header class="card__header">
         <h2 class="card__title">All users</h2>
@@ -59,12 +65,12 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th scope="col" style="text-align: left !important; padding-left: 72px !important;">User</th>
+                            <th scope="col">User</th>
                             <th scope="col">Role</th>
                             <th scope="col">Status</th>
                             <th scope="col">Program / Department</th>
                             <th scope="col">Last login</th>
-                            <th scope="col" class="text-right">Actions</th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>

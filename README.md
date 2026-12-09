@@ -118,6 +118,19 @@ Then open <http://127.0.0.1:8000>.
    Migrations and database objects run on the `mysql_admin` connection; the
    application itself uses `mysql` (DML only).
 
+   Finally, grant the reporting account SELECT on the reporting views. This
+   runs as MySQL root because neither the application nor the migration account
+   has `GRANT OPTION`, and it must run after the migrations because the views
+   do not exist before then:
+
+   ```powershell
+   Get-Content database/sql/05_grants.sql | mysql -u root -p
+   ```
+
+   Reports and the CSV/PDF exports read through the `mysql_report`
+   connection. If the grant is skipped, the exports return a database error
+   instead of silently falling back to the application account.
+
 5. Start the app with `composer run dev`.
 
 ## Demo accounts

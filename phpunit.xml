@@ -34,6 +34,14 @@
         <env name="DB_CONNECTION" value="mysql_admin"/>
         <env name="DB_DATABASE" value="thesishub_test"/>
         <env name="DB_URL" value=""/>
+        <!--
+            The test schema is rebuilt on every run, so a view-level grant
+            would be dropped with the views. Leaving the report account blank
+            makes the report endpoints use the default test connection; the
+            real .env still points them at thesishub_report.
+        -->
+        <env name="DB_REPORT_USERNAME" value=""/>
+        <env name="DB_REPORT_PASSWORD" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

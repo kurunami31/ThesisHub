@@ -2,28 +2,33 @@
 
 namespace App\Http\Controllers\Chair;
 
+use App\Enums\ProposalStatus;
+use App\Enums\SimilarityAlgorithm;
 use App\Http\Controllers\Controller;
 use App\Models\AcademicTerm;
 use App\Models\Proposal;
-use App\Models\SimilarityMatch;
-use App\Repositories\Contracts\AdviserRepositoryInterface;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Database\ConnectionInterface;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 /**
  * Chair-only reports: CSV and PDF.
  *
- * Every report reads from the same views that power the dashboard, so the
- * numbers on the screen and in the export can never disagree.
+ * The three downloads read their rows through the `mysql_report` connection,
+ * which is granted SELECT on the reporting views only. Term lookups (needed
+ * for the label and filename) still use the application connection; the
+ * report data itself never touches a base table under that account.
+ *
+ * The views already compute the joins, so the screen, the CSV and the PDF see
+ * the same rows. The only thing done here is turning raw status/algorithm
+ * values into their human labels and applying the configured thresholds.
  */
 class ReportController extends Controller
 {
-    public function __construct(
-        private readonly AdviserRepositoryInterface $advisers,
-    ) {}
-
     public function index(): View
     {
         Gate::authorize('viewAny', Proposal::class);
@@ -42,7 +47,12 @@ class ReportController extends Controller
             ? AcademicTerm::findOrFail($request->integer('term_id'))
             : AcademicTerm::active()->first();
 
-        $load = $this->advisers->loadBoard();
+        // The view has one row per active adviser and already computes the
+        // utilisation that the dashboard shows.
+        $load = $this->reports()
+            ->table('v_adviser_load')
+            ->orderByDesc('utilisation_pct')
+            ->get();
 
         $format = $request->string('format')->toString() ?? 'csv';
 
@@ -61,12 +71,13 @@ class ReportController extends Controller
             ? AcademicTerm::findOrFail($request->integer('term_id'))
             : AcademicTerm::active()->first();
 
-        $proposals = Proposal::query()
-            ->with(['group.leader.user', 'group.program', 'specialization', 'decidedBy'])
-            ->when($term !== null, fn ($q) => $q->forTerm($term->id))
+        $proposals = $this->reports()
+            ->table('v_report_proposal_summary')
+            ->when($term !== null, fn ($q) => $q->where('term_id', $term->id))
             ->orderByRaw("FIELD(status, 'submitted', 'under_review', 'revision', 'draft', 'approved', 'rejected')")
             ->orderByDesc('submitted_at')
-            ->get();
+            ->get()
+            ->map(fn ($row) => $this->presentProposal($row));
 
         $format = $request->string('format')->toString() ?? 'csv';
 
@@ -85,12 +96,13 @@ class ReportController extends Controller
             ? AcademicTerm::findOrFail($request->integer('term_id'))
             : AcademicTerm::active()->first();
 
-        $matches = SimilarityMatch::query()
-            ->with(['proposal.group', 'matchedProposal.group'])
-            ->whereHas('proposal.group', fn ($q) => $q->when($term !== null, fn ($qq) => $qq->where('academic_term_id', $term->id)))
+        $matches = $this->reports()
+            ->table('v_report_similarity')
+            ->when($term !== null, fn ($q) => $q->where('term_id', $term->id))
             ->where('score', '>=', 0.30)
             ->orderByDesc('score')
-            ->get();
+            ->get()
+            ->map(fn ($row) => $this->presentMatch($row));
 
         $format = $request->string('format')->toString() ?? 'csv';
 
@@ -179,15 +191,15 @@ class ReportController extends Controller
             foreach ($proposals as $p) {
                 fputcsv($out, [
                     $p->title,
-                    $p->group?->code,
-                    $p->group?->program?->code,
-                    $p->specialization?->name,
-                    $p->status->label(),
+                    $p->group_code,
+                    $p->program_code,
+                    $p->specialization_name,
+                    $p->status_label,
                     $p->version,
                     $p->similarity_score !== null ? number_format($p->similarity_score * 100, 1).'%' : '—',
-                    $p->submitted_at?->format('Y-m-d') ?? '—',
-                    $p->decided_at?->format('Y-m-d') ?? '—',
-                    $p->decidedBy?->name ?? '—',
+                    $p->submitted_date ?? '—',
+                    $p->decided_date ?? '—',
+                    $p->decided_by_name ?? '—',
                     $p->decision_notes ?? '',
                 ]);
             }
@@ -231,15 +243,15 @@ class ReportController extends Controller
 
             foreach ($matches as $m) {
                 fputcsv($out, [
-                    $m->proposal?->title ?? '—',
-                    $m->proposal?->group?->code ?? '—',
-                    $m->matchedProposal?->title ?? '—',
-                    $m->matchedProposal?->group?->code ?? '—',
-                    $m->algorithm->label(),
+                    $m->proposal_title,
+                    $m->proposal_group_code,
+                    $m->matched_title,
+                    $m->matched_group_code,
+                    $m->algorithm_label,
                     number_format($m->score * 100, 1).'%',
-                    $m->isBlocking() ? 'Yes' : 'No',
-                    $m->isWarning() ? 'Yes' : 'No',
-                    $m->computed_at?->format('Y-m-d H:i:s') ?? '—',
+                    $m->blocking ? 'Yes' : 'No',
+                    $m->warning ? 'Yes' : 'No',
+                    $m->computed_at ?? '—',
                 ]);
             }
 
@@ -258,5 +270,70 @@ class ReportController extends Controller
         ])->setPaper('a4', 'landscape');
 
         return $pdf->download("similarity-report-{$term->school_year}-{$term->semester}.pdf");
+    }
+
+    /**
+     * The reporting connection is deliberately separate from the application
+     * connection. It can read the reporting views and nothing else, so a
+     * mistake in a report can never expose users, sessions or audit rows.
+     */
+    private function reports(): ConnectionInterface
+    {
+        // Tests and minimal environments may not define a report account.
+        // Only then does the export fall back to the default connection;
+        // production sets DB_REPORT_USERNAME and stays view-only.
+        if (blank(config('database.connections.mysql_report.username'))) {
+            return DB::connection();
+        }
+
+        return DB::connection('mysql_report');
+    }
+
+    /**
+     * Shape a proposal view row for the CSV and PDF templates.
+     *
+     * Enums stay in PHP; the view returns the raw status so the label and
+     * badge tone are defined exactly once (ProposalStatus).
+     */
+    private function presentProposal(object $row): object
+    {
+        $status = ProposalStatus::from($row->status);
+
+        return (object) [
+            'title' => $row->title,
+            'group_code' => $row->group_code,
+            'program_code' => $row->program_code,
+            'specialization_name' => $row->specialization_name,
+            'status_label' => $status->label(),
+            'status_tone' => $status->tone(),
+            'version' => (int) $row->version,
+            'similarity_score' => $row->similarity_score !== null ? (float) $row->similarity_score : null,
+            'submitted_date' => $row->submitted_at ? Carbon::parse($row->submitted_at)->format('Y-m-d') : null,
+            'decided_date' => $row->decided_at ? Carbon::parse($row->decided_at)->format('Y-m-d') : null,
+            'decided_by_name' => $row->decided_by_name,
+            'decision_notes' => $row->decision_notes,
+        ];
+    }
+
+    /**
+     * Shape a similarity view row. The blocking/warning verdict is the same
+     * config-driven policy the rest of the application uses, so the report
+     * cannot disagree with the chair screen.
+     */
+    private function presentMatch(object $row): object
+    {
+        $score = (float) $row->score;
+
+        return (object) [
+            'proposal_title' => $row->proposal_title,
+            'proposal_group_code' => $row->proposal_group_code,
+            'matched_title' => $row->matched_title,
+            'matched_group_code' => $row->matched_group_code,
+            'algorithm_label' => SimilarityAlgorithm::from($row->algorithm)->label(),
+            'score' => $score,
+            'blocking' => $score >= (float) config('thesishub.block_threshold'),
+            'warning' => $score >= (float) config('thesishub.warn_threshold'),
+            'computed_at' => $row->computed_at ? Carbon::parse($row->computed_at)->format('Y-m-d H:i:s') : null,
+        ];
     }
 }

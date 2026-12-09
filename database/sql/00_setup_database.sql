@@ -26,7 +26,7 @@ CREATE DATABASE IF NOT EXISTS `thesishub`
 --  Application user — runtime, DML only
 -- ---------------------------------------------------------------------
 CREATE USER IF NOT EXISTS 'thesishub_app'@'localhost'
-  IDENTIFIED BY 'ThesisHub_dev_2026!';
+  IDENTIFIED BY '<password>';
 
 GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE
   ON `thesishub`.* TO 'thesishub_app'@'localhost';
@@ -35,7 +35,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE
 --  Migration user — schema changes only
 -- ---------------------------------------------------------------------
 CREATE USER IF NOT EXISTS 'thesishub_admin'@'localhost'
-  IDENTIFIED BY 'ThesisHub_admin_2026!';
+  IDENTIFIED BY '<password>';
 
 GRANT ALL PRIVILEGES
   ON `thesishub`.* TO 'thesishub_admin'@'localhost';
@@ -45,7 +45,7 @@ GRANT ALL PRIVILEGES
 --  (the views it reads do not exist yet at bootstrap time)
 -- ---------------------------------------------------------------------
 CREATE USER IF NOT EXISTS 'thesishub_report'@'localhost'
-  IDENTIFIED BY 'ThesisHub_report_2026!';
+  IDENTIFIED BY '<password>';
 
 FLUSH PRIVILEGES;
 

@@ -121,8 +121,11 @@ return [
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'thesishub'),
-            'username' => env('DB_REPORT_USERNAME', 'thesishub_report'),
-            'password' => env('DB_REPORT_PASSWORD', ''),
+            // Deliberately no default username: when this is blank the report
+            // endpoints use the default connection (the test suite does this),
+            // and production must opt in explicitly through .env.
+            'username' => env('DB_REPORT_USERNAME'),
+            'password' => env('DB_REPORT_PASSWORD'),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_0900_ai_ci'),
             'prefix' => '',

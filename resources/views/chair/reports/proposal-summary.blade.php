@@ -49,12 +49,12 @@
             @foreach ($proposals as $p)
                 <tr>
                     <td class="title-cell">{{ $p->title }}</td>
-                    <td>{{ $p->group?->code ?? '—' }}</td>
-                    <td>{{ $p->group?->program?->code ?? '—' }}</td>
-                    <td>{{ $p->specialization?->name ?? '—' }}</td>
+                    <td>{{ $p->group_code ?? '—' }}</td>
+                    <td>{{ $p->program_code ?? '—' }}</td>
+                    <td>{{ $p->specialization_name ?? '—' }}</td>
                     <td>
-                        <span class="badge badge--{{ $p->status->tone() }}">
-                            {{ $p->status->label() }}
+                        <span class="badge badge--{{ $p->status_tone }}">
+                            {{ $p->status_label }}
                         </span>
                     </td>
                     <td class="num">{{ $p->version }}</td>
@@ -65,9 +65,9 @@
                             —
                         @endif
                     </td>
-                    <td>{{ $p->submitted_at?->format('Y-m-d') ?? '—' }}</td>
-                    <td>{{ $p->decided_at?->format('Y-m-d') ?? '—' }}</td>
-                    <td>{{ $p->decidedBy?->name ?? '—' }}</td>
+                    <td>{{ $p->submitted_date ?? '—' }}</td>
+                    <td>{{ $p->decided_date ?? '—' }}</td>
+                    <td>{{ $p->decided_by_name ?? '—' }}</td>
                     <td>{{ Str::limit($p->decision_notes ?? '', 80) }}</td>
                 </tr>
             @endforeach

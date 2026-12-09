@@ -44,27 +44,27 @@
         <tbody>
             @foreach ($matches as $m)
                 <tr>
-                    <td class="title-cell">{{ $m->proposal?->title ?? '—' }}</td>
-                    <td>{{ $m->proposal?->group?->code ?? '—' }}</td>
-                    <td class="title-cell">{{ $m->matchedProposal?->title ?? '—' }}</td>
-                    <td>{{ $m->matchedProposal?->group?->code ?? '—' }}</td>
-                    <td>{{ $m->algorithm->label() }}</td>
+                    <td class="title-cell">{{ $m->proposal_title ?? '—' }}</td>
+                    <td>{{ $m->proposal_group_code ?? '—' }}</td>
+                    <td class="title-cell">{{ $m->matched_title ?? '—' }}</td>
+                    <td>{{ $m->matched_group_code ?? '—' }}</td>
+                    <td>{{ $m->algorithm_label }}</td>
                     <td class="num">{{ number_format($m->score * 100, 1) }}%</td>
                     <td>
-                        @if ($m->isBlocking())
+                        @if ($m->blocking)
                             <span class="badge badge--danger">Yes</span>
                         @else
                             <span class="badge badge--info">No</span>
                         @endif
                     </td>
                     <td>
-                        @if ($m->isWarning())
+                        @if ($m->warning)
                             <span class="badge badge--warning">Yes</span>
                         @else
                             <span class="badge badge--info">No</span>
                         @endif
                     </td>
-                    <td>{{ $m->computed_at?->format('Y-m-d H:i:s') ?? '—' }}</td>
+                    <td>{{ $m->computed_at ?? '—' }}</td>
                 </tr>
             @endforeach
         </tbody>

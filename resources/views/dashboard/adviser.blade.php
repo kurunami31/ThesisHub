@@ -99,7 +99,7 @@
                                             <strong>{{ $group->latestProposal->title }}</strong>
                                             <div class="muted">
                                                 {{ $group->latestProposal->specialization?->name ?? 'No track set' }}
-                                                · v{{ $group->latestProposal->version }}
+                                                — v{{ $group->latestProposal->version }}
                                             </div>
                                         @else
                                             <span class="muted">No proposal yet</span>

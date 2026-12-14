@@ -7,7 +7,7 @@
         <div class="hero__inner">
             <div class="hero__copy">
                 <span class="hero__eyebrow">
-                    {{ $term?->label() ?? 'Capstone management' }} · College of Computer Studies
+                    {{ $term?->label() ?? 'Capstone management' }} — College of Computer Studies
                 </span>
 
                 <h1>A title should survive the comparison <em>before</em> it reaches a panel.</h1>
@@ -57,7 +57,7 @@
                             <div class="screen__ring" style="--score: 82;" aria-hidden="true">82%</div>
                             <div>
                                 <div class="screen__status">Blocked before review</div>
-                                <div class="screen__meta">Too close to 3 archived titles · threshold 70%</div>
+                                <div class="screen__meta">Too close to 3 archived titles — threshold 70%</div>
                             </div>
                         </div>
 
@@ -130,7 +130,7 @@
                     a panel notices. Above the block threshold the submission is refused, and the
                     score is stored so the refusal can be explained.
                 </p>
-                <div class="feature-card__meta">block ≥ 70% · warn ≥ 45%</div>
+                <div class="feature-card__meta">block ≥ 70% — warn ≥ 45%</div>
             </article>
 
             <article class="feature-card" data-reveal style="--reveal-delay: 90ms">
@@ -152,7 +152,7 @@
                     log with the actor and the values before and after. Reconstructing a decision
                     is reading, not guessing.
                 </p>
-                <div class="feature-card__meta">state machine · append-only audit</div>
+                <div class="feature-card__meta">state machine — append-only audit</div>
             </article>
         </div>
     </section>

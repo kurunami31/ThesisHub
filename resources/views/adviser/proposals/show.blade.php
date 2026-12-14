@@ -14,13 +14,13 @@
 
         <div class="page-header__meta-row">
             <x-status :status="$proposal->status" class="page-header__status" />
-            <span class="page-header__eyebrow">{{ $proposal->group?->code }} · v{{ $proposal->version }}</span>
+            <span class="page-header__eyebrow">{{ $proposal->group?->code }} — v{{ $proposal->version }}</span>
         </div>
 
         <h1 class="page-header__title">{{ $proposal->title }}</h1>
         <p class="page-header__description">
             {{ $proposal->specialization?->name ?? 'No track set' }}
-            · {{ $proposal->group?->leader?->user?->name }}
+            — {{ $proposal->group?->leader?->user?->name }}
         </p>
     </header>
 
@@ -82,12 +82,12 @@
                                         <div class="attachment-item__name">{{ $attachment->original_name }}</div>
                                         <div class="attachment-item__meta">
                                             <span>v{{ $attachment->version }}</span>
-                                            <span class="text-muted mx-1">·</span>
+                                            <span class="text-muted mx-1">—</span>
                                             <span>{{ number_format($attachment->size_bytes / 1024, 1) }} KB</span>
-                                            <span class="text-muted mx-1">·</span>
+                                            <span class="text-muted mx-1">—</span>
                                             <span>{{ $attachment->created_at->diffForHumans() }}</span>
                                             @if ($attachment->uploader)
-                                                <span class="text-muted mx-1">·</span>
+                                                <span class="text-muted mx-1">—</span>
                                                 <span>by {{ $attachment->uploader->name }}</span>
                                             @endif
                                         </div>
@@ -127,7 +127,7 @@
                             </svg>
                             <div class="dropzone__title">Add attachment</div>
                             <p class="dropzone__text">Drag & drop a file here, or click to browse</p>
-                            <p class="dropzone__hint">PDF, DOC, DOCX · max 10 MB</p>
+                            <p class="dropzone__hint">PDF, DOC, DOCX — max 10 MB</p>
 
                             <form method="POST" action="{{ route('proposals.attachments.store', $proposal) }}" enctype="multipart/form-data" style="display: contents;">
                                 @csrf

@@ -90,7 +90,7 @@
                                         </a>
                                         <div class="muted">
                                             {{ $proposal->specialization?->name ?? 'No track set' }}
-                                            · v{{ $proposal->version }}
+                                            — v{{ $proposal->version }}
                                         </div>
                                     </td>
                                     <td>

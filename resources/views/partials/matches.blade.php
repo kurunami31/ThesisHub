@@ -17,12 +17,12 @@
                 @endif
                 <div class="chart-row__caption">{{ $match->algorithm->label() }}
                     @if ($match->matchedProposal?->created_at)
-                        · {{ $match->matchedProposal->created_at->format('Y') }}
+                        — {{ $match->matchedProposal->created_at->format('Y') }}
                     @endif
                     @if ($match->isBlocking())
-                        · blocks submission
+                        — blocks submission
                     @elseif ($match->isWarning())
-                        · requires justification
+                        — requires justification
                     @endif
                 </div>
                 <div class="chart-row__track">

@@ -21,7 +21,7 @@
             <div class="comment__time">
                 {{ $comment->created_at->diffForHumans() }}
                 @if ($comment->edited_at)
-                    <span class="text-muted mx-1">·</span>
+                    <span class="text-muted mx-1">—</span>
                     <span class="text-muted">edited {{ $comment->edited_at->diffForHumans() }}</span>
                 @endif
                 @if ($isPrivate && $isStaffView)
@@ -108,7 +108,7 @@ document.querySelectorAll('.edit-comment-btn').forEach(btn => {
             }).then(r => r.json()).then(data => {
                 if (data.success) {
                     bodyEl.innerHTML = nl2br(newBody);
-                    commentEl.querySelector('.comment__time').insertAdjacentHTML('beforeend', ' · <span class="text-muted">edited just now</span>');
+                    commentEl.querySelector('.comment__time').insertAdjacentHTML('beforeend', ' — <span class="text-muted">edited just now</span>');
                 }
             });
         });

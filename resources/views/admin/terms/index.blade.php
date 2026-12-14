@@ -48,7 +48,7 @@
         @if ($terms->isNotEmpty())
             <div class="term-ledger-head">
                 <span class="small muted">
-                    {{ $terms->total() }} {{ Str::plural('term', $terms->total()) }} on record · newest first
+                    {{ $terms->total() }} {{ Str::plural('term', $terms->total()) }} on record — newest first
                 </span>
                 <span class="term-ledger-head__hint">
                     <x-icon name="chevron-down" :size="13" />

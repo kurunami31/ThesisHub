@@ -360,7 +360,7 @@
         </div>
 
         <div class="auth__foot">
-            College of Computer Studies · Demonstration instance
+            College of Computer Studies — Demonstration instance
         </div>
     </section>
 

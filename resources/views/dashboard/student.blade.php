@@ -127,7 +127,7 @@
                                 <a class="btn" href="{{ route('student.proposal.show') }}">Write the first draft</a>
                             </div>
                         @else
-                            <div class="eyebrow">{{ $proposal->specialization?->name ?? 'No track set' }} · version {{ $proposal->version }}</div>
+                            <div class="eyebrow">{{ $proposal->specialization?->name ?? 'No track set' }} — version {{ $proposal->version }}</div>
                             <h2 class="mt-1" style="font-size: 22px;">{{ $proposal->title }}</h2>
 
                             <p class="small muted mt-2" style="max-width: 66ch;">

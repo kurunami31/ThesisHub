@@ -53,7 +53,7 @@
         @if ($users->isNotEmpty())
             <div class="term-ledger-head">
                 <span class="small muted">
-                    {{ $users->total() }} {{ Str::plural('user', $users->total()) }} matching this view · page {{ $users->currentPage() }} of {{ $users->lastPage() }}
+                    {{ $users->total() }} {{ Str::plural('user', $users->total()) }} matching this view — page {{ $users->currentPage() }} of {{ $users->lastPage() }}
                 </span>
                 <span class="term-ledger-head__hint">
                     <x-icon name="chevron-down" :size="13" />

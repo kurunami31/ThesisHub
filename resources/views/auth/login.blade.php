@@ -298,7 +298,7 @@
                 <div class="auth__demo">
                     <div class="auth__demo-head">
                         <x-icon name="spark" :size="14" />
-                        Demo accounts · sign in with <code style="margin-left: 4px;">password</code>
+                        Demo accounts — sign in with <code style="margin-left: 4px;">password</code>
                     </div>
 
                     <div class="auth__demo-row">

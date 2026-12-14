@@ -16,7 +16,9 @@ import os
 import re
 import zipfile
 
-OUTPUT_DIR = r"C:\Users\Christopher\Documents\School\Subjects\Final Project\docs"
+OUTPUT_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs'
+)
 
 # Brand typography. IBM Plex is bundled with the application, so the
 # documents match the product instead of falling back to Calibri.

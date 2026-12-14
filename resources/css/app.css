@@ -1,5 +1,5 @@
-﻿/* ==========================================================================
-   ThesisHub â€” interface design system
+/* ==========================================================================
+   ThesisHub — interface design system
 
    A single source of truth for the product UI. Colour, type, spacing, radius
    and elevation live as custom properties, so the light and dark themes are
@@ -51,7 +51,7 @@
 }
 
 /*
- * IBM Plex Serif italic â€” used once, for the accent line of the auth
+ * IBM Plex Serif italic — used once, for the accent line of the auth
  * headline. Same superfamily as the UI sans, so it reads as a deliberate
  * pairing rather than a second typeface. Self-hosted because the CSP only
  * permits fonts from 'self' and data:.
@@ -2935,7 +2935,7 @@ hr { border: 0; }
 }
 
 .select-control__option.is-selected::after {
-    content: "âœ“";
+    content: "✓";
     margin-left: auto;
     font-size: 11px;
 }

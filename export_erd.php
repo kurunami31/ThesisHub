@@ -1,24 +1,26 @@
 <?php
 
+use Illuminate\Contracts\Console\Kernel;
+
 require 'vendor/autoload.php';
 $app = require_once 'bootstrap/app.php';
-$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+$kernel = $app->make(Kernel::class);
 $kernel->bootstrap();
 
 // Get all BASE TABLES
 $tables = DB::select("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'");
 $tableNames = [];
 foreach ($tables as $t) {
-    $tableNames[] = array_values((array)$t)[0];
+    $tableNames[] = array_values((array) $t)[0];
 }
 
-$mermaid = 'erDiagram' . PHP_EOL;
+$mermaid = 'erDiagram'.PHP_EOL;
 
 // Collect table info
 $tableInfo = [];
 foreach ($tableNames as $tableName) {
     $columns = DB::select("DESCRIBE `{$tableName}`");
-    $foreignKeys = DB::select("
+    $foreignKeys = DB::select('
         SELECT 
             kcu.COLUMN_NAME,
             kcu.REFERENCED_TABLE_NAME,
@@ -28,17 +30,17 @@ foreach ($tableNames as $tableName) {
         WHERE kcu.TABLE_SCHEMA = DATABASE()
         AND kcu.TABLE_NAME = ?
         AND kcu.REFERENCED_TABLE_NAME IS NOT NULL
-    ", [$tableName]);
-    
+    ', [$tableName]);
+
     $tableInfo[$tableName] = [
         'columns' => $columns,
-        'foreignKeys' => $foreignKeys
+        'foreignKeys' => $foreignKeys,
     ];
 }
 
 // Output entities - simplified for Mermaid ERD syntax
 foreach ($tableInfo as $tableName => $info) {
-    $mermaid .= "    {$tableName} {" . PHP_EOL;
+    $mermaid .= "    {$tableName} {".PHP_EOL;
     foreach ($info['columns'] as $col) {
         // Simplify type for mermaid
         $type = strtolower($col->Type);
@@ -46,15 +48,15 @@ foreach ($tableInfo as $tableName => $info) {
         $type = preg_replace('/\([^)]+\)/', '', $type);
         // Remove unsigned/zerofill
         $type = str_replace([' unsigned', ' zerofill'], '', $type);
-        $mermaid .= "        {$type} {$col->Field}" . PHP_EOL;
+        $mermaid .= "        {$type} {$col->Field}".PHP_EOL;
     }
-    $mermaid .= '    }' . PHP_EOL;
+    $mermaid .= '    }'.PHP_EOL;
 }
 
 // Output relationships
 foreach ($tableInfo as $tableName => $info) {
     foreach ($info['foreignKeys'] as $fk) {
-        $mermaid .= "    {$tableName} ||--o{ {$fk->REFERENCED_TABLE_NAME} : \"{$fk->COLUMN_NAME}\"" . PHP_EOL;
+        $mermaid .= "    {$tableName} ||--o{ {$fk->REFERENCED_TABLE_NAME} : \"{$fk->COLUMN_NAME}\"".PHP_EOL;
     }
 }
 

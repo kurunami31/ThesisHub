@@ -1,4 +1,4 @@
-*.log
+﻿*.log
 .DS_Store
 .env
 .env.backup
@@ -28,3 +28,16 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Generated documentation
+*_PRESENTATION_SCRIPT.docx
+*_PRESENTATION_SCRIPT.md
+SYSTEM_GUIDE.docx
+SYSTEM_GUIDE.md
+RUBRIC_PRESENTATION_SCRIPT.docx
+RUBRIC_PRESENTATION_SCRIPT.md
+check.ps1
+check_student.ps1
+md_to_docx.py
+generate_docs.py
+screenshots/

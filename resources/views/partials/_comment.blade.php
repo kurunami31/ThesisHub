@@ -21,7 +21,7 @@
             <div class="comment__time">
                 {{ $comment->created_at->diffForHumans() }}
                 @if ($comment->edited_at)
-                    <span class="text-muted mx-1">·</span>
+                    <span class="text-muted mx-1">—</span>
                     <span class="text-muted">edited {{ $comment->edited_at->diffForHumans() }}</span>
                 @endif
                 @if ($isPrivate && $isStaffView)
@@ -65,7 +65,7 @@
         <form method="POST" action="{{ route('student.proposal.comments.store', $comment->proposal) }}" class="comment-form reply-form hidden" data-reply-form="{{ $comment->id }}">
             @csrf
             <input type="hidden" name="parent_id" value="{{ $comment->id }}">
-            <textarea name="body" class="textarea" rows="2" placeholder="Write a reply..." required></textarea>
+            <textarea name="body" class="textarea" rows="2" placeholder="Write a reply..." aria-label="Write a reply" required></textarea>
             <div class="form-actions">
                 <button type="submit" class="btn btn--primary btn--sm">Reply</button>
                 <button type="button" class="btn btn--secondary btn--sm cancel-reply-btn">Cancel</button>
@@ -108,7 +108,7 @@ document.querySelectorAll('.edit-comment-btn').forEach(btn => {
             }).then(r => r.json()).then(data => {
                 if (data.success) {
                     bodyEl.innerHTML = nl2br(newBody);
-                    commentEl.querySelector('.comment__time').insertAdjacentHTML('beforeend', ' · <span class="text-muted">edited just now</span>');
+                    commentEl.querySelector('.comment__time').insertAdjacentHTML('beforeend', ' — <span class="text-muted">edited just now</span>');
                 }
             });
         });

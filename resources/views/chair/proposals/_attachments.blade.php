@@ -19,12 +19,12 @@
                     <div class="attachment-item__name">{{ $attachment->original_name }}</div>
                     <div class="attachment-item__meta">
                         <span>v{{ $attachment->version }}</span>
-                        <span class="text-muted mx-1">·</span>
+                        <span class="text-muted mx-1">—</span>
                         <span>{{ number_format($attachment->size_bytes / 1024, 1) }} KB</span>
-                        <span class="text-muted mx-1">·</span>
+                        <span class="text-muted mx-1">—</span>
                         <span>{{ $attachment->created_at->diffForHumans() }}</span>
                         @if ($attachment->uploader)
-                            <span class="text-muted mx-1">·</span>
+                            <span class="text-muted mx-1">—</span>
                             <span>by {{ $attachment->uploader->name }}</span>
                         @endif
                     </div>

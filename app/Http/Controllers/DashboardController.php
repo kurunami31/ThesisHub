@@ -167,13 +167,15 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
-        $lastBackup = Storage::disk('local')
-            ->files('backups')
-            ? array_slice(
-                array_reverse(Storage::disk('local')->files('backups')),
-                0,
-                1
-            )[0] ?? null
+        $backupFiles = collect(Storage::disk('backups')->files())
+            ->filter(fn (string $file): bool => str_starts_with(basename($file), 'thesishub_'))
+            ->values();
+
+        $lastBackup = $backupFiles->isNotEmpty()
+            ? $backupFiles
+                ->map(fn (string $file): string => $file)
+                ->sortByDesc(fn (string $file) => Storage::disk('backups')->lastModified($file))
+                ->first()
             : null;
 
         return view('dashboard.admin', [
@@ -183,6 +185,7 @@ class DashboardController extends Controller
             'pendingProposals' => $pendingProposals,
             'recentAudit' => $recentAudit,
             'lastBackup' => $lastBackup,
+            'backupCount' => $backupFiles->count(),
         ]);
     }
 }

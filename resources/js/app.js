@@ -6,6 +6,9 @@
  * server refuses a duplicate on submit regardless of what the browser shows).
  */
 
+// Auth page styles (login/register) — scoped to .auth so safe to load everywhere
+import '../css/auth.css';
+
 const onReady = (fn) => {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', fn);

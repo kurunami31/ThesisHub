@@ -4,9 +4,14 @@
 @section('title', 'Add term')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>New academic term</h1>
+    </div>
+</div>
 <div class="card form-card">
     <header class="card__header">
-        <h2 class="card__title">Create academic term</h2>
+        <h2 class="card__title">Term details</h2>
     </header>
 
     <form method="POST" action="{{ route('admin.terms.store') }}" class="card__body form-stack">

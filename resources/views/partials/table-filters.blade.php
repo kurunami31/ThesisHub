@@ -10,7 +10,7 @@ $clearUrl = $clearUrl ?? request()->url();
 $columns = $columns ?? [];
 @endphp
 
-<form method="{{ $filterMethod }}" action="{{ $filterAction }}" class="table-filters p-4 border-b space-y-4" role="search" aria-label="Table filters">
+<form method="{{ $filterMethod }}" action="{{ $filterAction }}" class="table-filters" role="search" aria-label="Table filters">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         @if (!empty($columns['search']))
             <div class="{{ $columns['search']['col'] ?? 'lg:col-span-2' }}">
@@ -67,7 +67,7 @@ $columns = $columns ?? [];
     @if (!empty($columns['advanced']) && $showAdvanced ?? false)
         <details class="table-filters__advanced">
             <summary class="text-sm text-muted cursor-pointer">Advanced filters</summary>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4 pt-4 border-t">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
                 @foreach ($columns['advanced'] as $key => $filter)
                     <div class="{{ $filter['col'] ?? '' }}">
                         <label for="{{ $filter['id'] ?? $key }}" class="label">{{ $filter['label'] ?? ucfirst($key) }}</label>

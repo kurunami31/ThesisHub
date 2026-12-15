@@ -4,6 +4,12 @@
 @section('title', 'Academic terms')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Academic terms</h1>
+        <p class="page-head__lede">Each term owns its groups, proposals and archived titles.</p>
+    </div>
+</div>
 <div class="card">
     <header class="card__header">
         <h2 class="card__title">All terms</h2>
@@ -42,7 +48,7 @@
         @if ($terms->isNotEmpty())
             <div class="term-ledger-head">
                 <span class="small muted">
-                    {{ $terms->total() }} {{ Str::plural('term', $terms->total()) }} on record · newest first
+                    {{ $terms->total() }} {{ Str::plural('term', $terms->total()) }} on record — newest first
                 </span>
                 <span class="term-ledger-head__hint">
                     <x-icon name="chevron-down" :size="13" />

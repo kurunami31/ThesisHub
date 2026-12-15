@@ -181,17 +181,17 @@
 
 .auth__step:last-child { padding-bottom: 0; }
 
-/* The connector is drawn per row rather than as one line behind the list,
-   so it always leaves a node at its exact centre and reaches the next node
-   even when a row is taller (active badge) or shorter (last row). */
-.auth__step:not(:last-child)::before {
+/* Per-step connector — continuous from this node center to next node center.
+   Matches dashboard timeline (border-left per li). Nodes sit on top (z-index 1)
+   with opaque backgrounds so the line doesn't show through. */
+.auth__step:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: 7.5px;
-    top: 16px;
-    bottom: calc(var(--step-gap) * -1);
-    width: 1px;
-    background: rgba(255, 255, 255, .1);
+    left: 7.25px;          /* 8px node center - 1.5px/2 */
+    top: 8px;              /* center of this step's node (top: 0, height: 16px) */
+    height: 100%;          /* full step height incl. gap → reaches next node center */
+    width: 1.5px;
+    background: rgba(255, 255, 255, .15);
     z-index: 0;
 }
 
@@ -248,11 +248,13 @@
     100% { transform: scale(1.5); opacity: 0; }
 }
 
-/* Pending step — empty node with dim outline. */
+/* Pending step — filled with panel background so line doesn't show through.
+   Matches the original "empty node" design: panel bg color + dim border. */
 .auth__step--pending .auth__step-node {
     border-color: rgba(255, 255, 255, .12);
-    background: transparent;
+    background: #081a33;  /* panel background — opaque, covers connector line */
     box-shadow: none;
+    color: transparent;
 }
 
 /* Step content: title + description. */

@@ -4,6 +4,12 @@
 @section('title', 'Faculty profiles')
 
 @section('content')
+<div class="page-head">
+    <div class="page-head__text">
+        <h1>Faculty profiles</h1>
+        <p class="page-head__lede">Adviser capacity, specialization and account links.</p>
+    </div>
+</div>
 <div class="card">
     <header class="card__header">
         <h2 class="card__title">All faculty</h2>

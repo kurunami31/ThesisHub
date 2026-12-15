@@ -96,6 +96,10 @@ return [
     // stale "latest" copies) are removed so the disk cannot fill silently.
     'backup_retention' => (int) env('BACKUP_KEEP', 14),
 
+    // Audit entries older than this are pruned weekly. A year covers a dispute
+    // or an accreditation cycle without letting the table grow forever.
+    'audit_retention_days' => (int) env('AUDIT_RETENTION_DAYS', 365),
+
     /*
     | The mysqldump binary. On Windows the MySQL installer does not add its
     | bin directory to PATH, so the usual install location is the default

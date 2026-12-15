@@ -68,27 +68,77 @@
                 $totalDecided = $funnelData['approved'] + $funnelData['rejected'] + $funnelData['revision'];
             @endphp
             <div class="funnel">
-                <div class="funnel__stage">
-                    <div class="funnel__label">Submitted <span class="funnel__count">{{ $totalSubmitted }}</span></div>
-                    <div class="funnel__track"><div class="funnel__bar" style="width: 100%;"></div></div>
-                </div>
+                <article class="chart-row chart-row--stacked">
+                    <div class="chart-row__label">Submitted</div>
+                    <div class="chart-row__value">{{ $totalSubmitted }}</div>
+                    <div class="chart-row__track">
+                        <div
+                            class="chart-row__bar chart-row__bar--primary"
+                            style="width: 100%"
+                            role="progressbar"
+                            aria-valuenow="100"
+                            aria-valuemax="100"
+                            aria-label="Submitted: {{ $totalSubmitted }} proposals"
+                        ></div>
+                    </div>
+                </article>
                 @if ($totalDecided > 0)
-                    <div class="funnel__stage">
-                    <div class="funnel__label">Decided <span class="funnel__count">{{ $totalDecided }}</span></div>
-                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalSubmitted > 0 ? ($totalDecided / $totalSubmitted * 100) : 0 }}%;"></div></div>
-                </div>
-                    <div class="funnel__stage">
-                    <div class="funnel__label">Approved <span class="funnel__count">{{ $funnelData['approved'] }}</span></div>
-                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['approved'] / $totalDecided * 100) : 0 }}%;"></div></div>
-                </div>
-                    <div class="funnel__stage">
-                    <div class="funnel__label">Rejected <span class="funnel__count">{{ $funnelData['rejected'] }}</span></div>
-                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['rejected'] / $totalDecided * 100) : 0 }}%;"></div></div>
-                </div>
-                    <div class="funnel__stage">
-                    <div class="funnel__label">Revision <span class="funnel__count">{{ $funnelData['revision'] }}</span></div>
-                    <div class="funnel__track"><div class="funnel__bar" style="width: {{ $totalDecided > 0 ? ($funnelData['revision'] / $totalDecided * 100) : 0 }}%;"></div></div>
-                </div>
+                    <article class="chart-row chart-row--stacked">
+                        <div class="chart-row__label">Decided</div>
+                        <div class="chart-row__value">{{ $totalDecided }}</div>
+                        <div class="chart-row__track">
+                            <div
+                                class="chart-row__bar chart-row__bar--primary"
+                                style="width: {{ $totalSubmitted > 0 ? ($totalDecided / $totalSubmitted * 100) : 0 }}%"
+                                role="progressbar"
+                                aria-valuenow="{{ $totalSubmitted > 0 ? min(100, (int) ($totalDecided / $totalSubmitted * 100)) : 0 }}"
+                                aria-valuemax="100"
+                                aria-label="Decided: {{ $totalDecided }} of {{ $totalSubmitted }} proposals"
+                            ></div>
+                        </div>
+                    </article>
+                    <article class="chart-row chart-row--stacked">
+                        <div class="chart-row__label">Approved</div>
+                        <div class="chart-row__value chart-row__bar--success">{{ $funnelData['approved'] }}</div>
+                        <div class="chart-row__track">
+                            <div
+                                class="chart-row__bar chart-row__bar--success"
+                                style="width: {{ $totalDecided > 0 ? ($funnelData['approved'] / $totalDecided * 100) : 0 }}%"
+                                role="progressbar"
+                                aria-valuenow="{{ $totalDecided > 0 ? min(100, (int) ($funnelData['approved'] / $totalDecided * 100)) : 0 }}"
+                                aria-valuemax="100"
+                                aria-label="Approved: {{ $funnelData['approved'] }} of {{ $totalDecided }} decided"
+                            ></div>
+                        </div>
+                    </article>
+                    <article class="chart-row chart-row--stacked">
+                        <div class="chart-row__label">Rejected</div>
+                        <div class="chart-row__value chart-row__bar--danger">{{ $funnelData['rejected'] }}</div>
+                        <div class="chart-row__track">
+                            <div
+                                class="chart-row__bar chart-row__bar--danger"
+                                style="width: {{ $totalDecided > 0 ? ($funnelData['rejected'] / $totalDecided * 100) : 0 }}%"
+                                role="progressbar"
+                                aria-valuenow="{{ $totalDecided > 0 ? min(100, (int) ($funnelData['rejected'] / $totalDecided * 100)) : 0 }}"
+                                aria-valuemax="100"
+                                aria-label="Rejected: {{ $funnelData['rejected'] }} of {{ $totalDecided }} decided"
+                            ></div>
+                        </div>
+                    </article>
+                    <article class="chart-row chart-row--stacked">
+                        <div class="chart-row__label">Revision</div>
+                        <div class="chart-row__value chart-row__bar--warning">{{ $funnelData['revision'] }}</div>
+                        <div class="chart-row__track">
+                            <div
+                                class="chart-row__bar chart-row__bar--warning"
+                                style="width: {{ $totalDecided > 0 ? ($funnelData['revision'] / $totalDecided * 100) : 0 }}%"
+                                role="progressbar"
+                                aria-valuenow="{{ $totalDecided > 0 ? min(100, (int) ($funnelData['revision'] / $totalDecided * 100)) : 0 }}"
+                                aria-valuemax="100"
+                                aria-label="Revision: {{ $funnelData['revision'] }} of {{ $totalDecided }} decided"
+                            ></div>
+                        </div>
+                    </article>
                 @else
                     <p class="text-muted text-center py-4">No decisions recorded yet.</p>
                 @endif
@@ -127,20 +177,24 @@
                             $count = $similarityDist[$verdict] ?? 0;
                             $pct = $totalMatches > 0 ? ($count / $totalMatches * 100) : 0;
                         @endphp
-                        <div class="similarity-bar mb-3">
-                            <div class="similarity-bar__header">
-                                <span class="similarity-bar__label">
-                                    <span class="badge {{ $verdict === 'block' ? 'danger' : ($verdict === 'warn' ? 'warn' : 'success') }}">
-                                        {{ ucfirst($verdict) }}
-                                    </span>
+                        <article class="chart-row chart-row--stacked">
+                            <div class="chart-row__label">
+                                <span class="badge {{ $verdict === 'block' ? 'danger' : ($verdict === 'warn' ? 'warn' : 'success') }}">
+                                    {{ ucfirst($verdict) }}
                                 </span>
-                                <span class="similarity-bar__count">{{ $count }} ({{ number_format($pct, 1) }}%)</span>
                             </div>
-                            <div class="similarity-bar__track">
-                                <div class="similarity-bar__fill {{ $verdict === 'block' ? 'danger' : ($verdict === 'warn' ? 'warn' : 'success') }}"
-                                     style="width: {{ $pct }}%;"></div>
+                            <div class="chart-row__caption">{{ $count }} ({{ number_format($pct, 1) }}%)</div>
+                            <div class="chart-row__track">
+                                <div
+                                    class="chart-row__bar {{ $verdict === 'block' ? 'chart-row__bar--danger' : ($verdict === 'warn' ? 'chart-row__bar--warning' : 'chart-row__bar--success') }}"
+                                    style="width: {{ $pct }}%"
+                                    role="progressbar"
+                                    aria-valuenow="{{ min(100, (int) $pct) }}"
+                                    aria-valuemax="100"
+                                    aria-label="{{ ucfirst($verdict) }}: {{ $count }} matches ({{ number_format($pct, 1) }}%)"
+                                ></div>
                             </div>
-                        </div>
+                        </article>
                     @endforeach
                 </div>
             @else

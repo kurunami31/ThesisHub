@@ -100,7 +100,7 @@
                                     <div class="muted">
                                         v{{ $proposal->version }}
                                         @if ($proposal->decidedBy)
-                                            · decided by {{ $proposal->decidedBy->name }}
+                                            — decided by {{ $proposal->decidedBy->name }}
                                         @endif
                                     </div>
                                 </td>

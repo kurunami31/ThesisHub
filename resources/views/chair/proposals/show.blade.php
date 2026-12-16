@@ -12,12 +12,12 @@
         <div class="page-head__text">
             <div class="row mb-1">
                 <x-status :status="$proposal->status" />
-                <span class="mono small muted">{{ $proposal->group?->code }} · v{{ $proposal->version }}</span>
+                <span class="mono small muted">{{ $proposal->group?->code }} — v{{ $proposal->version }}</span>
             </div>
             <h1>{{ $proposal->title }}</h1>
             <p class="page-head__lede">
                 {{ $proposal->specialization?->name ?? 'No track set' }}
-                · {{ $proposal->group?->program?->name }}
+                — {{ $proposal->group?->program?->name }}
             </p>
         </div>
 

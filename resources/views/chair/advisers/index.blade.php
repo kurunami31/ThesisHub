@@ -47,7 +47,7 @@
                                         <div class="mono">{{ $group->code }}</div>
                                         <div class="muted">
                                             {{ $group->leader?->user?->name ?? 'No leader' }}
-                                            · {{ $group->program?->code }}
+                                            — {{ $group->program?->code }}
                                         </div>
                                     </td>
                                     <td class="title-cell">
@@ -99,7 +99,7 @@
                     @php($pct = min(100, (float) $row->utilisation_pct))
                     <article class="chart-row chart-row--stacked">
                         <div class="chart-row__label">{{ $row->adviser_name }}</div>
-                        <div class="chart-row__caption">{{ $row->department_code }} · {{ $row->active_groups }}/{{ $row->max_advisees }}</div>
+                        <div class="chart-row__caption">{{ $row->department_code }} — {{ $row->active_groups }}/{{ $row->max_advisees }}</div>
                         <div class="chart-row__value mono {{ (int) $row->slots_remaining <= 0 ? 'text-danger' : 'muted' }}">{{ (int) $row->slots_remaining }} left</div>
                         <div class="chart-row__track">
                             <div

@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#f5f7fb">
     <meta name="description" content="ThesisHub checks capstone titles against the department archive, balances adviser load, and records every decision.">
 
-    <title>@yield('title', 'Capstone title vetting') · ThesisHub</title>
+    <title>@yield('title', 'Capstone title vetting') — ThesisHub</title>
 
     <link rel="icon" href="{{ asset('brand/favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('brand/favicon-32.png') }}" sizes="32x32">
@@ -98,7 +98,7 @@
                 <span class="landing-footer__meta">Capstone title vetting and adviser load balancing.</span>
             </div>
             <div class="spacer"></div>
-            <div class="landing-footer__meta">Bachelor Of Science in Information Technology · Demonstration data</div>
+            <div class="landing-footer__meta">Bachelor Of Science in Information Technology — Demonstration data</div>
         </div>
     </footer>
 

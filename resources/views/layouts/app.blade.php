@@ -13,7 +13,7 @@
     <meta name="theme-color" content="#f5f7fb">
     <meta name="description" content="ThesisHub — capstone title vetting, adviser load balancing and department decisions.">
 
-    <title>@yield('title', 'Dashboard') · ThesisHub</title>
+    <title>@yield('title', 'Dashboard') — ThesisHub</title>
 
     <link rel="icon" href="{{ asset('brand/favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('brand/favicon-32.png') }}" sizes="32x32">
@@ -134,7 +134,7 @@
                                         </span>
                                         <span>
                                             <span class="notification-mini__title">{{ \Illuminate\Support\Str::limit(strip_tags($notification->data['title'] ?? 'Notification'), 84) }}</span>
-                                            <span class="notification-mini__meta">{{ $notification->created_at->diffForHumans() }}{{ $notification->read_at ? '' : ' · unread' }}</span>
+                                            <span class="notification-mini__meta">{{ $notification->created_at->diffForHumans() }}{{ $notification->read_at ? '' : ' — unread' }}</span>
                                         </span>
                                     </a>
                                 @empty

@@ -99,7 +99,7 @@
                     </article>
                     <article class="chart-row chart-row--stacked">
                         <div class="chart-row__label">Approved</div>
-                        <div class="chart-row__value text-success">{{ $funnelData['approved'] }}</div>
+                        <div class="chart-row__value chart-row__bar--success">{{ $funnelData['approved'] }}</div>
                         <div class="chart-row__track">
                             <div
                                 class="chart-row__bar chart-row__bar--success"
@@ -113,7 +113,7 @@
                     </article>
                     <article class="chart-row chart-row--stacked">
                         <div class="chart-row__label">Rejected</div>
-                        <div class="chart-row__value text-danger">{{ $funnelData['rejected'] }}</div>
+                        <div class="chart-row__value chart-row__bar--danger">{{ $funnelData['rejected'] }}</div>
                         <div class="chart-row__track">
                             <div
                                 class="chart-row__bar chart-row__bar--danger"
@@ -127,7 +127,7 @@
                     </article>
                     <article class="chart-row chart-row--stacked">
                         <div class="chart-row__label">Revision</div>
-                        <div class="chart-row__value text-warning">{{ $funnelData['revision'] }}</div>
+                        <div class="chart-row__value chart-row__bar--warning">{{ $funnelData['revision'] }}</div>
                         <div class="chart-row__track">
                             <div
                                 class="chart-row__bar chart-row__bar--warning"

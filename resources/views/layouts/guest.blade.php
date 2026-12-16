@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#f5f7fb">
     <meta name="description" content="Sign in to ThesisHub — capstone title vetting and adviser load balancing.">
 
-    <title>@yield('title', 'Sign in') · ThesisHub</title>
+    <title>@yield('title', 'Sign in') — ThesisHub</title>
 
     <link rel="icon" href="{{ asset('brand/favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('brand/favicon-32.png') }}" sizes="32x32">

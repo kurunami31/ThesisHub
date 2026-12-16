@@ -165,7 +165,7 @@ class UserController extends Controller
         }
 
         // Sync faculty profile
-        if ($user->isAdviser() || $user->isChair()) {
+        if ($user->isFaculty()) {
             $profile = $user->facultyProfile()->updateOrCreate(
                 ['user_id' => $user->id],
                 [

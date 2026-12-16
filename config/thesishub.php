@@ -101,6 +101,64 @@ return [
     'audit_retention_days' => (int) env('AUDIT_RETENTION_DAYS', 365),
 
     /*
+    |----------------------------------------------------------------------
+    | Faculty roles and degree eligibility
+    |----------------------------------------------------------------------
+    | A faculty member may hold several jobs at once: adviser, panel member,
+    | panel chair, program head, coordinator, administrative staff. They live
+    | in `faculty_roles`, not in a single column.
+    |
+    | Some of those jobs rest on subject expertise, so the person's degree has
+    | to match the program they are being appointed to. Administrative staff
+    | do not, which is why the exemption is data here rather than an `if` in
+    | the middle of a service.
+    |
+    | The keyword lists are matched case-insensitively against degree_field.
+    | All three CCS programs accept IT/CS/IS variants, so a Computer Science
+    | graduate can still advise an IT capstone — the department hires across
+    | the three, and refusing that would be a rule nobody follows.
+    */
+    'faculty' => [
+        'roles_requiring_degree' => [
+            'adviser',
+            'panel_member',
+            'panel_chair',
+            'program_head',
+            'coordinator',
+        ],
+
+        'degree_keywords' => [
+            'BSIT' => [
+                'information technology',
+                'information tech',
+                'computer science',
+                'information systems',
+                'computer engineering',
+                'information and communications technology',
+                'ict',
+            ],
+            'BSCS' => [
+                'computer science',
+                'information technology',
+                'information systems',
+                'computer engineering',
+                'software engineering',
+                'information and communications technology',
+                'ict',
+            ],
+            'BSIS' => [
+                'information systems',
+                'information technology',
+                'computer science',
+                'computer engineering',
+                'information management',
+                'information and communications technology',
+                'ict',
+            ],
+        ],
+    ],
+
+    /*
     | The mysqldump binary. On Windows the MySQL installer does not add its
     | bin directory to PATH, so the usual install location is the default
     | there; elsewhere the binary is expected to be on PATH.

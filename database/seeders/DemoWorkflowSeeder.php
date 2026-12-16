@@ -57,7 +57,19 @@ class DemoWorkflowSeeder extends Seeder
         $this->termId = (int) DB::table('academic_terms')->where('is_active', true)->value('id');
         $this->programIds = DB::table('programs')->pluck('id', 'code');
         $this->specializationIds = DB::table('specializations')->pluck('id', 'name');
-        $this->advisers = DB::table('faculty_profiles')->orderBy('id')->pluck('id')->all();
+        // Only people who actually hold the adviser job. Before Phase 1 this
+        // was every faculty profile; now a coordinator, panel member or
+        // administrative employee has a profile too, and assigning groups by
+        // profile position would quietly put twenty groups on the wrong desk.
+        // Employee number keeps the demo's original ordering (EMP-1001…1008)
+        // regardless of the order the user seeder ran in.
+        $this->advisers = DB::table('faculty_profiles')
+            ->join('faculty_roles', 'faculty_roles.faculty_profile_id', '=', 'faculty_profiles.id')
+            ->where('faculty_roles.role', 'adviser')
+            ->whereNull('faculty_roles.revoked_at')
+            ->orderBy('faculty_profiles.employee_number')
+            ->pluck('faculty_profiles.id')
+            ->all();
         $this->students = DB::table('student_profiles')->orderBy('id')->pluck('id')->all();
         $this->chairId = DB::table('users')->where('role', 'chair')->value('id');
 

@@ -22,7 +22,7 @@ class ProposalPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->role->canReviewProposals();
+        return $user->isFaculty();
     }
 
     public function view(User $user, Proposal $proposal): bool
@@ -72,12 +72,19 @@ class ProposalPolicy
 
     public function review(User $user, Proposal $proposal): bool
     {
-        if (! $user->role->canReviewProposals()) {
+        if (! $user->isFaculty()) {
             return false;
         }
 
         if ($user->isAdviser()) {
             return $proposal->group?->adviser_id === $user->facultyProfile?->id;
+        }
+
+        // Department-wide review stays with the program head until Phase 4
+        // introduces the coordinator queue; a faculty member with no such job
+        // must not inherit it just by holding a faculty account.
+        if (! $user->isChair()) {
+            return false;
         }
 
         return in_array($proposal->status, [

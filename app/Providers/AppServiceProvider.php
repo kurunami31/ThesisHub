@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Models\AcademicTerm;
 use App\Models\AdviserAssignment;
 use App\Models\CapstoneGroup;
+use App\Models\FacultyProfile;
+use App\Models\FacultyRole;
 use App\Models\Proposal;
 use App\Models\ProposalComment;
 use App\Observers\AdviserAssignmentObserver;
@@ -12,6 +14,8 @@ use App\Observers\CapstoneGroupObserver;
 use App\Observers\ProposalCommentObserver;
 use App\Observers\ProposalObserver;
 use App\Policies\CapstoneGroupPolicy;
+use App\Policies\FacultyProfilePolicy;
+use App\Policies\FacultyRolePolicy;
 use App\Policies\ProposalPolicy;
 use App\Repositories\Contracts\AdviserRepositoryInterface;
 use App\Repositories\Contracts\ProposalRepositoryInterface;
@@ -88,6 +92,8 @@ class AppServiceProvider extends ServiceProvider
         // looks like a working page.
         Gate::policy(Proposal::class, ProposalPolicy::class);
         Gate::policy(CapstoneGroup::class, CapstoneGroupPolicy::class);
+        Gate::policy(FacultyProfile::class, FacultyProfilePolicy::class);
+        Gate::policy(FacultyRole::class, FacultyRolePolicy::class);
 
         Paginator::defaultView('pagination.thesishub');
         Paginator::defaultSimpleView('pagination.thesishub');

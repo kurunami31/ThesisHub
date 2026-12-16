@@ -302,23 +302,67 @@
                     </div>
 
                     <div class="auth__demo-row">
-                        <span class="auth__demo-role">Chair</span>
-                        <code>chair@thesishub.test</code>
+                        <span class="auth__demo-role">Faculty</span>
+                        <span class="auth__demo-account">
+                            <code>chair@thesishub.test</code>
+                            <span class="auth__demo-roles">Program head · Coordinator</span>
+                        </span>
                         <button type="button" class="auth__demo-fill" data-demo-email="chair@thesishub.test" aria-label="Fill the chair@thesishub.test demo account">Use</button>
                     </div>
                     <div class="auth__demo-row">
-                        <span class="auth__demo-role">Adviser</span>
-                        <code>ramon.villaflor@thesishub.test</code>
+                        <span class="auth__demo-role">Faculty</span>
+                        <span class="auth__demo-account">
+                            <code>coordinator@thesishub.test</code>
+                            <span class="auth__demo-roles">Coordinator · Adviser</span>
+                        </span>
+                        <button type="button" class="auth__demo-fill" data-demo-email="coordinator@thesishub.test" aria-label="Fill the coordinator@thesishub.test demo account">Use</button>
+                    </div>
+                    <div class="auth__demo-row">
+                        <span class="auth__demo-role">Faculty</span>
+                        <span class="auth__demo-account">
+                            <code>ramon.villaflor@thesishub.test</code>
+                            <span class="auth__demo-roles">Adviser</span>
+                        </span>
                         <button type="button" class="auth__demo-fill" data-demo-email="ramon.villaflor@thesishub.test" aria-label="Fill the ramon.villaflor@thesishub.test demo account">Use</button>
                     </div>
                     <div class="auth__demo-row">
+                        <span class="auth__demo-role">Faculty</span>
+                        <span class="auth__demo-account">
+                            <code>panel1@thesishub.test</code>
+                            <span class="auth__demo-roles">Panel member</span>
+                        </span>
+                        <button type="button" class="auth__demo-fill" data-demo-email="panel1@thesishub.test" aria-label="Fill the panel1@thesishub.test demo account">Use</button>
+                    </div>
+                    <div class="auth__demo-row">
+                        <span class="auth__demo-role">Faculty</span>
+                        <span class="auth__demo-account">
+                            <code>panel2@thesishub.test</code>
+                            <span class="auth__demo-roles">Panel chair · Panel member</span>
+                        </span>
+                        <button type="button" class="auth__demo-fill" data-demo-email="panel2@thesishub.test" aria-label="Fill the panel2@thesishub.test demo account">Use</button>
+                    </div>
+                    <div class="auth__demo-row">
+                        <span class="auth__demo-role">Faculty</span>
+                        <span class="auth__demo-account">
+                            <code>staff@thesishub.test</code>
+                            <span class="auth__demo-roles">Administrative staff</span>
+                        </span>
+                        <button type="button" class="auth__demo-fill" data-demo-email="staff@thesishub.test" aria-label="Fill the staff@thesishub.test demo account">Use</button>
+                    </div>
+                    <div class="auth__demo-row">
                         <span class="auth__demo-role">Student</span>
-                        <code>student151@thesishub.test</code>
+                        <span class="auth__demo-account">
+                            <code>student151@thesishub.test</code>
+                            <span class="auth__demo-roles">Student</span>
+                        </span>
                         <button type="button" class="auth__demo-fill" data-demo-email="student151@thesishub.test" aria-label="Fill the student151@thesishub.test demo account">Use</button>
                     </div>
                     <div class="auth__demo-row">
                         <span class="auth__demo-role">Admin</span>
-                        <code>admin@thesishub.test</code>
+                        <span class="auth__demo-account">
+                            <code>admin@thesishub.test</code>
+                            <span class="auth__demo-roles">Administrator</span>
+                        </span>
                         <button type="button" class="auth__demo-fill" data-demo-email="admin@thesishub.test" aria-label="Fill the admin@thesishub.test demo account">Use</button>
                     </div>
                 </div>

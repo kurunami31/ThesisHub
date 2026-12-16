@@ -28,6 +28,7 @@ class UserProvisioner
         ?string $academicRank = null,
         int $maxAdvisees = 5,
         array $specializationIds = [],
+        ?string $degreeField = null,
     ): User {
         return DB::transaction(function () use (
             $name,
@@ -40,7 +41,11 @@ class UserProvisioner
             $academicRank,
             $maxAdvisees,
             $specializationIds,
+            $degreeField,
         ) {
+            // The User model keeps `account_type` in step with the deprecated
+            // `role` column on save, so the legacy form keeps working while
+            // Phase 2 builds the type-specific one.
             $user = User::create([
                 'name' => $name,
                 'email' => $email,
@@ -56,12 +61,14 @@ class UserProvisioner
                     'student_number' => $this->generateStudentNumber(),
                     'year_level' => 4,
                 ]);
-            } elseif ($user->isAdviser() || $user->isChair()) {
+            } elseif ($user->isFaculty()) {
                 $profile = $user->facultyProfile()->create([
                     'department_id' => $departmentId,
                     'employee_number' => $employeeNumber,
                     'academic_rank' => $academicRank,
                     'max_advisees' => $maxAdvisees,
+                    'degree_field' => $degreeField,
+                    'availability_status' => 'available',
                 ]);
 
                 if (! empty($specializationIds)) {

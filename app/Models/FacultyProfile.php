@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AvailabilityStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -15,12 +16,17 @@ class FacultyProfile extends Model
         'employee_number',
         'academic_rank',
         'max_advisees',
+        'highest_degree',
+        'degree_field',
+        'availability_status',
+        'availability_note',
     ];
 
     protected function casts(): array
     {
         return [
             'max_advisees' => 'integer',
+            'availability_status' => AvailabilityStatus::class,
         ];
     }
 
@@ -32,6 +38,15 @@ class FacultyProfile extends Model
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
+    }
+
+    /**
+     * The jobs this person holds. Several at once is normal; revoked rows are
+     * kept and filtered out by FacultyRole::active() at the call site.
+     */
+    public function facultyRoles(): HasMany
+    {
+        return $this->hasMany(FacultyRole::class);
     }
 
     public function specializations(): BelongsToMany
@@ -57,11 +72,33 @@ class FacultyProfile extends Model
 
     public function hasCapacityForAnotherGroup(): bool
     {
+        return $this->remainingCapacity() > 0;
+    }
+
+    /**
+     * How many more groups this adviser can take. Used by the recommendation
+     * service and the load board; never negative, because "minus two slots"
+     * is not a quantity anybody can act on.
+     */
+    public function remainingCapacity(): int
+    {
         $active = $this->capstoneGroups()
             ->whereIn('status', ['forming', 'active'])
             ->count();
 
-        return $active < $this->max_advisees;
+        return max(0, (int) $this->max_advisees - $active);
+    }
+
+    /**
+     * Whether new work may be assigned right now. Capacity and availability
+     * are different reasons to say no, and both have to be checked: somebody
+     * can have a free slot while on study leave, and somebody can be
+     * "available" with every slot already taken.
+     */
+    public function isAssignable(): bool
+    {
+        return $this->availability_status === AvailabilityStatus::Available
+            && $this->hasCapacityForAnotherGroup();
     }
 
     /**

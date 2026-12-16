@@ -489,12 +489,34 @@
 }
 
 .auth__demo-role {
-    width: 52px;
+    width: 64px;
     flex: none;
     font-size: 10px;
     letter-spacing: .05em;
     text-transform: uppercase;
     font-weight: 600;
+    color: var(--ink-3);
+}
+
+/* The account type sits in the left column; the email and the jobs it holds
+   stack in the middle so eight rows stay readable without widening the card. */
+.auth__demo-account {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.auth__demo .auth__demo-account code {
+    flex: none;
+    display: block;
+    width: 100%;
+}
+
+.auth__demo-roles {
+    font-size: 10px;
+    line-height: 1.3;
     color: var(--ink-3);
 }
 

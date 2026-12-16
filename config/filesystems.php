@@ -38,6 +38,16 @@ return [
             'report' => false,
         ],
 
+        // Proposal attachments. Same root as the default local disk, but named
+        // explicitly so the controller and stored disk column say where the
+        // file lives instead of relying on the environment's default disk.
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'throw' => false,
+            'report' => false,
+        ],
+
         // Database dumps. The backup command, its retention pruning and the
         // admin system screen all resolve this one disk, so the screen can no
         // longer disagree with the command about where dumps are written.

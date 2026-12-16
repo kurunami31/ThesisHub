@@ -14,7 +14,7 @@ class StoreAttachmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'file' => ['required', 'file', 'max:10240'], // 10 MB in KB
+            'file' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:10240'], // 10 MB in KB
         ];
     }
 }
